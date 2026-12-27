@@ -1,0 +1,130 @@
+{
+  "id": "CB-ANATOMY-08",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "provenance": "New 08 design: not reconstruction or historical approval of inaccessible prior 16 components.",
+  "component_count": 16,
+  "components": [
+    {
+      "id": "AN-01",
+      "name": "Kimlik ve sürüm",
+      "profile_fields": [
+        "id",
+        "name",
+        "version",
+        "status"
+      ]
+    },
+    {
+      "id": "AN-02",
+      "name": "Amaç ve görev sözleşmesi",
+      "profile_fields": [
+        "purpose",
+        "task_contract"
+      ]
+    },
+    {
+      "id": "AN-03",
+      "name": "Rol bağlama",
+      "profile_fields": [
+        "role_refs",
+        "role_assignment_rule"
+      ]
+    },
+    {
+      "id": "AN-04",
+      "name": "Davranış ilkeleri",
+      "profile_fields": [
+        "behavioral_expectations"
+      ]
+    },
+    {
+      "id": "AN-05",
+      "name": "Yetkinlik ve sertifikasyon",
+      "profile_fields": [
+        "competency_requirements",
+        "validated_competencies",
+        "certifications"
+      ]
+    },
+    {
+      "id": "AN-06",
+      "name": "Yetki ve politika",
+      "profile_fields": [
+        "authority"
+      ]
+    },
+    {
+      "id": "AN-07",
+      "name": "Otonomi ve limit",
+      "profile_fields": [
+        "autonomy"
+      ]
+    },
+    {
+      "id": "AN-08",
+      "name": "Bağlam ve veri sınırı",
+      "profile_fields": [
+        "context"
+      ]
+    },
+    {
+      "id": "AN-09",
+      "name": "Talimat ve politika referansı",
+      "profile_fields": [
+        "instruction_profile"
+      ]
+    },
+    {
+      "id": "AN-10",
+      "name": "Skill ve tool ihtiyaçları",
+      "profile_fields": [
+        "skills_tools"
+      ]
+    },
+    {
+      "id": "AN-11",
+      "name": "Harness ve çalışma ortamı",
+      "profile_fields": [
+        "harness"
+      ]
+    },
+    {
+      "id": "AN-12",
+      "name": "Çalışma döngüsü ve sonlandırma",
+      "profile_fields": [
+        "loop"
+      ]
+    },
+    {
+      "id": "AN-13",
+      "name": "Memory ve deneyim",
+      "profile_fields": [
+        "memory"
+      ]
+    },
+    {
+      "id": "AN-14",
+      "name": "İş birliği ve devir",
+      "profile_fields": [
+        "collaboration"
+      ]
+    },
+    {
+      "id": "AN-15",
+      "name": "Değerlendirme ve kanıt",
+      "profile_fields": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "AN-16",
+      "name": "Deployment ve yaşam döngüsü",
+      "profile_fields": [
+        "deployment"
+      ]
+    }
+  ],
+  "interpretation": "Components are logical groupings of existing profile fields; all groups required, fields may be explicitly null only as documented and block activation when controls are absent.",
+  "approval_reference": "ACCEPTANCE.md"
+}

@@ -1,0 +1,231 @@
+{
+  "contract_id": "CB-TOOL-003",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_NOT_DEPLOYED",
+  "name": "read_task_context",
+  "description": "Yetkili görevin kapsam ve kabul bağlamını oku.",
+  "selection_strategy": "native_first",
+  "baseline_risk": "R1",
+  "risk_rule": "Recompute using actual action, target, environment, data sensitivity and irreversibility; never lower mandatory policy requirements.",
+  "allowed_role_candidates": [
+    "R-GOV",
+    "R-PRODUCT",
+    "R-PROGRAM",
+    "R-AI",
+    "R-ARCH",
+    "R-DEV",
+    "R-QA",
+    "R-SEC",
+    "R-ASSURE",
+    "R-OPS"
+  ],
+  "scope_and_preconditions": [
+    "authorized principal and explicit task/resource/environment scope",
+    "required policy, limits, applicable autonomy ceiling and independent controls verified",
+    "approval bound to target, parameters, artifact and validity when required"
+  ],
+  "side_effect_class": "read_only",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "scope_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "Yetkilendirilmiş görev ve kaynak kapsamı"
+      },
+      "task_ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "Görev kaydı"
+      }
+    },
+    "required": [
+      "scope_id",
+      "task_ref"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "request_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "İşlem isteği"
+      },
+      "outcome": {
+        "type": "string",
+        "enum": [
+          "success",
+          "blocked",
+          "failed",
+          "unknown"
+        ]
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "task_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Görev kaydı"
+          },
+          "scope_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Kapsam sürümü"
+          }
+        },
+        "required": [
+          "task_ref",
+          "scope_version"
+        ],
+        "additionalProperties": false
+      },
+      "error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_INPUT",
+              "RESOURCE_NOT_FOUND",
+              "PERMISSION_DENIED",
+              "APPROVAL_REQUIRED",
+              "POLICY_DENIED",
+              "UNAVAILABLE_CONTROL",
+              "RATE_LIMITED",
+              "TIMEOUT",
+              "UNKNOWN_OUTCOME",
+              "TRANSIENT_FAILURE"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Hassas veri içermeyen hata özeti"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "evidence_ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "description": "Redakte edilmiş audit referansı"
+      }
+    },
+    "required": [
+      "request_id",
+      "outcome",
+      "evidence_ref"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "success"
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "result"
+          ],
+          "not": {
+            "required": [
+              "error"
+            ]
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "failed",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "required": [
+            "error"
+          ],
+          "not": {
+            "required": [
+              "result"
+            ]
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "properties": {
+            "error": {
+              "properties": {
+                "code": {
+                  "const": "UNKNOWN_OUTCOME"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "error_codes": [
+    "INVALID_INPUT",
+    "RESOURCE_NOT_FOUND",
+    "PERMISSION_DENIED",
+    "APPROVAL_REQUIRED",
+    "POLICY_DENIED",
+    "UNAVAILABLE_CONTROL",
+    "RATE_LIMITED",
+    "TIMEOUT",
+    "UNKNOWN_OUTCOME",
+    "TRANSIENT_FAILURE"
+  ],
+  "idempotency_and_retry": "Safe to repeat; verify task revision before dependent actions.",
+  "unknown_outcome": "Do not assume success or failure; inspect authoritative state before any repeat.",
+  "approval_policy": "R4 always human approval; R3 per current policy; unknown approval or control blocks execution.",
+  "evidence_policy": "Record actor/scope/policy/parameters digest, observed result and redacted evidence; do not log secrets or raw sensitive content.",
+  "limits": "Explicit time, calls, bytes, environment and cost limits required; missing mandatory limit blocks activation.",
+  "implementation": null,
+  "actual_permissions": [],
+  "runtime_validation": "NOT_PERFORMED",
+  "approval_reference": "../ACCEPTANCE.md"
+}

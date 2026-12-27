@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codebears.local/schemas/adapter-contract-11.json",
+  "title": "CodeBears adapter evidence envelope (design)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "mode",
+    "version",
+    "task_ref",
+    "agent_ref",
+    "principal_ref",
+    "scope_hash",
+    "policy_hash",
+    "config_hash",
+    "control_evidence",
+    "decision",
+    "runtime_conformance"
+  ],
+  "properties": {
+    "platform": {
+      "enum": [
+        "codex",
+        "claude_code",
+        "opencode",
+        "copilot"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principal_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_principal_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "config_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "control_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "control",
+          "status",
+          "evidence_ref"
+        ],
+        "properties": {
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "UNKNOWN",
+              "FAILED"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "DENY",
+        "WAIT_HUMAN",
+        "ALLOW"
+      ]
+    },
+    "runtime_conformance": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    }
+  },
+  "description": "Structural envelope only; schema validation cannot authorize an action or prove evidence authenticity. External fail-closed policy evaluator is mandatory.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ALLOW"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runtime_conformance": {
+            "const": "PASS"
+          },
+          "reviewer_principal_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "control_evidence": {
+            "minItems": 9,
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "VERIFIED"
+                },
+                "evidence_ref": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "status",
+                "evidence_ref"
+              ]
+            },
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "identity"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "scope"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "policy"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "platform_enforcement"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "human_approval"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "independent_review"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "state_cas"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "audit"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "control": {
+                      "const": "outcome_recovery"
+                    }
+                  },
+                  "required": [
+                    "control"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "reviewer_principal_ref"
+        ]
+      }
+    }
+  ]
+}

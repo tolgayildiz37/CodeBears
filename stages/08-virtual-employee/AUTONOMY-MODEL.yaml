@@ -1,0 +1,93 @@
+{
+  "id": "CB-AUTONOMY-08",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "provenance": "New 08 design; previous A0–A4 definitions were not recoverable and equivalence is not claimed.",
+  "levels": [
+    {
+      "id": "A0",
+      "name": "İnsan yürütür",
+      "description": "Agent işlemi başlatmaz; yalnız insanın yürüttüğü süreçte pasif tanım olarak tutulur.",
+      "allowed_action_classes": [],
+      "examples": [
+        "Göreve hazırlanmamış tanım; yürütme yok."
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "Öneri ve yetkili okuma",
+      "description": "Açık görev ve izin altında veri okuyup öneri hazırlar; kalıcı veya harici yan etki yapmaz.",
+      "allowed_action_classes": [
+        "authorized_read",
+        "draft"
+      ],
+      "examples": [
+        "İzinli dokümanı okuyup öneri taslağı sunma."
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "İzole çalışma",
+      "description": "A1’e ek olarak yalnız izinli ve doğrulanmış izole alanda sınırlı değişiklik/test hazırlayabilir; dış ortama otomatik etki yok.",
+      "allowed_action_classes": [
+        "authorized_read",
+        "draft",
+        "isolated_mutation"
+      ],
+      "examples": [
+        "Yetkili sandbox içinde kod değişikliği ve test; ortam veya izin yoksa deny."
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Kontrollü dış etki",
+      "description": "A2’ye ek olarak açıkça yetkilendirilmiş belirli dış işlemleri, risk/politika gerektiriyorsa önceden insan onayıyla yürütebilir.",
+      "allowed_action_classes": [
+        "authorized_read",
+        "draft",
+        "isolated_mutation",
+        "scoped_external_effect"
+      ],
+      "examples": [
+        "Politika gerektiriyorsa belirli değişiklik için insan onayı sonrası PR oluşturma."
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Sınırları tanımlanmış çok adımlı yürütme",
+      "description": "A3’te izinli eylem sınıflarını onaylı görev sınırları ve durma koşullarıyla çok adımda koordine edebilir; yeni yetki veya onay muafiyeti kazanmaz.",
+      "allowed_action_classes": [
+        "authorized_read",
+        "draft",
+        "isolated_mutation",
+        "scoped_external_effect",
+        "bounded_multistep"
+      ],
+      "examples": [
+        "Onaylı görevde sınırlar içinde plan–işlem–kontrol adımlarını yürütme; kritik adımda insan onayı."
+      ]
+    }
+  ],
+  "invariants": {
+    "permission_intersection_required": true,
+    "unknown_mandatory_control": "DENY",
+    "R3_human_approval": "policy_decides; if required and missing DENY",
+    "R4_human_approval": "always required irrespective of level",
+    "approval_scope": "target + operation + parameters + artifact/version + policy and expiration",
+    "independent_review": "required where policy or gate requires; same producer principal cannot be sole reviewer",
+    "delegation": "never expands actual authority, scope, level ceiling or budget",
+    "limits": "explicit time, cost, action count and scope required; unknown blocks activation",
+    "trigger_review": [
+      "task_scope_change",
+      "risk_change",
+      "resource_change",
+      "new_tool",
+      "policy_change",
+      "model_harness_change",
+      "independence_conflict",
+      "limit_exhaustion"
+    ]
+  },
+  "assignment_policy": "No A0–A4 level is assigned to any profile at this stage; proposed and approved task-specific ceilings and actual effective level remain null until separately authorized and technically validated.",
+  "approval_reference": "ACCEPTANCE.md"
+}

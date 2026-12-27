@@ -1,0 +1,35 @@
+> **Güncelleme:** Kullanıcının npm ile dağıtılan, platform bağımsız framework yönü sonrasında bu belgedeki Python ve dar MVP önerileri yeniden değerlendiriliyor. Güncel araştırma ve öneriler: [Framework araştırması](../../docs/product/AI-DRIVEN-FRAMEWORK-RESEARCH-AND-PLAN.md). 12 başlamadı.
+
+# 12 öncesi karar önerileri
+
+Durum: **ÖNERİ / ONAY BEKLİYOR**. 01–11 tasarımları kullanıcı tarafından onaylandı; öneriler henüz seçilmiş kararlar, gerçek yetki veya 12'yi başlatma talimatı değildir. 10/11 mevcut güvenlik kapıları değişmez. 12 başladıktan sonra uygulama/kanıt gerektiren işler, önceden alınacak kararlardan aşağıda ayrı tutulur.
+
+| ID | Karar ve öneri | Gerekçe / etkisi |
+|---|---|---|
+| P12-01 | **Ürün dilimi:** Tek kullanıcılı, yerelde çalışan görev konsolu. Kullanıcı görev/kapsam/kabul kriteri girer; taslak plan ve artifact/kanıt kaydını görür; review ve insan kararı kaydedilir. İlk uçtan uca senaryo CB-WF-001. | İstenen sanal organizasyonun temel değerini küçük ölçekte gösterir. Dashboard, çoklu ekip ve kapsamlı yönetim daha sonra. |
+| P12-02 | **Pilot:** Sentetik verili ayrı Git deposunda küçük bir kod değişikliği ve test (ör. saf bir hesaplama fonksiyonu); gerçek müşteri kodu veya production yok. `D:\Projects\CodeBears` proje bilgi alanı olarak korunur; ayrı hedef yol kullanıcıyla seçilir. | Gerçek iş akışı güvenli sınırda denenir. Bu klasör incelendiğinde Git deposu değildi; yeni depo henüz oluşturulmadı. |
+| P12-03 | **Çalışma biçimi:** Codex uygulama geliştirme aracı. MVP çekirdeğinde platform bağımsız adapter arayüzü; ilk gerçek model/harness bağlantısı erişim, sürüm ve izin doğrulandıktan sonra tek seçili platformla. Claude/OpenCode/Copilot için 11 tasarımları korunur, ilk sürümde uyum iddiası yok. | Geliştirme aracı ile CodeBears çalışma zamanı ayrılır; 4 entegrasyonu aynı anda geliştirme maliyeti önlenir. Hangi platform/hesap/model seçileceği açık. |
+| P12-04 | **Teknik temel:** Python 3.12+, yerel CLI, SQLite ve sürümlü dosyalar; şema/paket sürümlerini uygulama öncesi pinle. Başlangıçta tek süreç/tek kullanıcı; mevcut proje kaynakları okunur, onaylı kataloglar değiştirilmez. | Küçük ve hızlı test edilebilir; sonradan servis/UI eklenebilir. Python sürümünün ve bağımlılıkların hedef ortamda doğrulanması gerekir. .NET seçimi yapılmış sayılmaz. |
+| P12-05 | **Kapsam:** Görev oluşturma, kapsam ve bütçe kaydı; basit durum geçişleri ve gerçek CAS; öneri/artifact/evidence bağlantısı; bağımsız review ve insan onayı; reddetme/bloklama; güvenli durum kaydı. 10'un 11 durumu ve tüm guardları eksiksiz uygulanmadıkça alt küme açıkça belirtilir ve eksik geçişler kapalı kalır. | 10'la uyumlu temel; genişletilmemiş akışlar çalışıyor gibi gösterilmez. |
+| P12-06 | **Ajan ve seviye:** İlk görev için tek üretici, en fazla A2; önce A1 okuma/taslak, A2 değişiklik/test yalnız gerçek izolasyon ve görev bazlı yetki kanıtından sonra. A3/A4 ve üretim deployment MVP dışında. | Azami yetki sınırlı; A2 onayı bile izolasyon veya araç grant yerine geçmez. |
+| P12-07 | **İnsan ve bağımsız reviewer:** Kullanıcı yetkili karar sahibi adayı; üreticiden farklı gerçek principal üzerinden bağımsız reviewer atansın. Uygun reviewer yoksa REVIEW/ACCEPTED bloklu; yalnız taslak ve güvenli testler yapılır. Ayrı agent adı veya farklı oturum yeterli değil. | Tek kişilik kullanımda gerçek bağımsızlık sağlanamazsa tam pilot kabulü bekler. Kimlikler açık karar. |
+| P12-08 | **İzin/izolasyon:** Sadece seçilen sentetik repo ve test ortamı; en az yetki; production, otomatik merge/deploy ve dış yazma kapalı. Ağ ve process egress ancak gerçek teknik sınır doğrulanırsa kısıtlı açılır. Bilinmeyen zorunlu kontrol DENY. | Repo talimatı/CLI seçimi güvenlik sınırı değildir. İzolasyon ve egress kanıtı yoksa A2 veya ilgili dış eylem gerçekleşmez. |
+| P12-09 | **Veri/model ve maliyet:** Varsayılan sentetik/gizli olmayan veri; sırlar repo/log dışında, dış sağlayıcıya gerçek veri gönderimi öncesi ayrıca onay. Önce fixture/sahte model ile deterministik test; gerçek model entegrasyonu için sağlayıcı/hesap, model, veri aktarımı ve harcama limiti kullanıcı tarafından seçilsin. | Fixture üründe gerçek AI çalıştığı anlamına gelmez. Sayısal limit veya sağlayıcıyı kullanıcı adına seçmeyiz. |
+| P12-10 | **State, iz ve kurtarma:** SQLite transaction ile revision/CAS; kimlik, karar, scope, policy/config ve artifact hash referansları loglanır; sır/prompt içeriği varsayılan kaydedilmez. SQLite tek başına kurcalamaya dayanıklı audit değildir: güvenilir evidence deposu yoksa ilgili gate bloklu. Yan etki sonucu bilinmiyorsa otomatik retry yok. | Kanıtı güvenilirlikten ayırır; state çakışmaları ve belirsiz etki güvenle durur. |
+| P12-11 | **Ölçülebilir MVP kabulü:** (a) görev kapsamıyla oluşturulur; (b) geçerli ve geçersiz geçişler test edilir; (c) eşzamanlı aynı revision için en fazla bir CAS kazanır; (d) eksik izin/insan/reviewer/kanıtta işlem bloklanır; (e) aynı principal bağımsız review kabul edilmez; (f) artifact değişince ilgili review/onay geçersizleşir; (g) unknown outcome tekrar çalıştırılmaz; (h) test ve karar kanıtı izlenir; (i) gerçek model veya gerçek review yoksa durum açıkça NOT_RUN/BLOCKED gösterilir. | Başarı gösterilebilir ve ölçülebilir olur. Teknik şema testi tek başına güvenlik sertifikası değildir. |
+| P12-12 | **Plan ve sınır:** Önce görev/state/policy ve test fixture; ardından kontrollü model/araç adaptörü; sonra izole pilot ve bağımsız review. R4 release, otomatik production, çoklu platform canlı geçişi ve sertifikasyon dışarıda. 13 ayrı değerlendirme. | Belirsiz entegrasyonlar ilerlemeyi durdurmadan önce güvenli temel geliştirilir; bağımsız kanıt gereken aşamada durulur. |
+
+## Başlamadan kullanıcı kararı gerektirenler
+
+1. P12-01–12 önerilerinin kapsamı; özellikle CLI yerine web arayüzü isteği ve Python tercihi.
+2. Ayrı pilot deponun tam yolu, sentetik örnek görev ve yazma izni.
+3. İlk gerçek çalışma platformu/model sağlayıcısı, kullanılacak hesap ve açık parasal/süre sınırları; gerçek bağlantı ertelenecekse bunu belirtin.
+4. Yetkili insan ve üreticiden ayrı bağımsız reviewer principal; henüz yoksa tam pilot kabulünün BLOCKED kalacağını kabul edin.
+5. Önerilen veri/erişim sınırları ve görev bazlı A1→A2 tavanı. İlgili gerçek yetkiler ayrıca verilir.
+6. Açık 12 başlatma talimatı. Bu önerileri incelemek veya 11'i onaylamak 12 talimatı değildir.
+
+## Uygulama sırasında / ilk gerçek işten önce kanıt gerektirenler
+
+Yukarıdaki kararlar alınsa bile gerçek sandbox/process ve ağ sınırları, principal ve yetki, 02 geçerli gate'leri, güvenilir evidence, CAS, test sonuçları, model sağlayıcı ayarları, insan onayı ve platform conformance ayrıca uygulanıp doğrulanmalıdır. 11 matrix ve C11 testleri NOT_RUN kalır; tasarım onayı hiçbirini kapatmaz. Bağımsız reviewer yokluğu kullanıcı arayüzünü geliştirmeyi mutlak olarak engellemez; gerçek bağımsız review ve ACCEPTED geçişini engeller.
+
+> Yeni kullanıcı yönü: Review yürütmesi adaptörlerde, en fazla iki tur; mevcut host sohbetleri ve Google desteği. Güncel araştırma: [Chat/adaptör araştırması](../../docs/product/CHAT-ADAPTER-AND-REVIEW-RESEARCH.md). Önceki öneriler buna göre yeniden değerlendirilir.

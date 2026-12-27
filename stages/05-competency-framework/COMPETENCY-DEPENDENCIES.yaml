@@ -1,0 +1,285 @@
+version: 1.0-rc.1
+status: APPROVED_DESIGN_PARTIAL_RUNTIME_UNVERIFIED
+direction: consumer -> provider of required input/evidence when trigger applies; not runtime dependency or level inheritance
+approved_AI_graph: APPROVED-02-AI-ENGINEERING-DEPENDENCY-GRAPH.yaml; discipline-level graph preserved separately; 35 approved-design competency edges are not a replacement
+edges:
+- consumer: SW-TECH-DOTNET-01
+  provider: SW-DEV-01
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-02
+  provider: SW-DEV-07
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-03
+  provider: SW-DEV-09
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-04
+  provider: SW-API-03
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-05
+  provider: SW-SCM-10
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-06
+  provider: SW-DATA-04
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-07
+  provider: SW-DATA-07
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-08
+  provider: SW-QAT-04
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-09
+  provider: SW-SCM-04
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-10
+  provider: SW-SCM-05
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-11
+  provider: SW-PERF-06
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-TECH-DOTNET-12
+  provider: SW-ARC-04
+  type: specialization_basis
+  when: DOTNET selected; specialization assessed
+  required_if_active: true
+  contract: generic competency criteria + distinct technology evidence; no automatic inheritance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: HE-12
+  provider: SW-QAT-13
+  type: control_input
+  when: product quality gate integrated
+  required_if_active: true
+  contract: product gate criteria; AI runtime enforcement distinct
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-SCM-08
+  provider: TE-31
+  type: evidence_input
+  when: tool included in build supply chain
+  required_if_active: true
+  contract: tool provenance and artifact digest
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-REL-08
+  provider: GE-26
+  type: conditional_escalation
+  when: agent security incident impacts product
+  required_if_active: true
+  contract: security incident handling contract
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: GE-10
+  provider: OM-GOV-04
+  type: normative_input
+  when: policy as code changed
+  required_if_active: true
+  contract: approved policy version
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: GE-18
+  provider: OM-GOV-07
+  type: normative_input
+  when: human approval required
+  required_if_active: true
+  contract: approval conditions
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: HE-18
+  provider: OM-GOV-07
+  type: normative_input
+  when: human approval required
+  required_if_active: true
+  contract: approval gate contract
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-AIG-06
+  provider: EE-15
+  type: evidence_input
+  when: deployment eligibility reviewed
+  required_if_active: true
+  contract: configuration conformance evidence
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: GE-21
+  provider: OM-AIG-07
+  type: normative_input
+  when: human intervention required
+  required_if_active: true
+  contract: stop oversight condition
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-PRD-06
+  provider: SW-REQ-07
+  type: evidence_input
+  when: business acceptance planning
+  required_if_active: true
+  contract: technical acceptance criteria
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-PMG-06
+  provider: SW-REQ-10
+  type: evidence_input
+  when: scope change proposed
+  required_if_active: true
+  contract: change impact
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-RES-03
+  provider: EE-12
+  type: evidence_input
+  when: agent capability gap evaluated
+  required_if_active: true
+  contract: independent validation
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: AO-27
+  provider: OM-FIN-07
+  type: normative_input
+  when: approved spending limits enforced
+  required_if_active: true
+  contract: approved budget limit
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-RSK-07
+  provider: AO-31
+  type: evidence_input
+  when: agent continuity assessed
+  required_if_active: true
+  contract: DR feasibility evidence
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: SW-DATA-09
+  provider: OM-CMP-03
+  type: normative_input
+  when: retention rules apply
+  required_if_active: true
+  contract: approved retention requirements
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-CMP-06
+  provider: TE-31
+  type: evidence_input
+  when: tool supplier assessed
+  required_if_active: true
+  contract: technical provenance
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-CMP-07
+  provider: SW-SCM-11
+  type: evidence_input
+  when: software license assessed
+  required_if_active: true
+  contract: license evidence
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: EE-06
+  provider: OM-QMG-03
+  type: normative_input
+  when: organizational acceptance evidence required
+  required_if_active: true
+  contract: acceptance evidence criteria
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-QMG-04
+  provider: SW-QAT-13
+  type: evidence_input
+  when: product gate change reviewed
+  required_if_active: true
+  contract: gate criteria
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-QMG-08
+  provider: SW-QAT-14
+  type: evidence_input
+  when: product acceptance readiness assessed
+  required_if_active: true
+  contract: independent product verification
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-STM-06
+  provider: SW-REL-02
+  type: evidence_input
+  when: service expectation reviewed
+  required_if_active: true
+  contract: SLI/SLO evidence
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-AAS-03
+  provider: EE-27
+  type: evidence_input
+  when: AI evidence reviewed
+  required_if_active: true
+  contract: protected evaluation evidence
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-AAS-03
+  provider: SW-QAT-15
+  type: evidence_input
+  when: SW evidence reviewed
+  required_if_active: true
+  contract: test evidence integrity
+  phase: design_or_evaluation
+  not_runtime_call: true
+- consumer: OM-AAS-05
+  provider: GE-28
+  type: evidence_input
+  when: agent control effectiveness assessed
+  required_if_active: true
+  contract: guardrail test evidence
+  phase: design_or_evaluation
+  not_runtime_call: true

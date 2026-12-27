@@ -1,0 +1,77 @@
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync, realpathSync, statSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+export function openStore(home: string): DatabaseSync {
+  if (!home || !resolve(home)) throw new Error('Çalışma alanı yolu gerekli');
+  mkdirSync(home, { recursive: true });
+  const db = new DatabaseSync(join(resolve(home), 'codebears.sqlite'));
+  db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL UNIQUE, git_common_dir TEXT NOT NULL, registered_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, state TEXT NOT NULL, revision INTEGER NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS job_specs(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, scope TEXT NOT NULL, acceptance_json TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, event TEXT NOT NULL, at TEXT NOT NULL, UNIQUE(job_id,revision));
+    CREATE TABLE IF NOT EXISTS findings(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), fingerprint TEXT NOT NULL, severity TEXT NOT NULL, status TEXT NOT NULL, UNIQUE(job_id,fingerprint));
+    CREATE TABLE IF NOT EXISTS usage_events(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), provider TEXT NOT NULL, source TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, cache_read INTEGER, cache_write INTEGER, created_at TEXT NOT NULL);
+  `);
+  return db;
+}
+function git(path: string, ...args: string[]): string {
+  return execFileSync('git', ['-C', path, ...args], { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+}
+export function registerProject(db: DatabaseSync, path: string, name?: string) {
+  const canonical=realpathSync(resolve(path));
+  if (!statSync(canonical).isDirectory()) throw new Error('Proje bir dizin olmalı');
+  let top, common;
+  try { top=realpathSync(git(canonical, 'rev-parse', '--show-toplevel')); common=realpathSync(resolve(canonical, git(canonical, 'rev-parse', '--git-common-dir'))); }
+  catch { throw new Error('Proje erişilebilir bir Git çalışma ağacı olmalı'); }
+  const pathKey = (value: string) => process.platform === 'win32' ? value.toLowerCase() : value;
+  if (pathKey(top) !== pathKey(canonical)) throw new Error('Proje yolu Git kökü olmalı');
+  const id=randomUUID();
+  db.prepare('INSERT INTO projects VALUES (?, ?, ?, ?, ?)').run(id, name || canonical, canonical, common, new Date().toISOString());
+  return db.prepare('SELECT * FROM projects WHERE id=?').get(id);
+}
+export function createJob(db: DatabaseSync, projectId: string, title: string) {
+  if (!title?.trim()) throw new Error('İş adı gerekli');
+  const id=randomUUID(), now=new Date().toISOString();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare('INSERT INTO jobs VALUES (?, ?, ?, ?, ?, ?)').run(id,projectId,title.trim(),'DRAFT',0,now);
+    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,0,'CREATED',now);
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+  return getJob(db,id);
+}
+export function getJob(db: DatabaseSync,id: string) { return db.prepare('SELECT * FROM jobs WHERE id=?').get(id) ?? null; }
+export function getProjects(db: DatabaseSync) { return db.prepare('SELECT * FROM projects ORDER BY registered_at').all(); }
+export interface JobSpec { scope: string; acceptanceCriteria: string[] }
+export function setDraftSpec(db: DatabaseSync, id: string, expectedRevision: number, spec: JobSpec) {
+  if (!spec || typeof spec.scope!=='string' || !spec.scope.trim() || !Array.isArray(spec.acceptanceCriteria) || !spec.acceptanceCriteria.length || spec.acceptanceCriteria.some(x=>typeof x!=='string'||!x.trim())) throw new Error('Kapsam ve en az bir kabul kriteri gerekli');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result=db.prepare("UPDATE jobs SET revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
+    const now=new Date().toISOString();
+    db.prepare('INSERT INTO job_specs(job_id,schema_version,scope,acceptance_json,updated_at) VALUES (?,1,?,?,?) ON CONFLICT(job_id) DO UPDATE SET schema_version=1,scope=excluded.scope,acceptance_json=excluded.acceptance_json,updated_at=excluded.updated_at').run(id,spec.scope.trim(),JSON.stringify(spec.acceptanceCriteria),now);
+    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,expectedRevision+1,'SPEC_UPDATED',now);
+    db.exec('COMMIT');return getJob(db,id);
+  } catch(e) {db.exec('ROLLBACK');throw e;}
+}
+export function getDraftSpec(db: DatabaseSync, id:string): JobSpec | null {
+  const row=db.prepare('SELECT scope,acceptance_json FROM job_specs WHERE job_id=?').get(id);
+  if (!row || typeof row.scope!=='string' || typeof row.acceptance_json!=='string') return null;
+  return {scope:row.scope,acceptanceCriteria:JSON.parse(row.acceptance_json) as string[]};
+}
+// Drafts can be cancelled; transitions requiring actual identity, gates or independent
+// evidence are deliberately unavailable until a trustworthy enforcement path exists.
+export function cancelDraft(db: DatabaseSync,id: string,expectedRevision: number) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result=db.prepare("UPDATE jobs SET state='CANCELLED', revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
+    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,expectedRevision+1,'CANCELLED',new Date().toISOString());
+    db.exec('COMMIT'); return getJob(db,id);
+  } catch(e) { db.exec('ROLLBACK'); throw e; }
+}

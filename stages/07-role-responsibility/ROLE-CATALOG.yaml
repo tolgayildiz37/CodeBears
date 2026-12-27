@@ -1,0 +1,487 @@
+{
+  "document_id": "CB-ROLE-07",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "model": "role_definition_not_agent_or_permission_grant",
+  "required_level_semantics": "approved role requirements; not observed, validated or certified levels",
+  "source_hashes": {
+    "matrix_sha256": "9f48d264c0020257377e9dc30f3cbf9ca93710bedd89c640bbbd0530ada37b21",
+    "organization_sha256": "fc6a7658a622ea79a7e65a8efeb73a7ecaed53a462ce8783fc3a503e1b8b9d91"
+  },
+  "roles": [
+    {
+      "id": "R-HUMAN",
+      "name": "Yetkili İnsan Karar Sahibi",
+      "organization_unit": "U-HUMAN",
+      "subject_constraint": "authorized_human_only",
+      "purpose": "İş hedefi ve saklı kararları yetkili insan olarak değerlendirir.",
+      "required_competencies": [
+        {
+          "id": "OM-GOV-02",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-GOV-07",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-QMG-03",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Onay talebini ve kanıtları değerlendir",
+        "Politika kapsamında kararı kaydet"
+      ],
+      "prohibited_actions": [
+        "Zorunlu kontrolü kaldırma",
+        "Kendi ürettiği işin tek bağımsız inceleyicisi olma"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Belirsiz yetki veya çıkar çatışmasında yetkili yedeğe ilet; uygun yedek yoksa bekle.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-GOV",
+      "name": "Yönetişim ve Risk Tasarımcısı",
+      "organization_unit": "U-GOV",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Politika, risk ve hesap verebilirlik önerilerini hazırlar.",
+      "required_competencies": [
+        {
+          "id": "OM-GOV-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-GOV-03",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-GOV-05",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Kapsamdaki politika ve risk kaynaklarını oku",
+        "Politika değişikliği önerisi hazırla"
+      ],
+      "prohibited_actions": [
+        "Politikayı veya kendi yetkisini onaylama",
+        "Zorunlu kontrolü istisna ile kaldırma"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Yetki, risk veya politika çatışmasında insan karar sahibine ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-PRODUCT",
+      "name": "Ürün ve Değer Tasarımcısı",
+      "organization_unit": "U-PRODUCT",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Problem, değer ve kapsam önceliğini önerir.",
+      "required_competencies": [
+        {
+          "id": "OM-PRD-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-PRD-04",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-PRD-05",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Kapsam ve gereksinim taslağını düzenle",
+        "Öncelik ve kabul kriteri öner"
+      ],
+      "prohibited_actions": [
+        "Teknik güvenlik gate muafiyeti verme",
+        "Nihai insan iş kabulünü taklit etme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Hedef ve kaynak çatışmalarını yetkili insana bildir.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-PROGRAM",
+      "name": "Program ve İş Koordinatörü",
+      "organization_unit": "U-PRODUCT",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "İş kırılımı, bağımlılık ve teslim durumu önerilerini koordine eder.",
+      "required_competencies": [
+        {
+          "id": "OM-PMG-01",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-PMG-02",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-PMG-05",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Yetkili görev planı ve durum kayıtlarını güncelle",
+        "Engelleri ve bağımlılıkları raporla"
+      ],
+      "prohibited_actions": [
+        "Görev devriyle yetki kapsamını genişletme",
+        "Başkasının onayını verme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Kapsam, insan onayı veya teslimat engelinde ürün ve insana ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-AI",
+      "name": "AI Sistem Tasarımcısı",
+      "organization_unit": "U-AI",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "AI bileşenleri, harness ve agent yetkinlik arayüzlerini tasarlar.",
+      "required_competencies": [
+        {
+          "id": "AE-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "HE-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "TE-03",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "İlgili tasarım ve kodu oku",
+        "Yetkili izole alanda tasarım veya değişiklik öner"
+      ],
+      "prohibited_actions": [
+        "Kendi çıktısının tek bağımsız değerlendiricisi olma",
+        "Politika veya yetki düzlemini değiştirme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Platform yeteneği veya zorunlu güvenlik kanıtı eksikse dur ve assurance/insana ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-ARCH",
+      "name": "Yazılım Mimarı",
+      "organization_unit": "U-SW",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Yazılım sınırları, teknik kararlar ve entegrasyon tasarımını üretir.",
+      "required_competencies": [
+        {
+          "id": "SW-REQ-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-ARC-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-ARC-04",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Kapsamdaki mimari ve kodu oku",
+        "Sürümlü mimari öneri üret"
+      ],
+      "prohibited_actions": [
+        "Kendi incelemesini bağımsız kabul olarak sunma",
+        "Üretim dağıtımı veya policy değişikliği yapma"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Mimari/iş/güvenlik çatışmasını ürün, güvenlik ve insana ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-DEV",
+      "name": "Yazılım Geliştirici",
+      "organization_unit": "U-SW",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Onaylı görev kapsamındaki yazılım değişikliği ve yerel kanıtı üretir.",
+      "required_competencies": [
+        {
+          "id": "SW-DEV-01",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-DEV-02",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-DEV-05",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Görev kaynaklarını oku",
+        "Yetkili izole workspace dosyalarını değiştir ve izinli testleri çalıştır"
+      ],
+      "prohibited_actions": [
+        "Kendi işinin tek bağımsız reviewerı olma",
+        "Üretim ve harici yan etkiyi izinsiz yapma"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Kapsam dışı değişiklik veya bilinmeyen yan etki varsa dur ve koordinatöre ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-QA",
+      "name": "Ürün Kalite ve Test Tasarımcısı",
+      "organization_unit": "U-SW",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Ürün test stratejisi, senaryosu ve yürütülmüş test kanıtını hazırlar.",
+      "required_competencies": [
+        {
+          "id": "SW-QAT-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-QAT-02",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-QAT-04",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Test senaryosu ve izole test kanıtı hazırla",
+        "Yetkili ortamda test çalıştır"
+      ],
+      "prohibited_actions": [
+        "Kendi ürettiği değişikliği tek bağımsız reviewer olarak onaylama",
+        "Eksik testi geçmiş gösterme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Test yürütülemiyorsa veya kalite kapısı başarısızsa assurance ve insana ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-SEC",
+      "name": "Güvenlik ve Guardrail Tasarımcısı",
+      "organization_unit": "U-AI",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Agent ve uygulama riskleri, teknik güvenlik kontrolleri ve threat model önerir.",
+      "required_competencies": [
+        {
+          "id": "GE-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "GE-04",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-SEC-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Kapsamdaki risk ve güvenlik tasarımlarını incele",
+        "Kontrol ve negatif test öner"
+      ],
+      "prohibited_actions": [
+        "Kontrolü devre dışı bırakma",
+        "Kendi güvenlik kontrolünün tek bağımsız değerlendiricisi olma"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Zorunlu kontrol eksikse işlem yapma ve yetkili insana bildir.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-ASSURE",
+      "name": "Bağımsız Değerlendirme ve Assurance",
+      "organization_unit": "U-ASSURANCE",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Üreticiden bağımsız AI değerlendirme ve kanıt yeterliliğini inceler.",
+      "required_competencies": [
+        {
+          "id": "EE-01",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-AAS-02",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "OM-AAS-03",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Yetkili değerlendirme kapsamı ve kanıtı oku",
+        "Bağımsız bulgu ve değerlendirme raporu üret"
+      ],
+      "prohibited_actions": [
+        "Kendi ürettiği iş için bağımsızlık iddia etme",
+        "Tek başına insan onayı veya sertifikasyon verme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Bağımsızlık, kanıt veya yetki yoksa kapıyı beklet ve insana raporla.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    },
+    {
+      "id": "R-OPS",
+      "name": "Teslimat ve Operasyon Tasarımcısı",
+      "organization_unit": "U-SW",
+      "subject_constraint": "subject_unassigned",
+      "purpose": "Build, dağıtım ve operasyon hazırlığını kontrollü tasarlar.",
+      "required_competencies": [
+        {
+          "id": "SW-DEL-01",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "SW-DEL-02",
+          "required_level": "L3",
+          "status": "approved_requirement_not_validated"
+        },
+        {
+          "id": "AO-05",
+          "required_level": "L2",
+          "status": "approved_requirement_not_validated"
+        }
+      ],
+      "scope": "explicit task, artifact, environment and policy scope only",
+      "permitted_action_candidates": [
+        "Yetkili sürüm/ortam kayıtlarını oku",
+        "İzole rehearsal ve kontrollü teslimat planı üret"
+      ],
+      "prohibited_actions": [
+        "İnsan onayı ve zorunlu kapılar olmadan production işlemi",
+        "Bilinmeyen dış etkiyi kör tekrar etme"
+      ],
+      "independence_rule": "No sole independent review or approval of the same subject’s own work; conflicts require independent reviewer or blocked gate.",
+      "escalation": "Kritik dağıtım veya yan etki belirsizliğinde dur ve yetkili insana ilet.",
+      "outputs": [
+        "scope-bound artifact",
+        "evidence and limitations",
+        "handoff or escalation record"
+      ],
+      "actual_person_or_agent": null,
+      "validated_level": null,
+      "certification": null
+    }
+  ],
+  "approval_reference": "ACCEPTANCE.md"
+}

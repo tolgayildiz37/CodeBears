@@ -1,0 +1,210 @@
+{
+  "id": "CB-WORKFLOW-CATALOG-10",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "workflows": [
+    {
+      "id": "CB-WF-001",
+      "name": "İnsan gözetimli yazılım değişikliği pilotu",
+      "kind": "pilot_design",
+      "state_machine_ref": "TASK-STATE-MACHINE.yaml",
+      "prerequisites": [
+        "explicit user-approved task/repository and acceptance criteria",
+        "authorized human and distinct independent reviewer",
+        "bounded scope, limits, isolation, policy and applicable 02 gates",
+        "approved task-specific autonomy ceiling and platform controls"
+      ],
+      "steps": [
+        {
+          "id": "STEP-01",
+          "name": "Kapsam ve kabul önerisi",
+          "agent_ref": "CB-VE-001",
+          "role_ref": "R-PRODUCT",
+          "skill_ref": "CB-SKILL-001",
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-002",
+            "CB-TOOL-003"
+          ]
+        },
+        {
+          "id": "STEP-02",
+          "name": "İzole değişiklik ve geliştirici testi",
+          "agent_ref": "CB-VE-003",
+          "role_ref": "R-DEV",
+          "skill_ref": "CB-SKILL-003",
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-003",
+            "CB-TOOL-004",
+            "CB-TOOL-005",
+            "CB-TOOL-006"
+          ]
+        },
+        {
+          "id": "STEP-03",
+          "name": "Ürün testi ve kanıt",
+          "agent_ref": "CB-VE-004",
+          "role_ref": "R-QA",
+          "skill_ref": "CB-SKILL-004",
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-003",
+            "CB-TOOL-005",
+            "CB-TOOL-006",
+            "CB-TOOL-007"
+          ]
+        },
+        {
+          "id": "STEP-04",
+          "name": "Bağımsız review",
+          "agent_ref": "CB-VE-005",
+          "role_ref": "R-ASSURE",
+          "skill_ref": "CB-SKILL-005",
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-003",
+            "CB-TOOL-006",
+            "CB-TOOL-007",
+            "CB-TOOL-008"
+          ]
+        },
+        {
+          "id": "STEP-05",
+          "name": "Yetkili insan kararı",
+          "agent_ref": null,
+          "role_ref": "R-HUMAN",
+          "skill_ref": null,
+          "tool_refs": [],
+          "human_only": true
+        }
+      ],
+      "subworkflow_refs": [
+        "CB-WF-002",
+        "CB-WF-003"
+      ],
+      "excluded": [
+        "production release",
+        "unapproved external effects",
+        "automatic merge",
+        "runtime certification"
+      ],
+      "required_gate_refs": [
+        "GATE-BASE",
+        "GATE-REVIEW"
+      ],
+      "conditional_gate_refs": [
+        "GATE-TOOL",
+        "GATE-MULTI",
+        "GATE-MEM",
+        "GATE-KNOW",
+        "GATE-SKILL",
+        "GATE-PORT",
+        "GATE-RECOVERY"
+      ],
+      "gate_applicability": "Conditional gates become mandatory whenever their feature or condition applies; lists do not replace policy evaluation."
+    },
+    {
+      "id": "CB-WF-002",
+      "name": "Bağımsız değerlendirme",
+      "kind": "reusable_design",
+      "state_machine_ref": "TASK-STATE-MACHINE.yaml",
+      "prerequisites": [
+        "actual reviewer principal differs from producer",
+        "artifact and configuration digest frozen",
+        "rubric and scope bound"
+      ],
+      "steps": [
+        {
+          "id": "STEP-REVIEW",
+          "name": "Kanıt ve çıkar çatışması incele",
+          "agent_ref": "CB-VE-005",
+          "role_ref": "R-ASSURE",
+          "skill_ref": "CB-SKILL-005",
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-006",
+            "CB-TOOL-007",
+            "CB-TOOL-008"
+          ]
+        }
+      ],
+      "subworkflow_refs": [],
+      "required_gate_refs": [
+        "GATE-BASE",
+        "GATE-REVIEW"
+      ],
+      "conditional_gate_refs": [
+        "GATE-TOOL",
+        "GATE-MULTI",
+        "GATE-KNOW",
+        "GATE-SKILL",
+        "GATE-PORT"
+      ],
+      "gate_applicability": "Conditional gates become mandatory whenever their feature or condition applies; lists do not replace policy evaluation."
+    },
+    {
+      "id": "CB-WF-003",
+      "name": "Belirsiz dış etkiyi uzlaştırma",
+      "kind": "conditional_design",
+      "state_machine_ref": "TASK-STATE-MACHINE.yaml",
+      "prerequisites": [
+        "authoritative target and operation reference",
+        "no blind retry",
+        "human escalation when outcome cannot be established"
+      ],
+      "steps": [
+        {
+          "id": "STEP-RECONCILE",
+          "name": "Durum gözle ve escalate et",
+          "agent_ref": "CB-VE-003",
+          "role_ref": "R-OPS",
+          "skill_ref": null,
+          "tool_refs": [
+            "CB-TOOL-001",
+            "CB-TOOL-006",
+            "CB-TOOL-008"
+          ]
+        }
+      ],
+      "subworkflow_refs": [],
+      "required_gate_refs": [
+        "GATE-BASE",
+        "GATE-RECOVERY"
+      ],
+      "conditional_gate_refs": [
+        "GATE-TOOL",
+        "GATE-REVIEW",
+        "GATE-PORT"
+      ],
+      "gate_applicability": "Conditional gates become mandatory whenever their feature or condition applies; lists do not replace policy evaluation."
+    }
+  ],
+  "runtime_implemented": false,
+  "source_sha256": {
+    "skill_registry": "ee16145c0286af73713bd16cb89d698007a3d334317721f829580b3756b75395",
+    "tool_registry": "aa4384b68100f6837b72a4dbdb7e6c0c7803fa63243869b80d223f30e9c4b0c1",
+    "agent_registry": "b905153535da9d556f817f381e4c76da74c8d2fabf57c733ae1ba864ff30c362",
+    "role_catalog": "a98ad9767fe7b7ce42ebee63b3a36515604bd6681bf740934efd70ea0f9d074f",
+    "approved_02_competency_catalog": "f1ee47dec5d038dbfbe05eae8a1211b3e10fa4729fd3d7a47fa6dd0094299a40"
+  },
+  "source_09_artifact_sha256": {
+    "skills/scope-requirements/SKILL.md": "b4a7d9cad4eaf6ce7bea7e52a377b7939d5b3f19c43f8ccf83cacfacdf3fb9c1",
+    "skills/architecture-review/SKILL.md": "c2e89102f1d44fd98459e9168ee9858952062c1154424f4777224a290a95d771",
+    "skills/scoped-change-design/SKILL.md": "0047579e2337c24871b5ec757722207dec220469dda9eccca233d89102ffd241",
+    "skills/test-evidence-design/SKILL.md": "1e1ab95f366b999068f7bbf4d279102b3af44474e27b7dadd0052dd2311e9326",
+    "skills/independent-evidence-review/SKILL.md": "81be5e95bb6847d77c2d8ab641812afa621bcc434ba457c77547a87b79681f22",
+    "skills/guardrail-review/SKILL.md": "edd4c675adacc77578cc1f586d9d4c93af74eb97f56603640840f86f7a752aa9",
+    "skills/evidence-handoff/SKILL.md": "2bd1cafa47919c1c748b25e31fcf452ca6b4e480fe3fc68a2bc12ed0f3e1e1c0",
+    "tool-contracts/CB-TOOL-001.json": "e45b74993379a143cf155e5737d48a9457fb1a20b0de2a12a9c82f9517d4e95f",
+    "tool-contracts/CB-TOOL-002.json": "0d21940b3421b0dc3cd210419dd4f595b2913a2adb089f9ea4dee320f30ea727",
+    "tool-contracts/CB-TOOL-003.json": "473b48da81d2e4d6e1568962f8dcc27d61d2861c30e130987de875a9fc058c88",
+    "tool-contracts/CB-TOOL-004.json": "b27b08415a407f57231b3e5834956e2f4e688e102d8c696db2884366396788e2",
+    "tool-contracts/CB-TOOL-005.json": "559bac43e2a798a213959b6db148c8d3d9c22f45851a72108748ce2790637541",
+    "tool-contracts/CB-TOOL-006.json": "c815dc9ea06e87dddb6ebd301688d74730c0bd723b45cab16e114cf0a31f3d4a",
+    "tool-contracts/CB-TOOL-007.json": "9e92145a4277abdabc60c2cf8f0e247384b5f6153941af4fa9673bcab79620af",
+    "tool-contracts/CB-TOOL-008.json": "18c78994d748f5eb04707464ea47c4b9b21db7b826c6410a164dd351c7a8c8b2",
+    "tool-contracts/CB-TOOL-009.json": "8a530510f1a3a6be7fe5d517b6d671ae16398888d73db2abcdb03c411eb38436",
+    "tool-contracts/CB-TOOL-010.json": "d7c5909bd40027c7b30cccfea93daad54047aa6aa0560a260f19bcaa1fc3fa81"
+  }
+}

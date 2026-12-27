@@ -1,0 +1,203 @@
+{
+  "id": "CB-STATE-10",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "states": [
+    "DRAFT",
+    "READY",
+    "RUNNING",
+    "REVIEW_READY",
+    "REVIEWING",
+    "AWAITING_HUMAN",
+    "ACCEPTED",
+    "REJECTED",
+    "BLOCKED",
+    "OUTCOME_UNKNOWN",
+    "CANCELLED"
+  ],
+  "initial_state": "DRAFT",
+  "terminal_states": [
+    "ACCEPTED",
+    "REJECTED",
+    "CANCELLED"
+  ],
+  "transitions": [
+    {
+      "id": "TR-01",
+      "from": "DRAFT",
+      "to": "READY",
+      "all_guards": [
+        "revision_current",
+        "scope_defined",
+        "risk_classified",
+        "policy_version_bound",
+        "budget_and_limits_set",
+        "mandatory_capabilities_planned"
+      ]
+    },
+    {
+      "id": "TR-02",
+      "from": "READY",
+      "to": "RUNNING",
+      "all_guards": [
+        "revision_current",
+        "principal_authorized",
+        "scope_and_resource_authorized",
+        "effective_autonomy_allows_action",
+        "environment_controls_verified",
+        "mandatory_gates_verified",
+        "budget_available",
+        "approval_valid_or_not_required"
+      ]
+    },
+    {
+      "id": "TR-03",
+      "from": "RUNNING",
+      "to": "REVIEW_READY",
+      "all_guards": [
+        "revision_current",
+        "execution_finished",
+        "effect_state_reconciled",
+        "evidence_bound_current",
+        "required_checks_passed"
+      ]
+    },
+    {
+      "id": "TR-04",
+      "from": "RUNNING",
+      "to": "OUTCOME_UNKNOWN",
+      "all_guards": [
+        "revision_current",
+        "effect_status_unknown"
+      ]
+    },
+    {
+      "id": "TR-05",
+      "from": "RUNNING",
+      "to": "BLOCKED",
+      "all_guards": [
+        "revision_current",
+        "blocking_failure_or_stop",
+        "effect_state_reconciled"
+      ]
+    },
+    {
+      "id": "TR-06",
+      "from": "REVIEW_READY",
+      "to": "REVIEWING",
+      "all_guards": [
+        "revision_current",
+        "independent_principal_verified",
+        "artifact_frozen_and_bound",
+        "review_scope_authorized"
+      ]
+    },
+    {
+      "id": "TR-07",
+      "from": "REVIEWING",
+      "to": "AWAITING_HUMAN",
+      "all_guards": [
+        "revision_current",
+        "independent_review_passed",
+        "mandatory_gates_verified",
+        "evidence_bound_current"
+      ]
+    },
+    {
+      "id": "TR-08",
+      "from": "REVIEWING",
+      "to": "BLOCKED",
+      "all_guards": [
+        "revision_current",
+        "review_failed_or_independence_missing"
+      ]
+    },
+    {
+      "id": "TR-09",
+      "from": "AWAITING_HUMAN",
+      "to": "ACCEPTED",
+      "all_guards": [
+        "revision_current",
+        "independent_principal_verified",
+        "independent_review_passed",
+        "mandatory_gates_verified",
+        "effect_state_reconciled",
+        "evidence_bound_current",
+        "human_approval_bound_and_valid",
+        "authorized_human_decider"
+      ]
+    },
+    {
+      "id": "TR-10",
+      "from": "AWAITING_HUMAN",
+      "to": "REJECTED",
+      "all_guards": [
+        "revision_current",
+        "human_rejection_bound",
+        "authorized_human_decider"
+      ]
+    },
+    {
+      "id": "TR-11",
+      "from": "BLOCKED",
+      "to": "READY",
+      "all_guards": [
+        "revision_current",
+        "blocker_resolved",
+        "prior_effect_reconciled",
+        "scope_policy_revalidated",
+        "approval_valid_or_not_required",
+        "budget_available"
+      ]
+    },
+    {
+      "id": "TR-12",
+      "from": "OUTCOME_UNKNOWN",
+      "to": "REVIEW_READY",
+      "all_guards": [
+        "revision_current",
+        "effect_confirmed_completed",
+        "evidence_bound_current",
+        "required_checks_passed"
+      ]
+    },
+    {
+      "id": "TR-13",
+      "from": "OUTCOME_UNKNOWN",
+      "to": "READY",
+      "all_guards": [
+        "revision_current",
+        "effect_confirmed_absent",
+        "retry_authorized",
+        "scope_policy_revalidated",
+        "approval_valid_or_not_required",
+        "budget_available",
+        "prior_operation_terminal"
+      ]
+    },
+    {
+      "id": "TR-14",
+      "from": "OUTCOME_UNKNOWN",
+      "to": "BLOCKED",
+      "all_guards": [
+        "revision_current",
+        "still_unknown_or_escalated"
+      ]
+    }
+  ],
+  "cancel_policy": {
+    "from_any_nonterminal": true,
+    "guard": "revision_current",
+    "rule": "Stop new actions; preserve evidence and unresolved external effect; cancellation does not assert rollback or eliminate reconciliation duties."
+  },
+  "global_invariants": [
+    "missing, false or unknown required guard blocks transition",
+    "accepted only from AWAITING_HUMAN with bound authorized human decision, independent review, gates and current evidence",
+    "producer and reviewer must be distinct actual principals for the same artifact",
+    "outcome unknown cannot be treated as success or safely retried before reconciliation",
+    "scope/policy/artifact/config change invalidates affected prior approvals and reviews",
+    "state revision compare-and-swap prevents stale writes; implementation not provided",
+    "no workflow transition grants access or bypasses A0-A4, role, policy or human approval"
+  ],
+  "guard_catalog_ref": "GUARD-CATALOG.md"
+}

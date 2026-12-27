@@ -1,0 +1,1935 @@
+catalog_id: CB-CAT-SW-COMP
+version: '1.0'
+target_version: '1.0'
+date: '2026-12-14'
+status: APPROVED
+approval_reference: '03 sohbeti, 2026-12-14: “03ü onaylıyorum ama bu chatte 04''e geçme”'
+discipline_count: 14
+technology_neutral_count: 171
+specialization_count: 12
+total_competency_count: 183
+authority:
+  competency_definitions: this YAML, approved design
+  discipline_boundary: SOFTWARE-ENGINEERING-DISCIPLINE-CATALOG.md
+  approved_ai: AI-ENGINEERING-COMPETENCY-CATALOG.yaml v1.0
+  normative:
+  - ARCHITECTURAL-PRINCIPLES.md
+  - SECURITY-MANIFESTO.md
+semantics:
+  primary_owner: definition stewardship within approved software catalog, not permission or role
+  evidence_candidate: design-time example, not executed evidence, rubric or certification
+  priority: P0-P3 assignment deferred to agreed pilot/05; mandatory applicable controls cannot be deferred
+  levels: L1-L5, Required/Validated/Certified reserved for 05; no agent levels assigned
+  technology_specialization: not alternative generic skill, no automatic certification inheritance, no chosen
+    stack
+  cross_catalog: no merges, no change to approved AI IDs; common taxonomy pending 05
+disciplines:
+- id: CB-DISC-SW-001
+  code: REQ
+  name: Requirements & Domain Engineering
+  competency_count: 11
+  specialization_ids: []
+- id: CB-DISC-SW-002
+  code: ARC
+  name: Software Architecture & Design
+  competency_count: 12
+  specialization_ids:
+  - SW-TECH-DOTNET-12
+- id: CB-DISC-SW-003
+  code: DEV
+  name: Software Construction & Code Engineering
+  competency_count: 15
+  specialization_ids:
+  - SW-TECH-DOTNET-01
+  - SW-TECH-DOTNET-02
+  - SW-TECH-DOTNET-03
+- id: CB-DISC-SW-004
+  code: API
+  name: Backend & Integration Engineering
+  competency_count: 13
+  specialization_ids:
+  - SW-TECH-DOTNET-04
+- id: CB-DISC-SW-005
+  code: UX
+  name: User Experience & Client Engineering
+  competency_count: 11
+  specialization_ids: []
+- id: CB-DISC-SW-006
+  code: DATA
+  name: Data & Persistence Engineering
+  competency_count: 13
+  specialization_ids:
+  - SW-TECH-DOTNET-06
+  - SW-TECH-DOTNET-07
+- id: CB-DISC-SW-007
+  code: QAT
+  name: Software Quality & Test Engineering
+  competency_count: 16
+  specialization_ids:
+  - SW-TECH-DOTNET-08
+- id: CB-DISC-SW-008
+  code: SEC
+  name: Application & Software Security Engineering
+  competency_count: 15
+  specialization_ids: []
+- id: CB-DISC-SW-009
+  code: SCM
+  name: Software Configuration & Build Engineering
+  competency_count: 11
+  specialization_ids:
+  - SW-TECH-DOTNET-05
+  - SW-TECH-DOTNET-09
+  - SW-TECH-DOTNET-10
+- id: CB-DISC-SW-010
+  code: DEL
+  name: Delivery & Release Engineering
+  competency_count: 12
+  specialization_ids: []
+- id: CB-DISC-SW-011
+  code: INF
+  name: Infrastructure & Platform Engineering
+  competency_count: 11
+  specialization_ids: []
+- id: CB-DISC-SW-012
+  code: REL
+  name: Software Reliability & Operations Engineering
+  competency_count: 12
+  specialization_ids: []
+- id: CB-DISC-SW-013
+  code: PERF
+  name: Performance & Scalability Engineering
+  competency_count: 10
+  specialization_ids:
+  - SW-TECH-DOTNET-11
+- id: CB-DISC-SW-014
+  code: MNT
+  name: Software Maintenance & Evolution Engineering
+  competency_count: 9
+  specialization_ids: []
+competencies:
+- id: SW-REQ-01
+  name: Stakeholder & System Boundary Analysis
+  responsibility: Paydaş, sistem sınırı, dış aktör ve kapsam dışı hedefleri belirle.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Context diagram ve kapsam kaydı; çelişki listesi.
+  source_refs: &id001
+  - R01
+  - R02
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-02
+  name: Requirements Elicitation
+  responsibility: Yetkili kaynaklardan ihtiyaç ve kısıt çıkar; varsayımları ayrı işaretle.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Kaynak bağlantılı ihtiyaç listesi ve doğrulama soruları.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-03
+  name: Domain Modeling
+  responsibility: İş kavramları, olaylar, invariants ve bounded context adaylarını tanımla.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Glossary ve domain modeli; çelişkili örneklerin çözümü.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-04
+  name: Business Rule Specification
+  responsibility: Karar kuralları, istisna ve uç durumları ifade et.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Decision table; geçerli/geçersiz örnekler.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-05
+  name: Functional Requirement Specification
+  responsibility: Gözlenebilir sistem davranışını giriş, sonuç ve hata koşullarıyla tanımla.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Sürüm kontrollü gereksinim ve senaryo seti.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-06
+  name: Quality Attribute Requirements
+  responsibility: Performans, erişilebilirlik, reliability, güvenlik ve diğer NFR için ölçülebilir koşul öner.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Metrik, yük/ortam ve kabul kaynağı içeren NFR kaydı.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-07
+  name: Acceptance Criteria Design
+  responsibility: İhtiyacı test edilebilir kabul koşullarına dönüştür.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Pozitif, negatif ve sınır senaryoları; bağımsız review girdisi.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-08
+  name: Requirements Traceability
+  responsibility: İhtiyaç, gereksinim, tasarım ve test referanslarını bağla.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Yetim ve kapsanmayan gereksinim raporu.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-09
+  name: Requirements Conflict Analysis
+  responsibility: Çelişki, boşluk ve feasibility sorunlarını belirle; karar sahibine aktar.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Alternatifler, etki analizi, çözülmemiş karar listesi.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-10
+  name: Requirements Change Impact
+  responsibility: Gereksinim sürüm değişikliğinin contract, data, test ve operasyon etkisini değerlendir.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Impact matrix; güncellenen kabul kriterleri için onay talebi.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REQ-11
+  name: Requirements Validation
+  responsibility: Gereksinimlerin tutarlı, uygulanabilir ve test edilebilir olduğunu gözden geçir.
+  primary_owner: CB-DISC-SW-001
+  kind: technology_neutral
+  evidence_candidate: Review bulguları; business acceptance yetkili paydaşta.
+  source_refs: *id001
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-01
+  name: Architecture Drivers Analysis
+  responsibility: Gereksinim, kısıt ve kalite senaryolarından mimari karar sürücülerini çıkar.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Öncelikleri yetkili kaynağa bağlı driver listesi.
+  source_refs: &id002
+  - R01
+  - R02
+  - R03
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-02
+  name: System Decomposition
+  responsibility: Modül ve bileşenleri cohesion, coupling ve değişim sınırlarına göre ayır.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Component view ve bağımlılık yönleri; örnek change impact.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-03
+  name: Architectural Style Selection
+  responsibility: Monolith, modular monolith, distributed ve event-driven seçeneklerini bağlama göre kıyasla.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Trade-off ve red edilen alternatifleri içeren ADR önerisi.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-04
+  name: Interface Boundary Design
+  responsibility: Bileşen sınırlarında ownership, port ve hata sözleşmeleri tanımla.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Interface model ve dependency rules; API ayrıntısı API'de.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-05
+  name: Domain Architecture
+  responsibility: Domain sınırlarını bağımlılık ve model tutarlılığıyla tasarıma taşı.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Context map ve domain/application/infrastructure sorumlulukları.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-06
+  name: Quality Attribute Trade-off
+  responsibility: Kalite senaryoları arasında çatışmaları analiz et; güvenlikten ödün verme.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Scenario-based trade-off analizi ve kabul koşulu önerisi.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-07
+  name: Distributed System Design
+  responsibility: Dağıtım sınırı, kısmi hata, consistency ve failure domain'leri modelle.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Sequence/failure diagram ve consistency gerekçesi.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-08
+  name: Evolutionary Architecture
+  responsibility: Geri döndürülebilir evrim, değişim sınırı ve uyumluluk stratejisi tasarla.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Migration/transition architecture ve risk kaydı.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-09
+  name: Architecture Decision Records
+  responsibility: Kararı bağlam, alternatif, gerekçe ve sonuç ile kaydet.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Versiyonlu ADR; onaylı karar referansı.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-10
+  name: Architecture Verification
+  responsibility: Bağımlılık ve yapısal fitness kriterleri tanımla, ihlalleri saptayacak test girdisi üret.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Architecture test veya review raporu; bağımsız kabul QAT.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-11
+  name: Architecture Documentation
+  responsibility: Sistem, bileşen, runtime ve deployment görünümlerini tutarlı belgeye dönüştür.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: Kaynak sürümüne bağlı views ve okuyucuya uygun açıklama.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-ARC-12
+  name: Technology Assessment
+  responsibility: Teknoloji adaylarını destek, güvenlik, lisans, portability ve bakım ölçütleriyle kıyasla.
+  primary_owner: CB-DISC-SW-002
+  kind: technology_neutral
+  evidence_candidate: PoC planı ve riskli varsayımlar; stack kararı değil.
+  source_refs: *id002
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-01
+  name: Programming Foundations
+  responsibility: Tip, kontrol akışı, veri yapısı ve algoritmaları problem gereksinimine göre uygula.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Edge-case testli çözüm ve karmaşıklık gerekçesi.
+  source_refs: &id003
+  - R01
+  - R02
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-02
+  name: Code Modularity & Abstraction
+  responsibility: Cohesion ve encapsulation ile test edilebilir küçük birimler oluştur.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Modül değişikliği; dependency ve unit test kanıtı.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-03
+  name: Object & Functional Design
+  responsibility: State, immutability, composition ve polymorphism seçeneklerini uygun kullan.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Örnek model ve davranış testleri.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-04
+  name: Domain Logic Implementation
+  responsibility: İş kurallarını infrastructure bağımlılıklarından ayırarak uygula.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Domain invariants için pozitif ve negatif unit tests.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-05
+  name: Error Handling
+  responsibility: Hata türlerini ayır, kaynakları temizle, hata bilgisini güvenli yay.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Failure-path testleri ve hata sözleşmesi uyumu.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-06
+  name: Concurrency & Synchronization
+  responsibility: Paylaşılan state, race, deadlock ve cancellation koşullarını yönet.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Concurrent test ve kaynak temizleme senaryosu.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-07
+  name: Asynchronous Programming
+  responsibility: I/O bekleme, timeout ve cancellation yönetimini kontrollü yap.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Cancellation/timeout testleri, unbounded fan-out yok.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-08
+  name: Resource Lifecycle Management
+  responsibility: Dosya, bağlantı, memory ve diğer kaynakları sınırlı yaşam döngüsüyle kullan.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Leak/cleanup testleri ve ölçüm.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-09
+  name: Dependency Injection & Composition
+  responsibility: Bağımlılıkları açık sözleşme, yaşam döngüsü ve test seam ile bağla.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Composition root ve bağımlılık testi.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-10
+  name: Defensive Coding
+  responsibility: Beklenmeyen girdiyi, null ve sınır koşullarını güvenli ele al.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Negative tests; güvenlik policy yerine geçmez.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-11
+  name: Unit Test Authoring
+  responsibility: Kodun gözlenebilir davranışını izole ve tekrarlanabilir testlerle doğrula.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Unit test suite; bağımsız review QAT.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-12
+  name: Code Review Engineering
+  responsibility: Değişikliği correctness, maintainability ve security açısından incele.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Reproducible findings; kendi değişikliğini tek başına onaylama yok.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-13
+  name: Static Analysis Remediation
+  responsibility: Compiler/linter/analyzer bulgularının kök nedenini gider.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Önce/sonra raporu; suppression gerekçe ve yetkili review.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-14
+  name: Refactoring
+  responsibility: Dış davranışı koruyarak iç yapıyı iyileştir.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Davranış regression suite ve küçük değişiklik diff'i.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEV-15
+  name: Debugging & Fault Isolation
+  responsibility: Hatalı davranışı yeniden üret, hipotezleri ölçümle ele ve düzelt.
+  primary_owner: CB-DISC-SW-003
+  kind: technology_neutral
+  evidence_candidate: Minimal reproduction, root cause, regression test.
+  source_refs: *id003
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-01
+  name: Service Contract Design
+  responsibility: Operasyon, input/output, hata ve pre/postcondition sözleşmesi tanımla.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Versiyonlu contract ve valid/invalid örnekler.
+  source_refs: &id004
+  - R01
+  - R02
+  - R04
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-02
+  name: HTTP API Engineering
+  responsibility: HTTP method, status, caching ve idempotency semantiğini doğru uygula.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: API contract ve protocol-level test.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-03
+  name: Service Endpoint Implementation
+  responsibility: Domain use case'lerini güvenli servis sınırında sun.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Endpoint tests; validation ve auth bağlantısı.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-04
+  name: API Compatibility & Versioning
+  responsibility: Breaking change tespiti, geçiş ve backward compatibility tasarla.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Contract diff ve consumer migration planı.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-05
+  name: External System Integration
+  responsibility: Dış servisleri adapter, erişim ve hata sözleşmesiyle bağla.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Mock/sandbox integration tests; canlı erişim izinsiz değil.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-06
+  name: Messaging & Event Contracts
+  responsibility: Event identity, schema, delivery ve ordering beklentilerini tanımla.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Producer/consumer contracts ve duplicate/out-of-order tests.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-07
+  name: Idempotent Operations
+  responsibility: Tekrar çağrıda iş etkisinin çoğalmasını önle.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Idempotency key ve repeated/concurrent request tests.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-08
+  name: Distributed Transaction Patterns
+  responsibility: Kısmi başarı, compensation ve transactional outbox seçeneklerini değerlendir.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Failure matrix; reconciliation ve data invariant testleri.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-09
+  name: Timeout & Retry Policies
+  responsibility: Bounded retry, backoff, jitter ve timeout tasarla; belirsiz etkiyi önce doğrula.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Transient/permanent/unknown outcome testleri.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-10
+  name: Service Resilience Patterns
+  responsibility: Circuit breaking, bulkhead ve backpressure gereksinimini uygula.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Failure injection altında izolasyon ve recovery kanıtı.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-11
+  name: API Error & Serialization Design
+  responsibility: Tutarlı hata gövdesi, validation ve veri biçimi oluştur; iç ayrıntıyı sızdırma.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Schema ve error response tests.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-12
+  name: Integration Contract Verification
+  responsibility: Consumer/provider uyumunu test et ve değişiklik etkisini göster.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Contract test raporu ve bağımsız review girdisi.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-API-13
+  name: Background Job Engineering
+  responsibility: Job lifecycle, concurrency, schedule, cancellation ve tekrar işleme semantiği uygula.
+  primary_owner: CB-DISC-SW-004
+  kind: technology_neutral
+  evidence_candidate: Restart, duplicate ve cancellation tests.
+  source_refs: *id004
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-01
+  name: User Interaction Requirements
+  responsibility: Kullanıcı görevleri, hata senaryoları ve erişim ihtiyaçlarını çıkar.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Task flow ve kullanıcı senaryoları; REQ baseline referansı.
+  source_refs: &id005
+  - R01
+  - R02
+  - R05
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-02
+  name: Information Architecture
+  responsibility: İçeriği anlaşılır navigation ve hiyerarşi ile düzenle.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Navigation map ve doğrulanabilir görev yolu.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-03
+  name: Interaction & Feedback Design
+  responsibility: Loading, empty, error, success ve recovery durumlarını tasarla.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: State matrix ve prototip.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-04
+  name: Accessible Interface Engineering
+  responsibility: Uygulanabilir erişilebilirlik kriterlerini semantik, keyboard ve assistive technology davranışına
+    taşı.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Otomatik ve manuel erişilebilirlik bulguları; hedef seviye proje kararı.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-05
+  name: Responsive Interface Engineering
+  responsibility: Ekran ve input çeşitliliğinde kullanım sürekliliğini sağla.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Viewport ve input modality testleri.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-06
+  name: Client State Management
+  responsibility: Local, remote ve transient state'i tutarlı ve sınırlı yönet.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Race/stale data ve recovery tests.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-07
+  name: UI Component Engineering
+  responsibility: Tekrar kullanılabilir, erişilebilir ve contract uyumlu UI bileşenleri geliştir.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Component tests ve varyant örnekleri.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-08
+  name: Client API Integration
+  responsibility: Servis contract, hata, timeout ve cancellation davranışını arayüze aktar.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Mocked integration tests; offline/error states.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-09
+  name: Client Data Protection
+  responsibility: Hassas veriyi browser/client storage ve rendering aşamasında minimize et.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Storage/rendering security tests; server auth zorunlu.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-10
+  name: Usability Validation
+  responsibility: Temsili görevlerle kullanım sorunlarını gözlemler ve raporlar.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Task protocol, bulgular ve iyileştirme önerisi; bağımsız acceptance ayrı.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-UX-11
+  name: Internationalization & Localization
+  responsibility: Dil, tarih, sayı, metin yönü ve locale davranışını ayır.
+  primary_owner: CB-DISC-SW-005
+  kind: technology_neutral
+  evidence_candidate: Locale testleri ve fallback örnekleri.
+  source_refs: *id005
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-01
+  name: Conceptual & Logical Data Modeling
+  responsibility: Varlık, ilişki, kimlik ve invariant'ları veriye dönüştür.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Logical model ve sample invariant checks.
+  source_refs: &id006
+  - R01
+  - R02
+  - R03
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-02
+  name: Physical Schema Design
+  responsibility: Veri türü, constraint, partition ve storage seçeneklerini bağlama göre seç.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Schema DDL önerisi ve integrity tests.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-03
+  name: Relational Query Engineering
+  responsibility: Join, aggregation ve filtrelemeyi doğru ve güvenli ifade et.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Query correctness tests ve query plan.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-04
+  name: Persistence Abstraction
+  responsibility: Repository/data mapper veya doğrudan erişim trade-off'unu belirle.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Data access contract ve integration tests.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-05
+  name: Transaction & Isolation Design
+  responsibility: Atomicity, isolation, lost update ve concurrency koşullarını yönet.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Concurrent transaction tests ve consistency gerekçesi.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-06
+  name: Indexing & Query Optimization
+  responsibility: Query plan ve workload ölçümüne göre index ve query iyileştir.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Önce/sonra plan ve ölçüm; write-cost analizi.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-07
+  name: Data Migration Engineering
+  responsibility: Şema/veri geçişini compatibility, validation ve recovery ile tasarla.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Dry-run, forward/rollback veya restore planı; production onayı ayrı.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-08
+  name: Data Quality Engineering
+  responsibility: Completeness, uniqueness, validity ve reconciliation kurallarını tanımla.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Quality checks ve hata karantina raporu.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-09
+  name: Data Lifecycle & Retention
+  responsibility: Yetkili retention, deletion ve minimization kurallarını uygulamaya dönüştür.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Deletion ve retention tests; politika değiştirmez.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-10
+  name: Data Access Isolation
+  responsibility: Tenant/resource sınırı ve veri scope'unu persistence katmanında koru.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Cross-tenant deny tests; SEC policy ve GE agent scope ayrı.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-11
+  name: Data Pipeline Engineering
+  responsibility: Batch/stream aktarımını schema, checkpoint, deduplication ve hata izolasyonuyla tasarla.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Replay ve reconciliation tests.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-12
+  name: Backup & Restore Engineering
+  responsibility: Veri kurtarılabilirliğini restore deneyi ve bütünlük doğrulamasıyla kanıtla.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Restore raporu; RPO/RTO hedefleri yetkili kaynaktan.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DATA-13
+  name: Data Store Selection
+  responsibility: Relational, document, key-value ve diğer depolama modellerini workload'a göre kıyasla.
+  primary_owner: CB-DISC-SW-006
+  kind: technology_neutral
+  evidence_candidate: Consistency, cost, operational burden ve exit strategy analizi.
+  source_refs: *id006
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-01
+  name: Test Strategy & Risk Analysis
+  responsibility: Gereksinim ve riske göre test kapsamı, katman ve ortam tasarla.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Risk-test matrix ve kapsam dışı gerekçesi.
+  source_refs: &id007
+  - R01
+  - R02
+  - R06
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-02
+  name: Test Case Design
+  responsibility: Equivalence, boundary ve decision table ile senaryolar türet.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Traceable test cases ve expected results.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-03
+  name: Test Data Engineering
+  responsibility: Temsili, sentetik veya yetkili maskelenmiş test verisi oluştur.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Provenance, coverage ve leakage kontrolü.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-04
+  name: Test Automation Engineering
+  responsibility: Testleri deterministik, izole ve tekrar çalıştırılabilir yap.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Automation suite, execution metadata ve failure output.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-05
+  name: Unit Test Assessment
+  responsibility: Üretici unit testlerinin davranış ve hata kapsamasını bağımsız incele.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Gap report ve bağımsız test örnekleri.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-06
+  name: Integration Testing
+  responsibility: Gerçekçi bileşen sınırlarını kontrollü ortamda doğrula.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Integration results; versioned dependencies.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-07
+  name: System & End-to-End Testing
+  responsibility: Kullanıcı/iş akışını gerçekçi sistem sınırlarında doğrula.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Scenario execution ve expected/actual kayıtları.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-08
+  name: Regression Testing
+  responsibility: Değişiklikten etkilenen eski davranışları koru.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Versioned baseline ve regression sonuçları.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-09
+  name: Non-functional Test Coordination
+  responsibility: Security, load, resilience ve accessibility test kapsamını koordine et.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Domain kanıt referansları ve eksiklik raporu.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-10
+  name: Property-based & Generative Testing
+  responsibility: Invariant'lar üzerinden geniş girdi uzayını test et.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Seed, minimal counterexample ve reproducibility.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-11
+  name: Test Environment & Fixture Isolation
+  responsibility: Testlerin bağımsız state ve versiyonlu fixture kullanmasını sağla.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Order-independent runs ve cleanup evidence.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-12
+  name: Defect Reproduction & Reporting
+  responsibility: Hata, şiddet, etki ve yeniden üretim adımlarını kaydet.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Defect record ve fix verification.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-13
+  name: Quality Gate Criteria Design
+  responsibility: Test ve review sonuçlarından versioned, ölçülebilir ürün kabul kriteri tasarla.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Gate spec; protected enforcement HE/DEL ve yetkili approval ayrı.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-14
+  name: Independent Product Verification
+  responsibility: Üreticiden bağımsız biçimde artifact ve acceptance evidence incele.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Artifact digest, findings, pass/fail/blocked önerisi; self-approval yok.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-15
+  name: Test Evidence Integrity
+  responsibility: Test konfigürasyonu, sonuç ve artifact kimliğini korunmuş kayda bağla.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Tamper detection ve provenance referansı.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-QAT-16
+  name: Flaky Test Analysis
+  responsibility: Nondeterminism ve ortam kaynaklı kararsızlığı bul ve giderilmesini doğrula.
+  primary_owner: CB-DISC-SW-007
+  kind: technology_neutral
+  evidence_candidate: Tekrarlı kontrollü test raporu; başarısızlık gizlenmez.
+  source_refs: *id007
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-01
+  name: Application Threat Modeling
+  responsibility: Ürün asset, trust boundary, attack surface ve abuse case'lerini modelle.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Threat model, mitigations ve residual risk kaydı.
+  source_refs: &id008
+  - R01
+  - R06
+  - R07
+  - R08
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-02
+  name: Security Requirements Engineering
+  responsibility: Risk ve veri sınıfından doğrulanabilir ürün kontrol gereksinimleri türet.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Traceable security requirements; CB-SP referansları.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-03
+  name: Authentication Engineering
+  responsibility: Uygulama principal, session ve credential doğrulama akışlarını tasarla.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Positive/negative auth tests; identity spoofing checks.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-04
+  name: Application Authorization Engineering
+  responsibility: Resource, operation ve tenant düzeyinde deny-by-default authorization uygula.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Unauthorized/cross-tenant negative tests; agent authority ayrı.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-05
+  name: Input Validation & Output Encoding
+  responsibility: Untrusted input, injection ve unsafe rendering riskini azalt.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Boundary/negative tests ve güvenli encoding.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-06
+  name: Secrets & Credential Handling
+  responsibility: Secret'ı kaynak, log ve client'tan uzak tut; rotasyon ve scoped access tasarla.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Secret scan, redaction ve revocation test girdisi.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-07
+  name: Cryptographic Control Selection
+  responsibility: Onaylı primitive/protocol ve key lifecycle seçeneklerini riskle eşle.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Crypto review ve misconfiguration checks; özel crypto icat edilmez.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-08
+  name: Data Protection Engineering
+  responsibility: Saklama, aktarım, minimization ve erişim kontrollerini uygula.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Data flow ve leakage/retention testleri.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-09
+  name: Secure Session & Client Controls
+  responsibility: Session invalidation, browser trust ve client-side riskleri ele al.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Session lifecycle ve misuse tests.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-10
+  name: Software Supply Chain Risk Analysis
+  responsibility: Dependency, artifact, license, provenance ve vulnerability riskini değerlendir.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: SBOM, risk findings ve remediation; SCM/DEL uygular.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-11
+  name: Vulnerability Assessment
+  responsibility: Yetkili kapsamda statik/dinamik/dependency analizini değerlendir.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Reproducible findings, false-positive gerekçesi, scope kaydı.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-12
+  name: Security Testing Design
+  responsibility: Abuse case, negatif kontrol ve izole adversarial test planı oluştur.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Security test cases ve independent review girdisi.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-13
+  name: Secure Configuration Review
+  responsibility: Varsayılan ayar, network, secret ve servis erişimi riskini denetle.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Config diff ve denied-path evidence.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-14
+  name: Vulnerability Remediation & Verification
+  responsibility: Bulguyu önceliklendir, güvenli düzeltmeyi ve regression etkisini doğrula.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Fix evidence, residual risk ve independent verification.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SEC-15
+  name: Application Security Incident Support
+  responsibility: Ürün zafiyeti ve olası ihlal için containment ve remediation girdisi sağla.
+  primary_owner: CB-DISC-SW-008
+  kind: technology_neutral
+  evidence_candidate: Impact assessment, evidence refs ve authorized recovery önerisi.
+  source_refs: *id008
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-01
+  name: Version Control Engineering
+  responsibility: Source diff, commit lineage, tagging ve history'yi izlenebilir yönet.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Commit graph ve change-to-requirement trace.
+  source_refs: &id009
+  - R01
+  - R02
+  - R06
+  - R09
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-02
+  name: Branch & Merge Strategy
+  responsibility: Branch, merge, conflict resolution ve review politikalarını teknik olarak destekle.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Merge checks ve conflict reproduction; protected merge yetkili.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-03
+  name: Change Set Management
+  responsibility: Küçük, açıklanabilir ve geri izlenebilir değişiklik paketleri oluştur.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Scoped diff ve change rationale.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-04
+  name: Dependency Management
+  responsibility: Version pinning, lockfile, compatibility ve güncelleme etkisini yönet.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Resolved dependency graph ve update tests.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-05
+  name: Build Definition Engineering
+  responsibility: Build adımlarını girdiler, toolchain ve çıktı sözleşmesiyle tanımla.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Build manifest ve clean build log.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-06
+  name: Reproducible Build Engineering
+  responsibility: Build environment ve girdileri sabitle; determinism sınırlarını açıkla.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Tekrarlı build digest karşılaştırması ve fark gerekçesi.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-07
+  name: Software Bill of Materials
+  responsibility: Artifact'ın bileşen ve dependency envanterini oluştur.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Artifact'a bağlı SBOM ve completeness kontrolü.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-08
+  name: Artifact Identity & Provenance
+  responsibility: Build kaynağı, digest ve üretim koşullarını bağla.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Doğrulanabilir provenance record; güvenlik onayı değil.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-09
+  name: Package & Version Management
+  responsibility: Paket sözleşmesi, sürüm ve compatibility kurallarını uygula.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Versioned package ve consumer compatibility checks.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-10
+  name: Configuration Baseline Management
+  responsibility: Ürün config sürümlerini ve değişiklik izini koru; secret değerini depolama.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: Config baseline ve drift diff.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-SCM-11
+  name: License & Dependency Evidence
+  responsibility: Dependency lisans ve kullanım kısıtlarını kayıt altına al.
+  primary_owner: CB-DISC-SW-009
+  kind: technology_neutral
+  evidence_candidate: License inventory ve review talebi; hukuk kararı değil.
+  source_refs: *id009
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-01
+  name: Continuous Integration Engineering
+  responsibility: Her değişiklik için izole build, test ve sonuç kaydı tasarla.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Pipeline run manifest ve failed-check behavior.
+  source_refs: &id010
+  - R01
+  - R02
+  - R06
+  - R09
+  - R10
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-02
+  name: Pipeline Security & Isolation
+  responsibility: Runner identity, scoped credentials, trusted scripts ve protected controls tasarla.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Runner permission ve malicious-change denial evidence.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-03
+  name: Automated Quality Gate Integration
+  responsibility: QAT/SEC gate kararını pipeline'da fail-closed uygula.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Negative tests; producer gate değiştirerek geçemez.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-04
+  name: Artifact Promotion Engineering
+  responsibility: Aynı digest'li doğrulanmış artifact'ı ortamlar arası taşı.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Promotion manifest, integrity check ve approval refs.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-05
+  name: Release Manifest & Notes
+  responsibility: Artifact, dependency, config, migration ve risk değişikliklerini belgeye bağla.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Release manifest, change notes ve trace links.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-06
+  name: Deployment Strategy Engineering
+  responsibility: Riskle uyumlu rolling, blue-green veya canary yaklaşımını seç.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Deployment plan, health checks ve stop conditions.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-07
+  name: Progressive Delivery Verification
+  responsibility: Kademeli rollout için gözlenebilir kabul/abort koşulları oluştur.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Canary comparison ve abort evidence; security muafiyeti yok.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-08
+  name: Rollback & Roll-forward Planning
+  responsibility: Code, config ve data geri dönüş sınırlarını tasarla.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Rehearsal ve compatibility matrix; dış etki otomatik geri alınmaz.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-09
+  name: Database Release Coordination
+  responsibility: Schema geçişi ile uygulama rollout sırasını koordine et.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Expand/contract planı ve migration gates; DATA uygulama sahibi.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-10
+  name: Release Approval Integration
+  responsibility: Artifact digest ve environment ile bağlı yetkili onayları doğrula.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Approval-binding test; approval yoksa blocked.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-11
+  name: Post-deployment Verification
+  responsibility: Release sonrası smoke ve service health kanıtı değerlendir.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Version-bound smoke results ve authorized outcome.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-DEL-12
+  name: Delivery Metrics Engineering
+  responsibility: Teslimat akışını tanımlı payda ve zaman penceresiyle ölç.
+  primary_owner: CB-DISC-SW-010
+  kind: technology_neutral
+  evidence_candidate: Versioned metric definitions ve trend; bireysel puanlama değil.
+  source_refs: *id010
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-01
+  name: Infrastructure Architecture
+  responsibility: Compute, storage, network ve failure domain'leri iş yüküne göre tasarla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Infrastructure view ve capacity/risk varsayımları.
+  source_refs: &id011
+  - R01
+  - R02
+  - R06
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-02
+  name: Environment Provisioning
+  responsibility: Development/test/staging/production kaynaklarını kontrollü oluşturma sözleşmesi tanımla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Provisioning plan ve isolated dry run.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-03
+  name: Infrastructure as Code
+  responsibility: Altyapı değişikliklerini versioned declarative plan ve review'a bağla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Plan diff, idempotency check ve approved apply koşulu.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-04
+  name: Container & Runtime Packaging
+  responsibility: Uygulama runtime bağımlılıklarını sınırlandırılmış ve doğrulanabilir paketle.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Image manifest ve digest; privilege checks.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-05
+  name: Network & Service Connectivity
+  responsibility: Egress/ingress, service discovery ve segmentasyonu tanımla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Connectivity matrix ve deny-path testleri.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-06
+  name: Environment Identity & Secret Integration
+  responsibility: Servis kimliği ve secret injection'ı güvenli çalışma ortamına bağla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Scoped identity ve revocation test girdisi.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-07
+  name: Environment Configuration & Drift
+  responsibility: Desired state, config overrides ve drift detection tasarla.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Environment diff, secret-free baseline ve remediation plan.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-08
+  name: Resource Isolation & Quotas
+  responsibility: Workload isolation, quota ve resource exhaustion kontrollerini kur.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Cross-boundary ve limit-exceeded tests.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-09
+  name: Infrastructure Resilience
+  responsibility: Redundancy, failure domains ve recovery mekanizmalarını gerekçelendir.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Failure simulation ve restore planı.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-10
+  name: Platform Portability Assessment
+  responsibility: Provider-specific dependency ve migration seçeneklerini analiz et.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Portability matrix ve exit constraints; agent adapter ayrı.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-INF-11
+  name: Infrastructure Cost Visibility
+  responsibility: Kaynak tüketimini workload ve ortamla ilişkilendir.
+  primary_owner: CB-DISC-SW-011
+  kind: technology_neutral
+  evidence_candidate: Usage and cost allocation report; bütçe onayı 04.
+  source_refs: *id011
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-01
+  name: Service Reliability Modeling
+  responsibility: Critical user journey, dependency ve failure modes'u belirle.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Reliability model ve failure impact matrix.
+  source_refs: &id012
+  - R01
+  - R02
+  - R11
+  - R12
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-02
+  name: SLI & SLO Engineering
+  responsibility: Kullanıcı etkisini ölçen SLI, pencere ve SLO öner.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Metric definitions, measurement source ve approval requirement.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-03
+  name: Error Budget Analysis
+  responsibility: SLO tüketimini ve delivery trade-off'unu değerlendir.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Error budget report; güvenlik muafiyeti veya izin değil.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-04
+  name: Application Observability Design
+  responsibility: Trace, metric, log ve correlation sözleşmelerini tasarla.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Telemetry plan ve redaction rules; audit evidence ayrı.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-05
+  name: Service Instrumentation
+  responsibility: Uygulama sinyallerini düşük sızıntı ve ölçülebilir overhead ile üret.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Instrumentation test ve correlation örnekleri.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-06
+  name: Monitoring & Alert Engineering
+  responsibility: User-impact ve actionability temelli alarm koşulları belirle.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Alert rules ve simulated failure evidence.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-07
+  name: Operational Runbook Engineering
+  responsibility: Tanı, containment, escalation ve recovery adımlarını yaz.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Versioned runbook; izin ve stop koşulları.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-08
+  name: Operational Incident Response
+  responsibility: Olayı sınıflandır, etkiyi sınırla, kanıtı koru ve yetkili kurtarma planla.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Timeline ve incident evidence; security olayında GE/SEC eskalasyonu.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-09
+  name: Post-incident Analysis
+  responsibility: Sistemik neden ve önleyici değişiklikleri kanıtla ilişkilendir.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Blameless postmortem ve action tracking.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-10
+  name: Service Recovery Verification
+  responsibility: Restart, failover ve restore sonrasında service/data durumunu doğrula.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Recovery drill results ve validated state; blind retry yok.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-11
+  name: Capacity & Saturation Monitoring
+  responsibility: Kullanım, headroom ve dependency saturation sinyallerini izle.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Capacity trend ve exhaustion alarm testleri.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-REL-12
+  name: Toil & Operational Automation
+  responsibility: Tekrarlanan düşük riskli işlemleri kontrollü otomasyona dönüştür.
+  primary_owner: CB-DISC-SW-012
+  kind: technology_neutral
+  evidence_candidate: Runbook automation proposal ve failure tests; scope genişlemez.
+  source_refs: *id012
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-01
+  name: Workload Modeling
+  responsibility: Gerçekçi arrival rate, payload, concurrency ve user journey dağılımı tanımla.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Workload profile ve temsil sınırı.
+  source_refs: &id013
+  - R01
+  - R02
+  - R11
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-02
+  name: Performance Acceptance Criteria
+  responsibility: NFR'ı ölçüm koşulu, percentile, throughput ve kaynak metriğine dönüştür.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: REQ ile traceable test protocol.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-03
+  name: Benchmark Engineering
+  responsibility: Karşılaştırılabilir environment, warm-up, sample ve variance koşulları tasarla.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Reproducible baseline ve raw results.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-04
+  name: Load & Stress Testing
+  responsibility: Beklenen ve aşırı yük altında davranış ve sınırları ölç.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Latency distribution, saturation ve failure profile.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-05
+  name: Soak & Resource Leak Testing
+  responsibility: Uzun süreli yük altında kaynak tüketimi ve degradation gözle.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Time-series ve leak evidence.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-06
+  name: Profiling & Bottleneck Analysis
+  responsibility: CPU, memory, I/O ve dependency beklemelerinin nedenini belirle.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Profile trace ve validated bottleneck hypothesis.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-07
+  name: Caching & Invalidation Design
+  responsibility: Cache scope, freshness, invalidation ve güvenlik sınırını değerlendir.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Hit/miss, stale data ve cross-scope testleri.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-08
+  name: Scalability & Capacity Modeling
+  responsibility: Horizontal/vertical scaling ve queue limits seçeneklerini ölçümle kıyasla.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Capacity curve ve assumptions; INF/REL uygular.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-09
+  name: Performance Regression Analysis
+  responsibility: Değişiklik sonrası aynı koşullarda performans etkisini değerlendir.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Baseline comparison ve uncertainty; QAT bağımsız gate.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-PERF-10
+  name: Cost Efficiency Analysis
+  responsibility: Kaynak maliyeti ile iş yükü çıktısı arasında ölçülebilir ilişki kur.
+  primary_owner: CB-DISC-SW-013
+  kind: technology_neutral
+  evidence_candidate: Cost per successful operation ve trade-off; güvenlik gevşetilmez.
+  source_refs: *id013
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-01
+  name: Legacy System Comprehension
+  responsibility: Mevcut kod, bağımlılık ve davranışı kanıtla haritala.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: System map ve unknowns listesi; varsayım açık.
+  source_refs: &id014
+  - R01
+  - R02
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-02
+  name: Change Impact Analysis
+  responsibility: Kod, contract, data, config ve operasyon etkilerini değerlendir.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Impact matrix ve regression planı.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-03
+  name: Corrective Maintenance
+  responsibility: Üretim hatasını yeniden üret, düzeltme kapsamını ve regression gereksinimini belirle.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Bug reproduction ve fix planı; DEV uygular.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-04
+  name: Technical Debt Assessment
+  responsibility: Bakım maliyeti, risk ve değişim engellerini görünür kıl.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Debt register ve ölçülebilir iyileştirme adayları; öncelik kararı ayrı.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-05
+  name: Compatibility & Deprecation
+  responsibility: Eski consumer'ları, geçiş sürelerini ve kaldırma koşullarını değerlendir.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Deprecation notice ve usage evidence; yetkili karar gerekli.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-06
+  name: System Modernization Planning
+  responsibility: Incremental migration, replacement ve coexistence seçeneklerini karşılaştır.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Transition plan ve rollback/recovery sınırı.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-07
+  name: Dependency Upgrade Impact
+  responsibility: Runtime/framework upgrade için compatibility ve security etkisini incele.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Upgrade matrix, tests ve exit strategy; SCM sürüm yönetir.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-08
+  name: Technical Documentation Maintenance
+  responsibility: Ürün kurulumu, davranışı, API kullanımı ve değişiklik belgelerini güncel tut.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Artifact version ile bağlı docs ve validation; KE publication authority ayrı.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+- id: SW-MNT-09
+  name: End-of-life & Decommissioning
+  responsibility: Servisin kapanışında veri, erişim, tüketici ve kanıt gereksinimlerini belirle.
+  primary_owner: CB-DISC-SW-014
+  kind: technology_neutral
+  evidence_candidate: Decommission checklist ve authorized approval; izinsiz silme yok.
+  source_refs: *id014
+  source_relation: CodeBears original synthesis; thematic reference, not verbatim standard requirement
+  definition_status: approved_design
+technology_profiles:
+- id: DOTNET
+  status: candidate_not_selected
+  competencies:
+  - id: SW-TECH-DOTNET-01
+    name: C# Language & Type System
+    parent_competency_id: SW-DEV-01
+    primary_owner: CB-DISC-SW-003
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: C# type safety, generics, nullable reference types ve collection kullanımını problemle
+      eşle.
+    evidence_candidate: Compiler/analyzer ve edge-case tests.
+    source_refs:
+    - R13
+    - R03
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-02
+    name: C# Asynchrony & Cancellation
+    parent_competency_id: SW-DEV-07
+    primary_owner: CB-DISC-SW-003
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Task, async/await ve CancellationToken ile bounded async işlemleri kur.
+    evidence_candidate: Timeout/cancellation tests; blocking wait analizi.
+    source_refs:
+    - R13
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-03
+    name: .NET Composition & DI
+    parent_competency_id: SW-DEV-09
+    primary_owner: CB-DISC-SW-003
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Service lifetime ve composition root'u .NET DI ile uygula.
+    evidence_candidate: Lifetime mismatch ve scoped resolution testleri.
+    source_refs:
+    - R14
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-04
+    name: ASP.NET Core Endpoint Engineering
+    parent_competency_id: SW-API-03
+    primary_owner: CB-DISC-SW-004
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Middleware, routing, request binding ve hata handling ile endpoint geliştir.
+    evidence_candidate: HTTP integration tests ve middleware order review.
+    source_refs:
+    - R14
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-05
+    name: ASP.NET Core Configuration
+    parent_competency_id: SW-SCM-10
+    primary_owner: CB-DISC-SW-009
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Options/configuration kaynaklarını ortam ayrımı ve secret referanslarıyla yönet.
+    evidence_candidate: Config precedence ve invalid configuration tests.
+    source_refs:
+    - R14
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-06
+    name: EF Core Mapping & Querying
+    parent_competency_id: SW-DATA-04
+    primary_owner: CB-DISC-SW-006
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Entity mapping, change tracking ve sorgu davranışını EF Core ile uygula.
+    evidence_candidate: Gerçekçi provider integration tests; generated SQL review.
+    source_refs:
+    - R15
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-07
+    name: EF Core Migrations
+    parent_competency_id: SW-DATA-07
+    primary_owner: CB-DISC-SW-006
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Migration üretimi, dry run ve schema uyumluluğunu EF Core ile yönet.
+    evidence_candidate: Migration script ve rehearsal; production approval ayrı.
+    source_refs:
+    - R15
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-08
+    name: .NET Test Toolchain
+    parent_competency_id: SW-QAT-04
+    primary_owner: CB-DISC-SW-007
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Uygun .NET test runner ve framework ile reproducible test koşusu tasarla.
+    evidence_candidate: Pinned SDK/runner ve test results.
+    source_refs:
+    - R16
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-09
+    name: .NET Package & Restore
+    parent_competency_id: SW-SCM-04
+    primary_owner: CB-DISC-SW-009
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: NuGet dependency resolution ve lock file davranışını yönet.
+    evidence_candidate: Locked restore ve dependency diff.
+    source_refs:
+    - R17
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-10
+    name: .NET Build & Publish
+    parent_competency_id: SW-SCM-05
+    primary_owner: CB-DISC-SW-009
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: SDK/MSBuild proje ve publish girdilerini sabitle.
+    evidence_candidate: Clean build/publish manifest; SDK ve target framework kayıtlı.
+    source_refs:
+    - R03
+    - R17
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-11
+    name: .NET Runtime Diagnostics
+    parent_competency_id: SW-PERF-06
+    primary_owner: CB-DISC-SW-013
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: Runtime counter, trace ve gerektiğinde dump ile bottleneck'i incele.
+    evidence_candidate: Redacted diagnostics ve validated hypothesis.
+    source_refs:
+    - R18
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+  - id: SW-TECH-DOTNET-12
+    name: .NET Service Architecture Application
+    parent_competency_id: SW-ARC-04
+    primary_owner: CB-DISC-SW-002
+    kind: technology_specialization
+    technology_profile: DOTNET
+    responsibility: .NET proje/assembly ve interface sınırlarını seçilen mimariyle eşle.
+    evidence_candidate: Dependency tests, ADR ve interface contracts.
+    source_refs:
+    - R03
+    definition_status: approved_design
+    activation: only_if_project_selects_technology
+sources:
+  R01:
+    title: IEEE CS SWEBOK v4.0, knowledge areas
+    url: https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics
+    scope: Kapsam kontrolü; 18 knowledge area, CodeBears disiplinleri birebir kopyası değil.
+    verification_depth: arama özeti; doğrudan sayfa açımı başarısız
+  R02:
+    title: SFIA v9 / SWEBOK v4 mapping
+    url: https://sfia-online.org/en/tools-and-resources/bodies-of-knowledge/swebok-software-engineering-body-of-knowledge/swebok4-sfia9-the-guide-to-the-software-engineering-body-of-knowledge
+    scope: Yetkinlik alanı ve KA karşılaştırması; SFIA seviye modeli aktarılmadı.
+    verification_depth: sayfa metni
+  R03:
+    title: Microsoft .NET Architecture Guides
+    url: https://dotnet.microsoft.com/en-us/learn/dotnet/architecture-guides
+    scope: Mimari örnekler; platform seçimi değil.
+    verification_depth: arama özeti
+  R04:
+    title: OpenAPI Specification 3.1
+    url: https://spec.openapis.org/oas/v3.1.html
+    scope: HTTP contract tanımı; sürüm seçimi ve uyum iddiası yok.
+    verification_depth: arama özeti
+  R05:
+    title: W3C WCAG 2 overview
+    url: https://www.w3.org/WAI/standards-guidelines/wcag/
+    scope: Erişilebilirlik için ölçülebilir kriterler; hedef conformance seviyesi belirlenmedi.
+    verification_depth: sayfa metni
+  R06:
+    title: NIST SSDF v1.1
+    url: https://csrc.nist.gov/Pubs/sp/800/218/Final
+    scope: Secure SDLC ve vulnerability mitigation; normatif uyumluluk iddiası değil.
+    verification_depth: arama özeti; doğrudan sayfa açımı başarısız
+  R07:
+    title: OWASP ASVS
+    url: https://owasp.org/projects/asvs/
+    scope: Web uygulaması teknik kontrol test kapsamı; ASVS level atanmadı.
+    verification_depth: arama özeti; doğrudan sayfa açımı başarısız
+  R08:
+    title: OWASP ASVS 5.0.0 downloads
+    url: https://asvs.owasp.org/downloads/
+    scope: ASVS referans sürümü; madde bazlı uyumluluk analizi değil.
+    verification_depth: arama özeti
+  R09:
+    title: SLSA v1.2 build track
+    url: https://slsa.dev/spec/v1.2/build-track-basics
+    scope: Build provenance ve supply-chain sınırı; SLSA level iddiası yok.
+    verification_depth: arama özeti
+  R10:
+    title: DORA software delivery performance metrics
+    url: https://dora.dev/guides/dora-metrics/
+    scope: Teslimat akışı ve iyileştirme ölçümü; kişi sıralaması veya sabit eşik yok.
+    verification_depth: arama özeti
+  R11:
+    title: Google SRE Workbook
+    url: https://sre.google/workbook/table-of-contents/
+    scope: SLO, monitoring, incident, overload, canary.
+    verification_depth: içindekiler sayfası
+  R12:
+    title: OpenTelemetry Signals
+    url: https://opentelemetry.io/docs/concepts/signals/
+    scope: Telemetry sinyalleri; audit evidence ayrı.
+    verification_depth: arama özeti
+  R13:
+    title: Microsoft C# async
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/async
+    scope: C# async/await specialization.
+    verification_depth: arama özeti
+  R14:
+    title: Microsoft ASP.NET Core fundamentals
+    url: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/index
+    scope: DI, configuration, middleware specialization.
+    verification_depth: arama özeti
+  R15:
+    title: Microsoft EF Core overview
+    url: https://learn.microsoft.com/en-us/ef/core/
+    scope: ORM ve persistence specialization.
+    verification_depth: arama özeti
+  R16:
+    title: Microsoft .NET testing
+    url: https://learn.microsoft.com/en-us/dotnet/core/testing/
+    scope: Test toolchain specialization.
+    verification_depth: arama özeti
+  R17:
+    title: Microsoft NuGet PackageReference
+    url: https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files
+    scope: Paket yönetimi ve lock file.
+    verification_depth: arama özeti
+  R18:
+    title: Microsoft .NET diagnostics
+    url: https://learn.microsoft.com/en-us/dotnet/core/diagnostics/
+    scope: Runtime diagnostics specialization.
+    verification_depth: arama özeti

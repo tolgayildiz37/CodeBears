@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "P0": 174,
+    "P1": 129,
+    "P2": 32,
+    "P3": 10
+  },
+  "records": 647,
+  "differences": 352,
+  "by_field": {
+    "priority": 345,
+    "responsibility": 7
+  },
+  "by_domain": {
+    "AI": 352
+  }
+}

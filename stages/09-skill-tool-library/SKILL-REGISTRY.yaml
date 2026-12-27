@@ -1,0 +1,248 @@
+{
+  "registry_id": "CB-SKILL-REGISTRY-09",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "skill_count": 7,
+  "skills": [
+    {
+      "id": "CB-SKILL-001",
+      "name": "scope-requirements",
+      "description": "Yetkili görev kaynaklarından problem, kapsam ve kabul ölçütleri çıkarır. İhtiyaç analizi veya iş kuralı taslağı hazırlanırken kullan.",
+      "path": "skills/scope-requirements/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-001"
+      ],
+      "role_candidates": [
+        "R-PRODUCT",
+        "R-PROGRAM"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-002",
+        "CB-TOOL-003"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-PRODUCT",
+      "required_competency_refs": [
+        "OM-PMG-01",
+        "OM-PMG-02",
+        "OM-PMG-05",
+        "OM-PRD-01",
+        "OM-PRD-04",
+        "OM-PRD-05"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-002",
+      "name": "architecture-review",
+      "description": "Yetkili mimari artifactlarını sınır, bağımlılık ve karar gerekçeleri açısından inceler. Mimari tasarım veya değişiklik değerlendirilirken kullan.",
+      "path": "skills/architecture-review/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-002",
+        "CB-VE-003"
+      ],
+      "role_candidates": [
+        "R-AI",
+        "R-ARCH"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-006"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-SW",
+      "required_competency_refs": [
+        "AE-01",
+        "HE-01",
+        "SW-ARC-01",
+        "SW-ARC-04",
+        "SW-REQ-01",
+        "TE-03"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-003",
+      "name": "scoped-change-design",
+      "description": "Kapsamlı yazılım değişikliği ve izole doğrulama taslağı oluşturur. Yetkili geliştirme görevi hazırlandığında kullan.",
+      "path": "skills/scoped-change-design/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-003"
+      ],
+      "role_candidates": [
+        "R-DEV"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-003",
+        "CB-TOOL-004",
+        "CB-TOOL-005",
+        "CB-TOOL-006"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-SW",
+      "required_competency_refs": [
+        "SW-DEV-01",
+        "SW-DEV-02",
+        "SW-DEV-05"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-004",
+      "name": "test-evidence-design",
+      "description": "Ürün testi senaryoları ve test kanıtı tasarlar. Gereksinim veya değişiklik için kalite kontrol planı hazırlanırken kullan.",
+      "path": "skills/test-evidence-design/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-004"
+      ],
+      "role_candidates": [
+        "R-QA"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-003",
+        "CB-TOOL-005",
+        "CB-TOOL-006",
+        "CB-TOOL-007"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-SW",
+      "required_competency_refs": [
+        "SW-QAT-01",
+        "SW-QAT-02",
+        "SW-QAT-04"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-005",
+      "name": "independent-evidence-review",
+      "description": "Üreticiden bağımsız kanıt incelemesi tasarlar. Bağımsız kabul veya değerlendirme istendiğinde kullan.",
+      "path": "skills/independent-evidence-review/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-005"
+      ],
+      "role_candidates": [
+        "R-ASSURE"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-003",
+        "CB-TOOL-006",
+        "CB-TOOL-007",
+        "CB-TOOL-008"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-ASSURANCE",
+      "required_competency_refs": [
+        "EE-01",
+        "OM-AAS-02",
+        "OM-AAS-03"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-006",
+      "name": "guardrail-review",
+      "description": "Yetkili agent veya uygulama tasarımını güvenlik sınırları ve olumsuz durumlar açısından inceler. Tehdit modeli veya kontrol tasarımı değerlendirilirken kullan.",
+      "path": "skills/guardrail-review/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-002"
+      ],
+      "role_candidates": [
+        "R-SEC"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-003",
+        "CB-TOOL-006",
+        "CB-TOOL-008"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-AI",
+      "required_competency_refs": [
+        "GE-01",
+        "GE-04",
+        "SW-SEC-01"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    },
+    {
+      "id": "CB-SKILL-007",
+      "name": "evidence-handoff",
+      "description": "Görev artifactlarını, kanıtları ve açık riskleri kapsamlı devir kaydında düzenler. Bir tasarım veya inceleme sonucu devredilirken kullan.",
+      "path": "skills/evidence-handoff/SKILL.md",
+      "agent_candidates": [
+        "CB-VE-001",
+        "CB-VE-003",
+        "CB-VE-005"
+      ],
+      "role_candidates": [
+        "R-PROGRAM",
+        "R-DEV",
+        "R-ASSURE"
+      ],
+      "tool_capability_refs": [
+        "CB-TOOL-001",
+        "CB-TOOL-003",
+        "CB-TOOL-007"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "scripts": [],
+      "runtime_validated": false,
+      "version": "1.0",
+      "design_steward_unit_candidate": "U-PRODUCT",
+      "required_competency_refs": [
+        "EE-01",
+        "OM-AAS-02",
+        "OM-AAS-03",
+        "OM-PMG-01",
+        "OM-PMG-02",
+        "OM-PMG-05",
+        "SW-DEV-01",
+        "SW-DEV-02",
+        "SW-DEV-05"
+      ],
+      "activation": "BLOCKED_PENDING_APPROVED_VERSION_PERMISSIONS_AND_CONTROLS",
+      "evaluation_state": "NOT_RUN",
+      "risk_and_side_effects": "Tool- and task-dependent; use contract and policy; no tool permission implied."
+    }
+  ],
+  "role_catalog_sha256": "a98ad9767fe7b7ce42ebee63b3a36515604bd6681bf740934efd70ea0f9d074f",
+  "design_only": true,
+  "runtime_skills_installed": false,
+  "capability_binding_rule": "Tool references are conditional capability candidates, not grants. Evaluate the active role for each call; if it is not eligible, use an authorized broker or stop. Never combine roles to gain authority.",
+  "approval_reference": "ACCEPTANCE.md"
+}

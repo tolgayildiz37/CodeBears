@@ -1,0 +1,35 @@
+# CodeBears — Güncel proje durumu
+
+| Aşama | Durum | Kaynak |
+|---|---|---|
+| 01 AI Engineering Discipline Catalog | Tamamlandı; başlangıç baseline | [01 baseline](catalogs/baseline/01-ai-engineering/) |
+| 02 AI Engineering Consolidation | Onaylı v1.0 | [02](catalogs/approved/02-ai-engineering/) |
+| 03 Software Engineering Catalog | Onaylı v1.0 | [03](catalogs/approved/03-software-engineering/) |
+| 04 Organizational & Management Catalog | Onaylı v1.0 | [04](catalogs/approved/04-organizational-management/) |
+| 05 Competency Framework & Matrix | Kullanıcı onaylı tasarım; açık riskler sürüyor | [05 kabul](stages/05-competency-framework/ACCEPTANCE.md) |
+| 06 Organizational Design | Kullanıcı onaylı tasarım; açık riskler sürüyor | [06 kabul](stages/06-organizational-design/ACCEPTANCE.md) |
+| 07 Role & Responsibility Design | Kullanıcı onaylı tasarım; açık riskler sürüyor | [07 kabul](stages/07-role-responsibility/ACCEPTANCE.md) |
+| 08 Virtual Employee Design | Kullanıcı onaylı tasarım; anatomy ve A0–A4 dahil | [08 kabul](stages/08-virtual-employee/ACCEPTANCE.md) |
+| 09 Skill & Tool Library | **Kullanıcı onaylı tasarım; skill/tool kurulmuş veya çalıştırılmış değil** | [09 kabul](stages/09-skill-tool-library/ACCEPTANCE.md) |
+| 10 Workflow & Collaboration Design | **Kullanıcı onaylı tasarım; açık riskler sürüyor** | [10 kabul](stages/10-workflow-collaboration/ACCEPTANCE.md) |
+| 11 Platform Adapter Design | **Kullanıcı onaylı tasarım; açık riskler sürüyor** | [11 kabul](stages/11-platform-adapters/ACCEPTANCE.md) |
+| 12 MVP Implementation | **Başladı; ilk offline dilim, MVP tamamlanmadı** | [12 checkpoint](stages/12-mvp-implementation/README.md) |
+| 13 Evaluation & Certification | Başlatılmadı | [Özgün yol haritası](docs/governance/PROJECT-ROADMAP-AND-CHAT-PROMPTS.md) |
+
+Kullanıcı 11 platform adaptörü tasarımını onayladı; 12'ye geçmeden önce açık kararların önerilerle sunulmasını istedi. 10'da insan gözetimli pilot, bağımsız review ve unknown-outcome recovery olmak üzere üç tasarım akışı; 11 durum/14 transition, delegation, CAS, budget ve approval sınırları belirlendi. Bunlar gerçek workflow, agent/tool execution, insan onayı, güvenlik veya sertifikasyon kanıtı değildir. Önceki kaynak, bağımsız reviewer, platform ve runtime riskleri sürer.
+
+11 dört platform için belgeye dayalı matris ve uygulama devri hazırladı; gerçek platform testi yapılmadı. Codex ile çalışan MVP geliştirmesi 11 tasarım kabulü ve 11→12 devri sonrasında; MVP kapsamı, pilot, stack ve kabul kriterleri onaylanınca **12. aşamada** başlar. [Sade proje yol haritası](docs/product/PROJE-YOL-HARITASI-REHBERI.md).
+
+Kullanıcı yeni yönü npm ile kurulabilen, platform bağımsız ve adaptörlerle çok platformlu çalışan bir AI-driven development framework olarak açıkladı. [Araştırma ve plan](docs/product/AI-DRIVEN-FRAMEWORK-RESEARCH-AND-PLAN.md) öneridir; önceki dar MVP önerisi yeniden değerlendiriliyor. O tarihte 12 başlatılmamıştı.
+
+Kullanıcı review yürütmesinin adaptörler üzerinden yapılmasını, en fazla iki review turunu, mevcut platform sohbetlerinden GSD benzeri kullanım ve Google/Gemini/Antigravity kapsamını istedi. [Chat/adaptör ve review araştırması](docs/product/CHAT-ADAPTER-AND-REVIEW-RESEARCH.md); O tarihte 12 başlatılmamıştı.
+
+Kullanıcı son önerilerin açıkça soru sorulan konular dışındakilerini kabul etti; iki turlu review, bulguda uyarı/devam ve tek işe göre modelin kalıcı yetersiz sayılmaması dahil. [Değerlendirme ve routing kararı](docs/product/REVIEW-EVAL-AND-ROUTING-DECISIONS.md): 5 bulgu eşiği kullanıcı tarafından onaylanmış, ileride kalibre edilecek başlangıç kararıdır; O tarihte 12 başlatılmamıştı.
+
+Kullanıcı 5 farklı doğrulanmış High/Critical bulguda uyarı/devam önerisini onayladı; OTel token/cache ölçümü ve animasyonlu filtrelenebilir raporlar istedi. [10–11 uzlaştırması ve açık kararlar](docs/product/10-11-RECONCILIATION-AND-OPEN-DECISIONS.md) · [Token raporlama PRD](docs/product/TOKEN-OBSERVABILITY-AND-REPORTING-PRD.md) · [12 öncesi son plan ve roadmap](docs/product/CODEBEARS-IMPLEMENTATION-ROADMAP.md). O tarihte 12 başlamamıştı.
+
+Kullanıcı son planı onaylayıp 12 uygulamasını başlattı; ücretsiz/fixture ile ilerlenmesini ve ücretli çağrı öncesinde sorulmasını istedi. Bağımsız reviewer kimliği açık. İlk yerel kaynak ve doğrulamalar [12 checkpoint](stages/12-mvp-implementation/README.md) altındadır; MVP ve 13 tamamlanmadı.
+
+Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi geçti ve ürün CLI kaydı doğrulandı. Pilotta commit veya uzak repo yok; gerçek agent yürütümü ve bağımsız review yapılmadı.
+
+12 kapsamında TypeScript strict derleme, npm lockfile, Docker test ortamı, kalıcı aşama rotaları, bloklu adapter portu ve revision kontrollü taslak spec eklendi. Bunlar gerçek agent yürütme veya bağımsız review sağlamaz. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).

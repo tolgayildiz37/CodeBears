@@ -1,0 +1,4168 @@
+version: 1.0-rc.1
+status: APPROVED_DESIGN_WITH_OPEN_RISKS
+source_mapping:
+- source_id: PE-01
+  canonical_id: PE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-02
+  canonical_id: PE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-03
+  canonical_id: PE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-04
+  canonical_id: PE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-05
+  canonical_id: PE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-06
+  canonical_id: PE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-07
+  canonical_id: PE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-08
+  canonical_id: PE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-09
+  canonical_id: PE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-10
+  canonical_id: PE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-11
+  canonical_id: PE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-12
+  canonical_id: PE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-13
+  canonical_id: PE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-14
+  canonical_id: PE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-15
+  canonical_id: PE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-16
+  canonical_id: PE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-17
+  canonical_id: PE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: PE-18
+  canonical_id: PE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-01
+  canonical_id: CE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-02
+  canonical_id: CE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-03
+  canonical_id: CE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-04
+  canonical_id: CE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-05
+  canonical_id: CE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-06
+  canonical_id: CE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-07
+  canonical_id: CE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-08
+  canonical_id: CE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-09
+  canonical_id: CE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-10
+  canonical_id: CE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-11
+  canonical_id: CE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-12
+  canonical_id: CE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-13
+  canonical_id: CE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-14
+  canonical_id: CE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-15
+  canonical_id: CE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-16
+  canonical_id: CE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-17
+  canonical_id: CE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-18
+  canonical_id: CE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-19
+  canonical_id: CE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-20
+  canonical_id: CE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: CE-21
+  canonical_id: CE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-01
+  canonical_id: HE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-02
+  canonical_id: HE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-03
+  canonical_id: HE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-04
+  canonical_id: HE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-05
+  canonical_id: HE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-06
+  canonical_id: HE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-07
+  canonical_id: HE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-08
+  canonical_id: HE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-09
+  canonical_id: HE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-10
+  canonical_id: HE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-11
+  canonical_id: HE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-12
+  canonical_id: HE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-13
+  canonical_id: HE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-14
+  canonical_id: HE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-15
+  canonical_id: HE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-16
+  canonical_id: HE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-17
+  canonical_id: HE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-18
+  canonical_id: HE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-19
+  canonical_id: HE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-20
+  canonical_id: HE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-21
+  canonical_id: HE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: HE-22
+  canonical_id: HE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-01
+  canonical_id: LE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-02
+  canonical_id: LE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-03
+  canonical_id: LE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-04
+  canonical_id: LE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-05
+  canonical_id: LE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-06
+  canonical_id: LE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-07
+  canonical_id: LE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-08
+  canonical_id: LE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-09
+  canonical_id: LE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-10
+  canonical_id: LE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-11
+  canonical_id: LE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-12
+  canonical_id: LE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-13
+  canonical_id: LE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-14
+  canonical_id: LE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-15
+  canonical_id: LE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-16
+  canonical_id: LE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-17
+  canonical_id: LE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-18
+  canonical_id: LE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-19
+  canonical_id: LE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-20
+  canonical_id: LE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-21
+  canonical_id: LE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: LE-22
+  canonical_id: LE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-01
+  canonical_id: AE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-02
+  canonical_id: AE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-03
+  canonical_id: AE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-04
+  canonical_id: AE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-05
+  canonical_id: AE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-06
+  canonical_id: EE-12
+  relation: approved_02_alias
+  source: approved 02 v1 canonical catalog; mapping retained for review
+  archival_name: Competency Validation
+  archival_responsibility: Atanan yetkinliklerin doğrulanması
+  boundary: AE required competency profile/evidence consumption; EE independent validation, human certification separate
+- source_id: AE-07
+  canonical_id: AE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-08
+  canonical_id: AE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-09
+  canonical_id: AE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-10
+  canonical_id: AE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-11
+  canonical_id: AE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-12
+  canonical_id: AE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-13
+  canonical_id: AE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-14
+  canonical_id: AE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-15
+  canonical_id: AE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-16
+  canonical_id: AE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-17
+  canonical_id: AE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-18
+  canonical_id: AE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-19
+  canonical_id: AE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-20
+  canonical_id: AE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-21
+  canonical_id: AE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-22
+  canonical_id: AE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-23
+  canonical_id: AE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AE-24
+  canonical_id: AE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-01
+  canonical_id: OE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-02
+  canonical_id: OE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-03
+  canonical_id: OE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-04
+  canonical_id: OE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-05
+  canonical_id: OE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-06
+  canonical_id: OE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-07
+  canonical_id: OE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-08
+  canonical_id: OE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-09
+  canonical_id: OE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-10
+  canonical_id: OE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-11
+  canonical_id: OE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-12
+  canonical_id: OE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-13
+  canonical_id: OE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-14
+  canonical_id: OE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-15
+  canonical_id: OE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-16
+  canonical_id: OE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-17
+  canonical_id: OE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-18
+  canonical_id: OE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-19
+  canonical_id: OE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-20
+  canonical_id: OE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-21
+  canonical_id: OE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-22
+  canonical_id: OE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-23
+  canonical_id: OE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-24
+  canonical_id: OE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-25
+  canonical_id: OE-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-26
+  canonical_id: OE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-27
+  canonical_id: OE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: OE-28
+  canonical_id: OE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-01
+  canonical_id: EE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-02
+  canonical_id: EE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-03
+  canonical_id: EE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-04
+  canonical_id: EE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-05
+  canonical_id: EE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-06
+  canonical_id: EE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-07
+  canonical_id: EE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-08
+  canonical_id: EE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-09
+  canonical_id: EE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-10
+  canonical_id: EE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-11
+  canonical_id: EE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-12
+  canonical_id: EE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-13
+  canonical_id: EE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-14
+  canonical_id: EE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-15
+  canonical_id: EE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-16
+  canonical_id: EE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-17
+  canonical_id: EE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-18
+  canonical_id: EE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-19
+  canonical_id: EE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-20
+  canonical_id: EE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-21
+  canonical_id: EE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-22
+  canonical_id: EE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-23
+  canonical_id: EE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-24
+  canonical_id: EE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-25
+  canonical_id: EE-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-26
+  canonical_id: EE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-27
+  canonical_id: EE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-28
+  canonical_id: EE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-29
+  canonical_id: EE-29
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: EE-30
+  canonical_id: EE-30
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-01
+  canonical_id: ME-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-02
+  canonical_id: ME-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-03
+  canonical_id: ME-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-04
+  canonical_id: ME-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-05
+  canonical_id: ME-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-06
+  canonical_id: ME-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-07
+  canonical_id: ME-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-08
+  canonical_id: ME-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-09
+  canonical_id: ME-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-10
+  canonical_id: ME-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-11
+  canonical_id: ME-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-12
+  canonical_id: ME-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-13
+  canonical_id: ME-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-14
+  canonical_id: ME-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-15
+  canonical_id: ME-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-16
+  canonical_id: ME-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-17
+  canonical_id: ME-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-18
+  canonical_id: ME-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-19
+  canonical_id: ME-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-20
+  canonical_id: ME-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-21
+  canonical_id: ME-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-22
+  canonical_id: ME-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-23
+  canonical_id: ME-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-24
+  canonical_id: ME-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-25
+  canonical_id: ME-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-26
+  canonical_id: ME-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-27
+  canonical_id: ME-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: ME-28
+  canonical_id: ME-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-01
+  canonical_id: KE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-02
+  canonical_id: KE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-03
+  canonical_id: KE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-04
+  canonical_id: KE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-05
+  canonical_id: KE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-06
+  canonical_id: KE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-07
+  canonical_id: KE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-08
+  canonical_id: KE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-09
+  canonical_id: KE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-10
+  canonical_id: KE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-11
+  canonical_id: KE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-12
+  canonical_id: KE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-13
+  canonical_id: KE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-14
+  canonical_id: KE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-15
+  canonical_id: KE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-16
+  canonical_id: KE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-17
+  canonical_id: KE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-18
+  canonical_id: KE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-19
+  canonical_id: KE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-20
+  canonical_id: KE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-21
+  canonical_id: KE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-22
+  canonical_id: KE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-23
+  canonical_id: KE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-24
+  canonical_id: KE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-25
+  canonical_id: KE-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-26
+  canonical_id: KE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-27
+  canonical_id: KE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-28
+  canonical_id: KE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-29
+  canonical_id: KE-29
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: KE-30
+  canonical_id: KE-30
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-01
+  canonical_id: TE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-02
+  canonical_id: TE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-03
+  canonical_id: TE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-04
+  canonical_id: TE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-05
+  canonical_id: TE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-06
+  canonical_id: TE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-07
+  canonical_id: TE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-08
+  canonical_id: TE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-09
+  canonical_id: TE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-10
+  canonical_id: TE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-11
+  canonical_id: TE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-12
+  canonical_id: TE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-13
+  canonical_id: TE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-14
+  canonical_id: TE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-15
+  canonical_id: TE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-16
+  canonical_id: TE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-17
+  canonical_id: TE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-18
+  canonical_id: TE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-19
+  canonical_id: TE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-20
+  canonical_id: TE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-21
+  canonical_id: TE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-22
+  canonical_id: TE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-23
+  canonical_id: TE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-24
+  canonical_id: TE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-25
+  canonical_id: TE-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-26
+  canonical_id: TE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-27
+  canonical_id: TE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-28
+  canonical_id: TE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-29
+  canonical_id: TE-29
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-30
+  canonical_id: TE-30
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-31
+  canonical_id: TE-31
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: TE-32
+  canonical_id: TE-32
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-01
+  canonical_id: SE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-02
+  canonical_id: SE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-03
+  canonical_id: SE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-04
+  canonical_id: SE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-05
+  canonical_id: SE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-06
+  canonical_id: SE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-07
+  canonical_id: SE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-08
+  canonical_id: SE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-09
+  canonical_id: SE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-10
+  canonical_id: SE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-11
+  canonical_id: SE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-12
+  canonical_id: SE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-13
+  canonical_id: SE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-14
+  canonical_id: SE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-15
+  canonical_id: SE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-16
+  canonical_id: SE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-17
+  canonical_id: SE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-18
+  canonical_id: SE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-19
+  canonical_id: SE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-20
+  canonical_id: SE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-21
+  canonical_id: SE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-22
+  canonical_id: SE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-23
+  canonical_id: SE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-24
+  canonical_id: SE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-25
+  canonical_id: EE-17
+  relation: approved_02_alias
+  source: approved 02 v1 canonical catalog; mapping retained for review
+  archival_name: Skill Evaluation
+  archival_responsibility: Skill performansının doğrulanması
+  boundary: SE skill-specific author test scenario and domain security; EE independent skill evaluation
+- source_id: SE-26
+  canonical_id: SE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-27
+  canonical_id: SE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SE-28
+  canonical_id: SE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-01
+  canonical_id: GE-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-02
+  canonical_id: GE-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-03
+  canonical_id: GE-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-04
+  canonical_id: GE-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-05
+  canonical_id: GE-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-06
+  canonical_id: GE-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-07
+  canonical_id: GE-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-08
+  canonical_id: GE-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-09
+  canonical_id: GE-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-10
+  canonical_id: GE-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-11
+  canonical_id: GE-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-12
+  canonical_id: GE-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-13
+  canonical_id: GE-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-14
+  canonical_id: GE-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-15
+  canonical_id: GE-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-16
+  canonical_id: GE-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-17
+  canonical_id: GE-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-18
+  canonical_id: GE-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-19
+  canonical_id: GE-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-20
+  canonical_id: GE-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-21
+  canonical_id: GE-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-22
+  canonical_id: GE-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-23
+  canonical_id: GE-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-24
+  canonical_id: GE-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-25
+  canonical_id: GE-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-26
+  canonical_id: GE-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-27
+  canonical_id: GE-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-28
+  canonical_id: GE-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-29
+  canonical_id: GE-29
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: GE-30
+  canonical_id: GE-30
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-01
+  canonical_id: AO-01
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-02
+  canonical_id: AO-02
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-03
+  canonical_id: AO-03
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-04
+  canonical_id: AO-04
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-05
+  canonical_id: AO-05
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-06
+  canonical_id: AO-06
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-07
+  canonical_id: AO-07
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-08
+  canonical_id: AO-08
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-09
+  canonical_id: AO-09
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-10
+  canonical_id: AO-10
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-11
+  canonical_id: AO-11
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-12
+  canonical_id: AO-12
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-13
+  canonical_id: AO-13
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-14
+  canonical_id: AO-14
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-15
+  canonical_id: AO-15
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-16
+  canonical_id: AO-16
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-17
+  canonical_id: AO-17
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-18
+  canonical_id: AO-18
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-19
+  canonical_id: AO-19
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-20
+  canonical_id: AO-20
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-21
+  canonical_id: AO-21
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-22
+  canonical_id: AO-22
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-23
+  canonical_id: AO-23
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-24
+  canonical_id: AO-24
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-25
+  canonical_id: AO-25
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-26
+  canonical_id: AO-26
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-27
+  canonical_id: AO-27
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-28
+  canonical_id: AO-28
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-29
+  canonical_id: AO-29
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-30
+  canonical_id: AO-30
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-31
+  canonical_id: AO-31
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-32
+  canonical_id: AO-32
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-33
+  canonical_id: AO-33
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: AO-34
+  canonical_id: AO-34
+  relation: identity
+  source: approved 02 v1 canonical catalog; mapping retained for review
+- source_id: SW-REQ-01
+  canonical_id: SW-REQ-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-02
+  canonical_id: SW-REQ-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-03
+  canonical_id: SW-REQ-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-04
+  canonical_id: SW-REQ-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-05
+  canonical_id: SW-REQ-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-06
+  canonical_id: SW-REQ-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-07
+  canonical_id: SW-REQ-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-08
+  canonical_id: SW-REQ-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-09
+  canonical_id: SW-REQ-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-10
+  canonical_id: SW-REQ-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REQ-11
+  canonical_id: SW-REQ-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-01
+  canonical_id: SW-ARC-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-02
+  canonical_id: SW-ARC-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-03
+  canonical_id: SW-ARC-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-04
+  canonical_id: SW-ARC-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-05
+  canonical_id: SW-ARC-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-06
+  canonical_id: SW-ARC-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-07
+  canonical_id: SW-ARC-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-08
+  canonical_id: SW-ARC-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-09
+  canonical_id: SW-ARC-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-10
+  canonical_id: SW-ARC-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-11
+  canonical_id: SW-ARC-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-ARC-12
+  canonical_id: SW-ARC-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-01
+  canonical_id: SW-DEV-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-02
+  canonical_id: SW-DEV-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-03
+  canonical_id: SW-DEV-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-04
+  canonical_id: SW-DEV-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-05
+  canonical_id: SW-DEV-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-06
+  canonical_id: SW-DEV-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-07
+  canonical_id: SW-DEV-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-08
+  canonical_id: SW-DEV-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-09
+  canonical_id: SW-DEV-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-10
+  canonical_id: SW-DEV-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-11
+  canonical_id: SW-DEV-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-12
+  canonical_id: SW-DEV-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-13
+  canonical_id: SW-DEV-13
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-14
+  canonical_id: SW-DEV-14
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEV-15
+  canonical_id: SW-DEV-15
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-01
+  canonical_id: SW-API-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-02
+  canonical_id: SW-API-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-03
+  canonical_id: SW-API-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-04
+  canonical_id: SW-API-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-05
+  canonical_id: SW-API-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-06
+  canonical_id: SW-API-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-07
+  canonical_id: SW-API-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-08
+  canonical_id: SW-API-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-09
+  canonical_id: SW-API-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-10
+  canonical_id: SW-API-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-11
+  canonical_id: SW-API-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-12
+  canonical_id: SW-API-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-API-13
+  canonical_id: SW-API-13
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-01
+  canonical_id: SW-UX-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-02
+  canonical_id: SW-UX-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-03
+  canonical_id: SW-UX-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-04
+  canonical_id: SW-UX-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-05
+  canonical_id: SW-UX-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-06
+  canonical_id: SW-UX-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-07
+  canonical_id: SW-UX-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-08
+  canonical_id: SW-UX-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-09
+  canonical_id: SW-UX-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-10
+  canonical_id: SW-UX-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-UX-11
+  canonical_id: SW-UX-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-01
+  canonical_id: SW-DATA-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-02
+  canonical_id: SW-DATA-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-03
+  canonical_id: SW-DATA-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-04
+  canonical_id: SW-DATA-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-05
+  canonical_id: SW-DATA-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-06
+  canonical_id: SW-DATA-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-07
+  canonical_id: SW-DATA-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-08
+  canonical_id: SW-DATA-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-09
+  canonical_id: SW-DATA-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-10
+  canonical_id: SW-DATA-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-11
+  canonical_id: SW-DATA-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-12
+  canonical_id: SW-DATA-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DATA-13
+  canonical_id: SW-DATA-13
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-01
+  canonical_id: SW-QAT-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-02
+  canonical_id: SW-QAT-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-03
+  canonical_id: SW-QAT-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-04
+  canonical_id: SW-QAT-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-05
+  canonical_id: SW-QAT-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-06
+  canonical_id: SW-QAT-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-07
+  canonical_id: SW-QAT-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-08
+  canonical_id: SW-QAT-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-09
+  canonical_id: SW-QAT-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-10
+  canonical_id: SW-QAT-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-11
+  canonical_id: SW-QAT-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-12
+  canonical_id: SW-QAT-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-13
+  canonical_id: SW-QAT-13
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-14
+  canonical_id: SW-QAT-14
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-15
+  canonical_id: SW-QAT-15
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-QAT-16
+  canonical_id: SW-QAT-16
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-01
+  canonical_id: SW-SEC-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-02
+  canonical_id: SW-SEC-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-03
+  canonical_id: SW-SEC-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-04
+  canonical_id: SW-SEC-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-05
+  canonical_id: SW-SEC-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-06
+  canonical_id: SW-SEC-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-07
+  canonical_id: SW-SEC-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-08
+  canonical_id: SW-SEC-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-09
+  canonical_id: SW-SEC-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-10
+  canonical_id: SW-SEC-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-11
+  canonical_id: SW-SEC-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-12
+  canonical_id: SW-SEC-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-13
+  canonical_id: SW-SEC-13
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-14
+  canonical_id: SW-SEC-14
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SEC-15
+  canonical_id: SW-SEC-15
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-01
+  canonical_id: SW-SCM-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-02
+  canonical_id: SW-SCM-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-03
+  canonical_id: SW-SCM-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-04
+  canonical_id: SW-SCM-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-05
+  canonical_id: SW-SCM-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-06
+  canonical_id: SW-SCM-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-07
+  canonical_id: SW-SCM-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-08
+  canonical_id: SW-SCM-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-09
+  canonical_id: SW-SCM-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-10
+  canonical_id: SW-SCM-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-SCM-11
+  canonical_id: SW-SCM-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-01
+  canonical_id: SW-DEL-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-02
+  canonical_id: SW-DEL-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-03
+  canonical_id: SW-DEL-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-04
+  canonical_id: SW-DEL-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-05
+  canonical_id: SW-DEL-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-06
+  canonical_id: SW-DEL-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-07
+  canonical_id: SW-DEL-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-08
+  canonical_id: SW-DEL-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-09
+  canonical_id: SW-DEL-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-10
+  canonical_id: SW-DEL-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-11
+  canonical_id: SW-DEL-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-DEL-12
+  canonical_id: SW-DEL-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-01
+  canonical_id: SW-INF-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-02
+  canonical_id: SW-INF-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-03
+  canonical_id: SW-INF-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-04
+  canonical_id: SW-INF-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-05
+  canonical_id: SW-INF-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-06
+  canonical_id: SW-INF-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-07
+  canonical_id: SW-INF-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-08
+  canonical_id: SW-INF-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-09
+  canonical_id: SW-INF-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-10
+  canonical_id: SW-INF-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-INF-11
+  canonical_id: SW-INF-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-01
+  canonical_id: SW-REL-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-02
+  canonical_id: SW-REL-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-03
+  canonical_id: SW-REL-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-04
+  canonical_id: SW-REL-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-05
+  canonical_id: SW-REL-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-06
+  canonical_id: SW-REL-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-07
+  canonical_id: SW-REL-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-08
+  canonical_id: SW-REL-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-09
+  canonical_id: SW-REL-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-10
+  canonical_id: SW-REL-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-11
+  canonical_id: SW-REL-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-REL-12
+  canonical_id: SW-REL-12
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-01
+  canonical_id: SW-PERF-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-02
+  canonical_id: SW-PERF-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-03
+  canonical_id: SW-PERF-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-04
+  canonical_id: SW-PERF-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-05
+  canonical_id: SW-PERF-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-06
+  canonical_id: SW-PERF-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-07
+  canonical_id: SW-PERF-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-08
+  canonical_id: SW-PERF-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-09
+  canonical_id: SW-PERF-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-PERF-10
+  canonical_id: SW-PERF-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-01
+  canonical_id: SW-MNT-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-02
+  canonical_id: SW-MNT-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-03
+  canonical_id: SW-MNT-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-04
+  canonical_id: SW-MNT-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-05
+  canonical_id: SW-MNT-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-06
+  canonical_id: SW-MNT-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-07
+  canonical_id: SW-MNT-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-08
+  canonical_id: SW-MNT-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-MNT-09
+  canonical_id: SW-MNT-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-01
+  canonical_id: SW-TECH-DOTNET-01
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-02
+  canonical_id: SW-TECH-DOTNET-02
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-03
+  canonical_id: SW-TECH-DOTNET-03
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-04
+  canonical_id: SW-TECH-DOTNET-04
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-05
+  canonical_id: SW-TECH-DOTNET-05
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-06
+  canonical_id: SW-TECH-DOTNET-06
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-07
+  canonical_id: SW-TECH-DOTNET-07
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-08
+  canonical_id: SW-TECH-DOTNET-08
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-09
+  canonical_id: SW-TECH-DOTNET-09
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-10
+  canonical_id: SW-TECH-DOTNET-10
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-11
+  canonical_id: SW-TECH-DOTNET-11
+  relation: identity
+  source: SW accessible RC
+- source_id: SW-TECH-DOTNET-12
+  canonical_id: SW-TECH-DOTNET-12
+  relation: identity
+  source: SW accessible RC
+- source_id: OM-STR-01
+  canonical_id: OM-STR-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-02
+  canonical_id: OM-STR-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-03
+  canonical_id: OM-STR-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-04
+  canonical_id: OM-STR-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-05
+  canonical_id: OM-STR-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-06
+  canonical_id: OM-STR-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-07
+  canonical_id: OM-STR-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STR-08
+  canonical_id: OM-STR-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-01
+  canonical_id: OM-GOV-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-02
+  canonical_id: OM-GOV-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-03
+  canonical_id: OM-GOV-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-04
+  canonical_id: OM-GOV-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-05
+  canonical_id: OM-GOV-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-06
+  canonical_id: OM-GOV-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-07
+  canonical_id: OM-GOV-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-08
+  canonical_id: OM-GOV-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-09
+  canonical_id: OM-GOV-09
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-GOV-10
+  canonical_id: OM-GOV-10
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-01
+  canonical_id: OM-AIG-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-02
+  canonical_id: OM-AIG-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-03
+  canonical_id: OM-AIG-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-04
+  canonical_id: OM-AIG-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-05
+  canonical_id: OM-AIG-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-06
+  canonical_id: OM-AIG-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-07
+  canonical_id: OM-AIG-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-08
+  canonical_id: OM-AIG-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-09
+  canonical_id: OM-AIG-09
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AIG-10
+  canonical_id: OM-AIG-10
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-01
+  canonical_id: OM-PRD-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-02
+  canonical_id: OM-PRD-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-03
+  canonical_id: OM-PRD-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-04
+  canonical_id: OM-PRD-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-05
+  canonical_id: OM-PRD-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-06
+  canonical_id: OM-PRD-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-07
+  canonical_id: OM-PRD-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PRD-08
+  canonical_id: OM-PRD-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-01
+  canonical_id: OM-PMG-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-02
+  canonical_id: OM-PMG-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-03
+  canonical_id: OM-PMG-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-04
+  canonical_id: OM-PMG-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-05
+  canonical_id: OM-PMG-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-06
+  canonical_id: OM-PMG-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-07
+  canonical_id: OM-PMG-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-08
+  canonical_id: OM-PMG-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PMG-09
+  canonical_id: OM-PMG-09
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-01
+  canonical_id: OM-RES-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-02
+  canonical_id: OM-RES-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-03
+  canonical_id: OM-RES-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-04
+  canonical_id: OM-RES-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-05
+  canonical_id: OM-RES-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-06
+  canonical_id: OM-RES-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-07
+  canonical_id: OM-RES-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RES-08
+  canonical_id: OM-RES-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-01
+  canonical_id: OM-FIN-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-02
+  canonical_id: OM-FIN-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-03
+  canonical_id: OM-FIN-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-04
+  canonical_id: OM-FIN-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-05
+  canonical_id: OM-FIN-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-06
+  canonical_id: OM-FIN-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-07
+  canonical_id: OM-FIN-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-FIN-08
+  canonical_id: OM-FIN-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-01
+  canonical_id: OM-RSK-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-02
+  canonical_id: OM-RSK-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-03
+  canonical_id: OM-RSK-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-04
+  canonical_id: OM-RSK-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-05
+  canonical_id: OM-RSK-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-06
+  canonical_id: OM-RSK-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-07
+  canonical_id: OM-RSK-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-08
+  canonical_id: OM-RSK-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-RSK-09
+  canonical_id: OM-RSK-09
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-01
+  canonical_id: OM-CMP-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-02
+  canonical_id: OM-CMP-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-03
+  canonical_id: OM-CMP-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-04
+  canonical_id: OM-CMP-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-05
+  canonical_id: OM-CMP-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-06
+  canonical_id: OM-CMP-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-07
+  canonical_id: OM-CMP-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-08
+  canonical_id: OM-CMP-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-CMP-09
+  canonical_id: OM-CMP-09
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-01
+  canonical_id: OM-QMG-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-02
+  canonical_id: OM-QMG-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-03
+  canonical_id: OM-QMG-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-04
+  canonical_id: OM-QMG-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-05
+  canonical_id: OM-QMG-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-06
+  canonical_id: OM-QMG-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-07
+  canonical_id: OM-QMG-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-QMG-08
+  canonical_id: OM-QMG-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-01
+  canonical_id: OM-PIM-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-02
+  canonical_id: OM-PIM-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-03
+  canonical_id: OM-PIM-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-04
+  canonical_id: OM-PIM-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-05
+  canonical_id: OM-PIM-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-06
+  canonical_id: OM-PIM-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-07
+  canonical_id: OM-PIM-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-PIM-08
+  canonical_id: OM-PIM-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-01
+  canonical_id: OM-OCM-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-02
+  canonical_id: OM-OCM-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-03
+  canonical_id: OM-OCM-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-04
+  canonical_id: OM-OCM-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-05
+  canonical_id: OM-OCM-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-06
+  canonical_id: OM-OCM-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-07
+  canonical_id: OM-OCM-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-OCM-08
+  canonical_id: OM-OCM-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-01
+  canonical_id: OM-STM-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-02
+  canonical_id: OM-STM-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-03
+  canonical_id: OM-STM-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-04
+  canonical_id: OM-STM-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-05
+  canonical_id: OM-STM-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-06
+  canonical_id: OM-STM-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-07
+  canonical_id: OM-STM-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-STM-08
+  canonical_id: OM-STM-08
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-01
+  canonical_id: OM-AAS-01
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-02
+  canonical_id: OM-AAS-02
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-03
+  canonical_id: OM-AAS-03
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-04
+  canonical_id: OM-AAS-04
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-05
+  canonical_id: OM-AAS-05
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-06
+  canonical_id: OM-AAS-06
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-07
+  canonical_id: OM-AAS-07
+  relation: identity
+  source: OM accessible RC
+- source_id: OM-AAS-08
+  canonical_id: OM-AAS-08
+  relation: identity
+  source: OM accessible RC
+cross_catalog_relations:
+- id: CB-XR-001
+  left: SW-ARC-02
+  right: HE-01
+  source_right: HE-01
+  source_relation: specialization
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: System Decomposition (CB-DISC-SW-002) ve Harness Architecture (CB-DISC-AI-003) farklı domain nesneleri;
+    specialization yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-002
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-002
+  left: SW-ARC-04
+  right: TE-03
+  source_right: TE-03
+  source_relation: specialization
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Interface Boundary Design (CB-DISC-SW-002) ve Tool Contract Design (CB-DISC-AI-010) farklı domain nesneleri;
+    specialization yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-002
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-003
+  left: SW-API-01
+  right: TE-03
+  source_right: TE-03
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Service Contract Design (CB-DISC-SW-004) ve Tool Contract Design (CB-DISC-AI-010) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-004
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-004
+  left: SW-API-05
+  right: TE-09
+  source_right: TE-09
+  source_relation: overlapping_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: External System Integration (CB-DISC-SW-004) ve API Integration Engineering (CB-DISC-AI-010) farklı domain
+    nesneleri; overlapping_scope yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-004
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-005
+  left: SW-API-07
+  right: TE-23
+  source_right: TE-23
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Idempotent Operations (CB-DISC-SW-004) ve Tool Idempotency (CB-DISC-AI-010) farklı domain nesneleri; shared_foundation
+    yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-004
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-006
+  left: SW-API-09
+  right: LE-13
+  source_right: LE-13
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Timeout & Retry Policies (CB-DISC-SW-004) ve Retry Strategy Design (CB-DISC-AI-004) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-004
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-007
+  left: SW-DATA-12
+  right: ME-24
+  source_right: ME-24
+  source_relation: specialization
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Backup & Restore Engineering (CB-DISC-SW-006) ve Memory Recovery (CB-DISC-AI-008) farklı domain nesneleri;
+    specialization yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-006
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-008
+  left: SW-QAT-03
+  right: EE-04
+  source_right: EE-04
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Test Data Engineering (CB-DISC-SW-007) ve Dataset Engineering (CB-DISC-AI-007) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-009
+  left: SW-QAT-04
+  right: EE-07
+  source_right: EE-07
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Test Automation Engineering (CB-DISC-SW-007) ve Deterministic Grading (CB-DISC-AI-007) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-010
+  left: SW-QAT-08
+  right: EE-14
+  source_right: EE-14
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Regression Testing (CB-DISC-SW-007) ve Regression Evaluation (CB-DISC-AI-007) farklı domain nesneleri; shared_foundation
+    yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-011
+  left: SW-QAT-13
+  right: HE-12
+  source_right: HE-12
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Quality Gate Criteria Design (CB-DISC-SW-007) ve Quality Gate Design (CB-DISC-AI-003) farklı domain nesneleri;
+    dependency yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-012
+  left: SW-QAT-14
+  right: EE-12
+  source_right: EE-12
+  source_relation: distinct
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Independent Product Verification (CB-DISC-SW-007) ve Competency Validation (CB-DISC-AI-007) farklı domain
+    nesneleri; distinct yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-013
+  left: SW-QAT-15
+  right: EE-27
+  source_right: EE-27
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Test Evidence Integrity (CB-DISC-SW-007) ve Evaluation Observability (CB-DISC-AI-007) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-007
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-014
+  left: SW-SEC-01
+  right: GE-04
+  source_right: GE-04
+  source_relation: specialization
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Application Threat Modeling (CB-DISC-SW-008) ve Agent Threat Modeling (CB-DISC-AI-012) farklı domain nesneleri;
+    specialization yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-008
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-015
+  left: SW-SEC-04
+  right: GE-12
+  source_right: GE-12
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Application Authorization Engineering (CB-DISC-SW-008) ve Access Control Engineering (CB-DISC-AI-012) farklı
+    domain nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-008
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-016
+  left: SW-SEC-06
+  right: GE-17
+  source_right: GE-17
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Secrets & Credential Handling (CB-DISC-SW-008) ve Credential & Secret Protection (CB-DISC-AI-012) farklı
+    domain nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-008
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-017
+  left: SW-SEC-10
+  right: GE-24
+  source_right: GE-24
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Software Supply Chain Risk Analysis (CB-DISC-SW-008) ve Agent Supply Chain Security (CB-DISC-AI-012) farklı
+    domain nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-008
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-018
+  left: SW-SCM-08
+  right: TE-31
+  source_right: TE-31
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Artifact Identity & Provenance (CB-DISC-SW-009) ve Tool Supply Chain Security (CB-DISC-AI-010) farklı domain
+    nesneleri; dependency yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-009
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-019
+  left: SW-SCM-10
+  right: AO-05
+  source_right: AO-05
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Configuration Baseline Management (CB-DISC-SW-009) ve Configuration Management (CB-DISC-AI-013) farklı domain
+    nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-009
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-020
+  left: SW-DEL-06
+  right: AO-03
+  source_right: AO-03
+  source_relation: specialization
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Deployment Strategy Engineering (CB-DISC-SW-010) ve Agent Deployment Engineering (CB-DISC-AI-013) farklı
+    domain nesneleri; specialization yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-010
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-021
+  left: SW-DEL-07
+  right: AO-28
+  source_right: AO-28
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Progressive Delivery Verification (CB-DISC-SW-010) ve Canary Deployment (CB-DISC-AI-013) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-010
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-022
+  left: SW-DEL-08
+  right: AO-29
+  source_right: AO-29
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Rollback & Roll-forward Planning (CB-DISC-SW-010) ve Rollback Engineering (CB-DISC-AI-013) farklı domain
+    nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-010
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-023
+  left: SW-INF-08
+  right: HE-06
+  source_right: HE-06
+  source_relation: overlapping_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Resource Isolation & Quotas (CB-DISC-SW-011) ve Sandbox Engineering (CB-DISC-AI-003) farklı domain nesneleri;
+    overlapping_scope yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-011
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-024
+  left: SW-REL-02
+  right: AO-19
+  source_right: AO-19
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: SLI & SLO Engineering (CB-DISC-SW-012) ve SLI & SLO Engineering (CB-DISC-AI-013) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-012
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-025
+  left: SW-REL-04
+  right: AO-12
+  source_right: AO-12
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Application Observability Design (CB-DISC-SW-012) ve Observability Architecture (CB-DISC-AI-013) farklı
+    domain nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-012
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-026
+  left: SW-REL-08
+  right: GE-26
+  source_right: GE-26
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Operational Incident Response (CB-DISC-SW-012) ve Security Incident Response (CB-DISC-AI-012) farklı domain
+    nesneleri; dependency yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-012
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-027
+  left: SW-PERF-03
+  right: EE-03
+  source_right: EE-03
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Benchmark Engineering (CB-DISC-SW-013) ve Benchmark Engineering (CB-DISC-AI-007) farklı domain nesneleri;
+    shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-013
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-028
+  left: SW-PERF-09
+  right: EE-28
+  source_right: EE-28
+  source_relation: shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Performance Regression Analysis (CB-DISC-SW-013) ve Cost & Performance Evaluation (CB-DISC-AI-007) farklı
+    domain nesneleri; shared_foundation yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-013
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-029
+  left: SW-MNT-08
+  right: KE-10
+  source_right: KE-10
+  source_relation: overlapping_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Technical Documentation Maintenance (CB-DISC-SW-014) ve Documentation Engineering (CB-DISC-AI-009) farklı
+    domain nesneleri; overlapping_scope yöntemi/arayüzü ortak olabilir, kanıt ve yetki ayrı.
+  independent_evidence: true
+  source_boundary: CB-DISC-SW-014
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-030
+  left: OM-STR-03
+  right: AE-16
+  source_right: AE-16
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Model teknik seçim kriteri AE, organizasyonel değer ve yatırım uygunluğu STR.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-031
+  left: OM-STR-03
+  right: SW-ARC-12
+  source_right: SW-ARC-12
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Teknik PoC/architecture assessment ARC, iş hedeflerine uygunluk STR.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-032
+  left: OM-GOV-05
+  right: SW-ARC-09
+  source_right: SW-ARC-09
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Karar gerekçe ve provenance ortak yöntem; ADR teknik nesne, GOV kurumsal karar.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-033
+  left: OM-GOV-04
+  right: GE-10
+  source_right: GE-10
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Normatif politika yaşam döngüsü GOV, teknik policy-as-code GE.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-034
+  left: OM-GOV-06
+  right: AE-11
+  source_right: AE-11
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal delegasyon sınırı ile agent authority profili farklı; ikisi de izin değildir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-035
+  left: OM-GOV-07
+  right: GE-18
+  source_right: GE-18
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: GOV insan onayı koşulu, GE teknik kontrol sözleşmesi.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-036
+  left: OM-GOV-07
+  right: HE-18
+  source_right: HE-18
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: HE onay mekanizması; GOV yönetişim kuralı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-037
+  left: OM-AIG-04
+  right: GE-15
+  source_right: GE-15
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: AI kullanım riski gözetimi ile tekil action risk sınıflandırması farklı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-038
+  left: OM-AIG-06
+  right: EE-15
+  source_right: EE-15
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Deployment uygunluğu karar girdisi gerçek cross-platform eval gerektirir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-039
+  left: OM-AIG-07
+  right: GE-21
+  source_right: GE-21
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: İnsan müdahale koşulları AIG; kill switch tasarımı GE.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-040
+  left: OM-AIG-10
+  right: AO-09
+  source_right: AO-09
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal AI review ile model teknik lifecycle farklı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-041
+  left: OM-PRD-04
+  right: SW-REQ-02
+  source_right: SW-REQ-02
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: İş backlog ve ihtiyaç önceliği PRD, teknik elicitation REQ.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-042
+  left: OM-PRD-06
+  right: SW-REQ-07
+  source_right: SW-REQ-07
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: İş kabul planı teknik kabul kriterlerine referans verir; ayrı yetkiler.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-043
+  left: OM-PRD-07
+  right: EE-10
+  source_right: EE-10
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: İş değeri ölçümü ile agent outcome eval ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-044
+  left: OM-PMG-02
+  right: OE-05
+  source_right: OE-05
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: İş paketi/milestone ayrıştırması ile agent görev DAG ayrıştırması ayrı kapsam.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-045
+  left: OM-PMG-02
+  right: LE-10
+  source_right: LE-10
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Proje iş kırılımı ile agent görev içi adım planı ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-046
+  left: OM-PMG-03
+  right: OE-14
+  source_right: OE-14
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Takvim bağımlılığı ile runtime task graph dependency ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-047
+  left: OM-PMG-06
+  right: SW-REQ-10
+  source_right: SW-REQ-10
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Proje change control teknik impact evidence kullanır.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-048
+  left: OM-RES-02
+  right: AE-05
+  source_right: AE-05
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: İşin yetkinlik ihtiyacı RES, agent binding AE.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-049
+  left: OM-RES-03
+  right: EE-12
+  source_right: EE-12
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Gap analysis bağımsız validation kanıtını tüketir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-050
+  left: OM-RES-04
+  right: OE-23
+  source_right: OE-23
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Proje kapasite planı ve runtime dağıtım ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-051
+  left: OM-RES-01
+  right: AO-22
+  source_right: AO-22
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: İş gücü/kabiliyet talebi ve fleet kapasite mühendisliği ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-052
+  left: OM-FIN-04
+  right: AO-26
+  source_right: AO-26
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Finans atıf politikası FIN, teknik kullanım/maliyet atfı AO.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-053
+  left: OM-FIN-07
+  right: AO-27
+  source_right: AO-27
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Bütçe limit önerisi FIN, enforcement AO/HE; harcama izni ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-054
+  left: OM-FIN-05
+  right: SW-PERF-10
+  source_right: SW-PERF-10
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: İş birimi ekonomisi ve teknik cost efficiency farklı payda/kanıt.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-055
+  left: OM-RSK-02
+  right: GE-15
+  source_right: GE-15
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal risk ile action risk ölçeği eşitlenmez.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-056
+  left: OM-RSK-07
+  right: AO-31
+  source_right: AO-31
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: BIA ve hedefler teknik DR feasibility/evidence gerektirir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-057
+  left: OM-CMP-03
+  right: SW-DATA-09
+  source_right: SW-DATA-09
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Retention normatif gereksinimi ve veri yaşam döngüsü uygulaması ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-058
+  left: OM-CMP-06
+  right: TE-31
+  source_right: TE-31
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Sağlayıcı değerlendirmesi tool supply chain teknik kanıtı kullanır.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-059
+  left: OM-CMP-07
+  right: SW-SCM-11
+  source_right: SW-SCM-11
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Lisans incelemesi SBOM/license evidence kullanır; hukuk onayı ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-060
+  left: OM-QMG-03
+  right: EE-06
+  source_right: EE-06
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal acceptance evidence gereksinimi ile teknik eval rubric ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-061
+  left: OM-QMG-04
+  right: SW-QAT-13
+  source_right: SW-QAT-13
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Gate değişiklik review ile teknik gate kriteri ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-062
+  left: OM-QMG-08
+  right: SW-QAT-14
+  source_right: SW-QAT-14
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Readiness bağımsız product verification kanıtını tüketir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-063
+  left: OM-PIM-01
+  right: OE-04
+  source_right: OE-04
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: İş süreci modeli ile multi-agent workflow sözleşmesi ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-064
+  left: OM-PIM-07
+  right: AO-34
+  source_right: AO-34
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal süreç iyileştirme ile agent operasyon iyileştirmesi ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-065
+  left: OM-OCM-02
+  right: AE-04
+  source_right: AE-04
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: Operating model ihtiyaçları ile agent role definition farklı; atama 06/07.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-066
+  left: OM-OCM-06
+  right: AE-14
+  source_right: AE-14
+  source_relation: adjacent_scope
+  relation: adjacent_distinct_scope
+  resolution: retain_both_no_new_merge
+  rationale: İnsan/organizasyon kolaylaştırma ile agent collaboration design farklı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-067
+  left: OM-STM-01
+  right: SW-REQ-01
+  source_right: SW-REQ-01
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: Paydaş envanteri ile sistem sınırı analizi ayrı amaç.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-068
+  left: OM-STM-05
+  right: OE-17
+  source_right: OE-17
+  source_relation: candidate_shared_foundation
+  relation: shared_method
+  resolution: retain_both_no_new_merge
+  rationale: İnsan beklenti çatışması ile agent workflow çatışma çözümü ayrı.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-069
+  left: OM-STM-06
+  right: SW-REL-02
+  source_right: SW-REL-02
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: İş hizmet beklentisi teknik SLI/SLO kanıtıyla ilişkilendirilir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-070
+  left: OM-AAS-03
+  right: EE-27
+  source_right: EE-27
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal kanıt yeterlilik incelemesi teknik eval evidence tüketir.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-071
+  left: OM-AAS-03
+  right: SW-QAT-15
+  source_right: SW-QAT-15
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Kurumsal assurance, ürün test evidence integrity kanıtından yararlanır.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+- id: CB-XR-072
+  left: OM-AAS-05
+  right: GE-28
+  source_right: GE-28
+  source_relation: dependency
+  relation: conditional_interface
+  resolution: retain_both_no_new_merge
+  rationale: Yönetim güvence incelemesi guardrail testinin yerine geçmez.
+  independent_evidence: true
+  source_boundary: null
+  status: proposed_pending_frozen_source_comparison
+source_interfaces:
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-001
+  ai_competency_refs:
+  - PE-01
+  - PE-05
+  - LE-10
+  - OE-05
+  - KE-20
+  ai_family_refs:
+  - F11
+  - F17
+  - F20
+  ai_contract_refs:
+  - S-LOOP
+  - S-INSTRUCTION
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün gereksinimi / business acceptance REQ; prompt talimatı, agent task planı ve bilgi authority AI sahiplerinde.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-002
+  ai_competency_refs:
+  - HE-01
+  - AE-01
+  - OE-01
+  - TE-01
+  - SE-01
+  - GE-01
+  - AO-01
+  - CE-01
+  - ME-01
+  - KE-01
+  - EE-01
+  ai_family_refs:
+  - F21
+  ai_contract_refs:
+  - S-ARCH
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Genel ürün architecture ve kalite trade-off ARC; AI bileşeninin canonical sözleşme ve control-plane tasarımı
+    kendi AI disiplininde. Ortak yöntem adayı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-003
+  ai_competency_refs:
+  - PE-09
+  - AE-20
+  - SE-16
+  - HE-11
+  - LE-07
+  ai_family_refs:
+  - F03
+  - F17
+  - F19
+  ai_contract_refs:
+  - S-CHANGE
+  - S-INSTRUCTION
+  - S-EXEC
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün kodu, refactoring, debugging DEV; agent/skill debugging ve çalışma sınırları AI. Skill script kod kalitesi
+    DEV referansı kullanabilir; SE package sahibi.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-004
+  ai_competency_refs:
+  - TE-03
+  - TE-04
+  - TE-09
+  - TE-20
+  - TE-21
+  - TE-22
+  - TE-23
+  - TE-24
+  - LE-13
+  - LE-19
+  - OE-11
+  ai_family_refs:
+  - F16
+  - F19
+  - F14
+  ai_contract_refs:
+  - S-CONTRACT
+  - S-EXEC
+  - S-HANDOFF
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün API ve message contract API; agent-facing tool metadata/auth/adapter TE; LE/OE retry/delegation state
+    ayrı. Ürün idempotency kanıtı tool yetkisi değildir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-005
+  ai_competency_refs:
+  - PE-02
+  - AE-03
+  - PE-07
+  - CE-12
+  ai_family_refs:
+  - F15
+  - F16
+  ai_contract_refs:
+  - S-PROFILE
+  - S-CONTRACT
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: UI kullanıcı etkileşimi ve accessibility UX; agent persona, talimat ve structured output AI. AI ürün yüzeyi
+    testinde iki kapsam birlikte gerekir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-006
+  ai_competency_refs:
+  - ME-09
+  - ME-10
+  - ME-18
+  - ME-19
+  - ME-24
+  - KE-05
+  - KE-09
+  - KE-11
+  - KE-13
+  - CE-20
+  - OE-15
+  ai_family_refs:
+  - F13
+  - F20
+  - F12
+  ai_contract_refs:
+  - S-STATE
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Storage/transactions/migrations DATA; deneyim memory, knowledge authority/retrieval ve workflow state kendi
+    AI sahiplerinde; veri store erişimi agent izin sağlamaz.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-007
+  ai_competency_refs:
+  - EE-02
+  - EE-06
+  - EE-07
+  - EE-12
+  - EE-13
+  - EE-14
+  - EE-20
+  - EE-25
+  - EE-27
+  - HE-12
+  - HE-20
+  - TE-27
+  ai_family_refs:
+  - F02
+  - F07
+  ai_contract_refs:
+  - S-EVAL
+  - S-OBS
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün davranışını QAT doğrular; agent yetkinlik ve sertifika EE/insan; domain testleri girdi, protected gate
+    HE. Ürün testi agent certification değildir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-008
+  ai_competency_refs:
+  - GE-03
+  - GE-04
+  - GE-10
+  - GE-11
+  - GE-12
+  - GE-13
+  - GE-14
+  - GE-15
+  - GE-16
+  - GE-17
+  - GE-18
+  - GE-24
+  - GE-25
+  - GE-26
+  - GE-27
+  - HE-09
+  - HE-10
+  - HE-19
+  - TE-17
+  - TE-18
+  ai_family_refs:
+  - F05
+  - F06
+  - F09
+  ai_contract_refs:
+  - S-AUTH
+  - S-SEC
+  - S-APPROVAL
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün principal/endpoint security SEC; agent principal/action policy/approval GE, runtime enforcement HE,
+    tool scope TE. Effective permission AND aynen; ortak güvenlik yöntemi ayrı evidence.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-009
+  ai_competency_refs:
+  - PE-12
+  - AE-19
+  - KE-22
+  - TE-30
+  - SE-24
+  - SE-13
+  - GE-24
+  - AO-05
+  - AO-32
+  - HE-07
+  ai_family_refs:
+  - F04
+  - F06
+  - F18
+  ai_contract_refs:
+  - S-CHANGE
+  - S-SEC
+  - S-REGISTRY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün kaynak/build/dependency SCM; AI artifact version ve registry domain sahibinde. Worktree sandbox değildir;
+    immutable provenance tek başına güven/izin değil.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-010
+  ai_competency_refs:
+  - AO-03
+  - AO-04
+  - AO-28
+  - AO-29
+  - HE-12
+  - HE-18
+  - GE-18
+  - EE-27
+  ai_family_refs:
+  - F04
+  - F09
+  - F10
+  ai_contract_refs:
+  - S-CHANGE
+  - S-APPROVAL
+  - S-RECOVERY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün release/promotion DEL; agent deployment AO; protected control plane GE/HE, bağımsız QAT/EE evidence
+    ve insan onayı ayrı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-011
+  ai_competency_refs:
+  - HE-05
+  - HE-06
+  - HE-07
+  - HE-16
+  - HE-02
+  - AO-06
+  - AO-22
+  - GE-20
+  ai_family_refs:
+  - F01
+  - F08
+  - F13
+  ai_contract_refs:
+  - S-PORT
+  - S-BUDGET
+  - S-STATE
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün altyapısı INF; agent sandbox/harness ve capability negotiation HE; agent capacity AO. Altyapı izolasyonu
+    agent security conformance yerine geçmez.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-012
+  ai_competency_refs:
+  - AO-12
+  - AO-13
+  - AO-14
+  - AO-15
+  - AO-16
+  - AO-17
+  - AO-18
+  - AO-19
+  - AO-20
+  - AO-21
+  - AO-30
+  - AO-31
+  - GE-26
+  - HE-15
+  ai_family_refs:
+  - F07
+  - F10
+  ai_contract_refs:
+  - S-OBS
+  - S-RECOVERY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün SLO/operasyon REL; agent/model health AO, agent security incident GE. Ortak signal/recovery yöntemi;
+    audit/eval evidence ayrı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-013
+  ai_competency_refs:
+  - AO-22
+  - AO-23
+  - AO-24
+  - AO-25
+  - EE-23
+  - EE-28
+  - HE-21
+  - LE-22
+  ai_family_refs:
+  - F03
+  - F08
+  - F02
+  ai_contract_refs:
+  - S-BUDGET
+  - S-CHANGE
+  - S-EVAL
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün workload ve performance PERF; LLM/agent/token cost AO ve EE. Ortak ölçüm yöntemi, farklı payda/fixture/evidence.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: SW
+  software_discipline_id: CB-DISC-SW-014
+  ai_competency_refs:
+  - AE-24
+  - SE-27
+  - AO-34
+  - KE-10
+  - KE-21
+  - KE-23
+  - ME-26
+  ai_family_refs:
+  - F03
+  - F04
+  - F20
+  ai_contract_refs:
+  - S-CHANGE
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün bakım/evolution ve product documentation MNT; canonical knowledge authority KE; agent/skill evolution
+    kendi domaininde ve yetkili release.
+  resolution: retain_separate_pending_stage_05
+  approval_status: proposed
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-001
+  ai_competency_refs:
+  - AE-16
+  - AO-24
+  - EE-28
+  software_competency_refs:
+  - SW-ARC-12
+  - SW-INF-11
+  - SW-REQ-09
+  boundary: Teknik model/stack kıyasını AI/SW üretir; yatırım ve stratejik tercih önerisi STR; insan kabulü ayrıdır.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-002
+  - CB-DISC-SW-011
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-002
+  ai_competency_refs:
+  - AE-04
+  - AE-11
+  - GE-10
+  - GE-18
+  - HE-18
+  - OE-25
+  software_competency_refs:
+  - SW-ARC-09
+  - SW-DEL-10
+  - SW-QAT-13
+  boundary: GOV normatif karar mekanizmasını tanımlar; GE kontrol sözleşmesi, HE/DEL teknik gate, insan nihai yetki.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-005
+  - CB-DISC-AI-006
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-007
+  - CB-DISC-SW-010
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-003
+  ai_competency_refs:
+  - AE-12
+  - AE-16
+  - AE-18
+  - EE-13
+  - EE-15
+  - EE-20
+  - GE-04
+  - GE-15
+  - GE-18
+  - GE-21
+  - AO-09
+  - AO-11
+  software_competency_refs:
+  - SW-SEC-01
+  - SW-QAT-14
+  - SW-ARC-12
+  boundary: AIG AI kullanım amacını ve gözetim gereksinimini önerir; GE teknik risk/control, HE enforcement, EE bağımsız
+    kanıt, AO işletim; onay insan.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-012
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-007
+  - CB-DISC-SW-008
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-004
+  ai_competency_refs:
+  - PE-01
+  - OE-05
+  - EE-10
+  software_competency_refs:
+  - SW-REQ-02
+  - SW-REQ-07
+  - SW-REQ-09
+  - SW-REQ-11
+  - SW-QAT-14
+  - SW-UX-01
+  - SW-UX-10
+  boundary: PRD ne/neden/öncelik ve iş kabulü girdisi; REQ sistem sözleşmesi; QAT/EE bağımsız teknik kanıt; insan kabulü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-001
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-005
+  - CB-DISC-SW-007
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-005
+  ai_competency_refs:
+  - LE-10
+  - OE-05
+  - OE-14
+  - OE-19
+  - OE-22
+  - OE-25
+  software_competency_refs:
+  - SW-REQ-10
+  - SW-DEL-12
+  - SW-MNT-06
+  boundary: PMG girişim kapsamı ve takvimi; LE/OE yürütme state/DAG; teknik teslimat ve doğrulama AI/SW.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-004
+  - CB-DISC-AI-006
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-010
+  - CB-DISC-SW-014
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-006
+  ai_competency_refs:
+  - AE-05
+  - AE-17
+  - EE-12
+  - EE-13
+  - OE-07
+  - OE-22
+  - OE-23
+  - AO-22
+  software_competency_refs:
+  - SW-INF-08
+  - SW-INF-11
+  - SW-REL-01
+  boundary: RES planlama ihtiyacını belirler; AE profil, EE kanıt, OE assignment ve HE limit; gerçek atamalar 06–08.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-007
+  ai_competency_refs:
+  - AO-24
+  - AO-25
+  - AO-26
+  - AO-27
+  - EE-28
+  - HE-16
+  - OE-23
+  software_competency_refs:
+  - SW-INF-11
+  - SW-REL-03
+  - SW-ARC-06
+  - SW-PERF-10
+  boundary: FIN bütçe politikası ve iş finansı; AO kullanım/maliyet ölçümü, HE limit, OE dağıtım, SW altyapı maliyet
+    kanıtı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+  - CB-DISC-SW-013
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-008
+  ai_competency_refs:
+  - GE-04
+  - GE-15
+  - GE-20
+  - GE-26
+  - AO-30
+  - AO-31
+  software_competency_refs:
+  - SW-SEC-01
+  - SW-SEC-15
+  - SW-REL-01
+  - SW-REL-03
+  - SW-INF-09
+  boundary: RSK iş riski/tolerans önerisi ve continuity hedefi; GE/SEC teknik risk, AO/REL kurtarma, insan residual risk
+    kabulü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-012
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-008
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-009
+  ai_competency_refs:
+  - KE-13
+  - KE-19
+  - KE-22
+  - ME-17
+  - ME-22
+  - GE-16
+  - GE-17
+  - GE-24
+  - TE-31
+  software_competency_refs:
+  - SW-SEC-08
+  - SW-SEC-10
+  - SW-SEC-13
+  - SW-ARC-12
+  - SW-DATA-09
+  - SW-SCM-11
+  boundary: CMP kurumsal yükümlülük/retention ve vendor şartları; KE/ME veri kaydı, GE/SEC teknik kontrol, TE/SE supply
+    chain kanıtı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-008
+  - CB-DISC-AI-009
+  - CB-DISC-AI-010
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-006
+  - CB-DISC-SW-008
+  - CB-DISC-SW-009
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-010
+  ai_competency_refs:
+  - EE-06
+  - EE-10
+  - EE-13
+  - EE-26
+  - EE-27
+  - HE-12
+  - OE-27
+  software_competency_refs:
+  - SW-QAT-01
+  - SW-QAT-13
+  - SW-QAT-14
+  - SW-QAT-15
+  - SW-DEL-03
+  - SW-DEV-12
+  boundary: QMG kalite hedefi/kanıt gereksinimi; QAT/EE teknik ölçüm, HE/DEL gate; yetkili kabul ayrı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  software_discipline_refs:
+  - CB-DISC-SW-003
+  - CB-DISC-SW-007
+  - CB-DISC-SW-010
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-011
+  ai_competency_refs:
+  - OE-04
+  - OE-19
+  - OE-28
+  - SE-01
+  - AO-34
+  - LE-07
+  software_competency_refs:
+  - SW-DEL-01
+  - SW-DEL-12
+  - SW-MNT-04
+  - SW-API-12
+  boundary: PIM kurumsal süreç ve ölçüm; OE/SE agent workflow/skill tanımı, DEL teknik pipeline; gerçek workflow 10.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-004
+  - CB-DISC-AI-006
+  - CB-DISC-AI-011
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-004
+  - CB-DISC-SW-010
+  - CB-DISC-SW-014
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-012
+  ai_competency_refs:
+  - AE-03
+  - AE-04
+  - AE-14
+  - AE-24
+  - EE-22
+  - ME-26
+  - SE-27
+  software_competency_refs:
+  - SW-MNT-08
+  - SW-ARC-11
+  boundary: OCM organizasyonel değişim ve davranış; AE agent persona/role binding, EE takım değerlendirmesi; atama 06–08.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-008
+  - CB-DISC-AI-011
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-014
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-013
+  ai_competency_refs:
+  - OE-10
+  - OE-11
+  - OE-17
+  - CE-12
+  - KE-20
+  software_competency_refs:
+  - SW-REQ-01
+  - SW-REQ-02
+  - SW-REQ-09
+  - SW-REL-02
+  boundary: STM insan/iş paydaşı iletişimi; OE agent protokolü, REQ teknik ihtiyacı işler; external action R3/R4 kontrolü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-002
+  - CB-DISC-AI-006
+  - CB-DISC-AI-009
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-012
+- source_catalog: OM
+  organizational_discipline_id: CB-DISC-OM-014
+  ai_competency_refs:
+  - EE-12
+  - EE-13
+  - EE-25
+  - EE-27
+  - GE-27
+  - GE-28
+  - HE-20
+  software_competency_refs:
+  - SW-QAT-14
+  - SW-QAT-15
+  - SW-SEC-12
+  - SW-DEL-02
+  boundary: AAS yönetim kontrol sistemine güvence; EE agent/skill/model, QAT ürün testleri; GE/HE/DEL kontrol ve kanıt
+    üretimi; insan nihai kabul.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: proposed_boundary
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-007
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-007
+  - CB-DISC-SW-008
+  - CB-DISC-SW-010
+retained_02_candidates:
+- pair:
+  - CE-15
+  - EE-19
+  status: retain_pending_original_source
+- pair:
+  - PE-11
+  - PE-18
+  status: retain_pending_original_source
+- pair:
+  - OE-27
+  - EE-22
+  status: retain_distinct
+policy: No additional canonical merges; shared methods are families, not competencies.

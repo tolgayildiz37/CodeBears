@@ -1,0 +1,17 @@
+# 12 — Başlangıç kararları ve checkpoint
+
+Kullanıcı son planı onayladı ve 12'yi başlatmayı istedi. Pilot önerisi: ayrı sentetik Git reposu `D:\Projects\CodeBears-Pilot`; örnek küçük fonksiyon ve test. Sentetik Git reposu oluşturuldu; temel Node testi PASS. Henüz commit veya uzak repo yok, gerçek agent pilotu çalıştırılmadı. Codex host + Codex/OpenCode adaptörleri adaydır; komutlar sistemde bulundu, erişim/hesap/gerçek güvenlik çalışması doğrulanmadı. Onay olmadan gerçek hesap veya ağ kullanılmaz.
+
+Kullanıcı açıkça ücretsiz/fixture ile başlamayı ve ücretli çağrı öncesi sorulmasını istedi. Ücretli model/API çağrıları kapalı. Kullanıcı independent reviewer sorusuna açıklama istedi; ayrı gerçek principal ataması henüz yok ve nihai pilot ACCEPTED bloklu. Proje sahibi nihai kullanıcıdır.
+
+İlk teslim: özel npm paket adayı, Node `node:sqlite` ile yerel kayıt ve revision koruması, Git kökü kaydı, DRAFT işi oluşturma/iptal, fixture kullanım hesaplama, beş bulgu uyarısı saf hesaplama, kullanıcı tarafından import edilmiş OpenAI/Anthropic usage verisinden sağlayıcı filtreli ilk yerel dashboard. `npm test`: 4 test geçti; npm pack ve offline local install + CLI init geçti. Bunlar gerçek adapter konformansı veya runtime güvenlik kanıtı değildir.
+
+Bilinen sapma: Başlangıç kodu JavaScript ES modules, TypeScript ve derleyici henüz kurulmadı. Paket adı geçici/private, npm yayınlanmadı. Yol haritasında tasarlanan worktree, iki gerçek adapter, model çağrısı, gerçek kimlik/yetki, iki turlu kalıcı review motoru, host skill/MCP, OpenTelemetry, ileri rapor ve vault henüz uygulanmadı. Beş bulgu saf fonksiyonu bağımsız review/acceptance sistemi değildir.
+
+Sonraki adım: seçilen pilot ve sandbox sınırını test edin; TypeScript projesi kurun; versiyonlu job/scope/acceptance ve guard modelini tasarlayıp test edin; agent adaptörlerini yalnız koşullu offline contract ile ekleyin; gerçek çağrılar ve bağımsız review için kullanıcı yetkisini bekleyin. `ACCEPTED` gibi güvenlik hassas geçişler henüz ürün CLI'ında yoktur.
+
+Pilot repo ilk CLI dilimindeki `add-project` ile ayrı test çalışma alanına başarıyla kaydedildi. Git repo ilk commit içermediğinden Git worktree pilotu için kullanıcı yetkili baseline commit ve gerçek izolasyon gerekir; henüz çalıştırılmadı.
+
+## TypeScript ve roadmap devamı
+
+Kullanıcı aynı sohbette 12'ye devam, TypeScript yapılandırması, Docker testleri ve belirtilen GitHub deposuna commit/push istedi. Ücretli API çağrısı öncesi sorma koşulu sürüyor. Kaynaklar TypeScript `.mts` biçimine geçirildi; strict derleme ve sabit TypeScript/Node tip bağımlılıkları, npm lockfile ve Docker test tanımı eklendi. Konfigürasyonda planning/implementation/review route tercihleri yerel kaydedilir; ücretli çağrı ve agent execution kapalıdır. Adapter arayüzü ve `DisabledAdapter` yalnız bloklu iskelet; gerçek adapter değildir. DRAFT task için scope ve acceptance kriterleri revision kontrollü saklanır; READY/ACCEPTED aktive edilmedi. OpenTelemetry veya gerçek review hâlâ yok.

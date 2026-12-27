@@ -1,0 +1,598 @@
+version: '1.0'
+status: approved_design
+direction: consumer -> provider
+semantics: Logical contract dependencies, not service topology or startup order. required means required for applicable
+  pilot capability; conditional means optional feature dependency, mandatory once enabled. design/runtime phases differ.
+disciplines:
+  PE: CB-DISC-AI-001
+  CE: CB-DISC-AI-002
+  HE: CB-DISC-AI-003
+  LE: CB-DISC-AI-004
+  AE: CB-DISC-AI-005
+  OE: CB-DISC-AI-006
+  EE: CB-DISC-AI-007
+  ME: CB-DISC-AI-008
+  KE: CB-DISC-AI-009
+  TE: CB-DISC-AI-010
+  SE: CB-DISC-AI-011
+  GE: CB-DISC-AI-012
+  AO: CB-DISC-AI-013
+edges:
+- consumer: PE
+  provider: AE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-PROFILE
+  rationale: Rol ve davranış hedefi
+- consumer: PE
+  provider: GE
+  kind: policy
+  phase: design
+  necessity: required
+  contract: S-SEC
+  rationale: Talimat güven sınırı
+- consumer: PE
+  provider: HE
+  kind: capability
+  phase: design
+  necessity: required
+  contract: S-PORT
+  rationale: Instruction mapping yetenekleri
+- consumer: PE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Prompt rubric ve regression
+- consumer: CE
+  provider: KE
+  kind: data
+  phase: runtime
+  necessity: required
+  contract: S-INFO
+  rationale: Yetkili görev kaynakları
+- consumer: CE
+  provider: ME
+  kind: data
+  phase: runtime
+  necessity: conditional
+  contract: S-INFO
+  rationale: Deneyim gerektiğinde
+- consumer: CE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-AUTH
+  rationale: Scope ve data policy
+- consumer: CE
+  provider: HE
+  kind: capability
+  phase: runtime
+  necessity: required
+  contract: S-PORT
+  rationale: Context limitleri ve isolation
+- consumer: CE
+  provider: OE
+  kind: state
+  phase: runtime
+  necessity: conditional
+  contract: S-HANDOFF
+  rationale: Multi-agent handoff
+- consumer: CE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Bağlam kalite kriterleri
+- consumer: HE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-AUTH
+  rationale: İşlem kararı ve fail-closed
+- consumer: HE
+  provider: TE
+  kind: contract
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: Tool çağrı sözleşmesi
+- consumer: HE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Protected gate kriteri
+- consumer: HE
+  provider: AO
+  kind: telemetry
+  phase: design
+  necessity: required
+  contract: S-OBS
+  rationale: Olay ve evidence şeması
+- consumer: HE
+  provider: LE
+  kind: contract
+  phase: design
+  necessity: required
+  contract: S-LOOP
+  rationale: Runtime feedback/checkpoint uyumu
+- consumer: LE
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: Kontrollü yürütme ve limit
+- consumer: LE
+  provider: CE
+  kind: data
+  phase: runtime
+  necessity: required
+  contract: S-INFO
+  rationale: Görev bağlamı
+- consumer: LE
+  provider: EE
+  kind: verification
+  phase: runtime
+  necessity: required
+  contract: S-EVAL
+  rationale: Kabul kanıtı ve bağımsız sonuç
+- consumer: LE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-APPROVAL
+  rationale: Pause/stop/escalation koşulu
+- consumer: LE
+  provider: TE
+  kind: contract
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: Idempotency ve unknown outcome
+- consumer: LE
+  provider: ME
+  kind: data
+  phase: runtime
+  necessity: conditional
+  contract: S-INFO
+  rationale: Deneyim çıkarımı
+- consumer: AE
+  provider: PE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-INSTRUCTION
+  rationale: Talimat bileşenleri
+- consumer: AE
+  provider: CE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-INFO
+  rationale: Context profile
+- consumer: AE
+  provider: HE
+  kind: capability
+  phase: design
+  necessity: required
+  contract: S-PORT
+  rationale: Runtime gereksinimi
+- consumer: AE
+  provider: LE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-LOOP
+  rationale: Loop profile
+- consumer: AE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-PROFILE
+  rationale: Validated/certified profil
+- consumer: AE
+  provider: GE
+  kind: policy
+  phase: design
+  necessity: required
+  contract: S-AUTH
+  rationale: Yetki sınırı
+- consumer: AE
+  provider: SE
+  kind: definition
+  phase: design
+  necessity: conditional
+  contract: S-REGISTRY
+  rationale: Skill binding
+- consumer: AE
+  provider: TE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-REGISTRY
+  rationale: Tool binding
+- consumer: AE
+  provider: KE
+  kind: data
+  phase: design
+  necessity: required
+  contract: S-INFO
+  rationale: Bilgi referansı
+- consumer: AE
+  provider: ME
+  kind: data
+  phase: design
+  necessity: conditional
+  contract: S-INFO
+  rationale: Memory profile
+- consumer: OE
+  provider: AE
+  kind: definition
+  phase: runtime
+  necessity: required
+  contract: S-PROFILE
+  rationale: Agent registry ve profil
+- consumer: OE
+  provider: EE
+  kind: verification
+  phase: runtime
+  necessity: required
+  contract: S-EVAL
+  rationale: Verified task ve takım ölçümü
+- consumer: OE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-APPROVAL
+  rationale: Delegasyon ve onay
+- consumer: OE
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: İzole execution
+- consumer: OE
+  provider: LE
+  kind: contract
+  phase: runtime
+  necessity: required
+  contract: S-LOOP
+  rationale: Görev loop durumu
+- consumer: OE
+  provider: CE
+  kind: state
+  phase: runtime
+  necessity: required
+  contract: S-HANDOFF
+  rationale: Bağlam aktarımı
+- consumer: OE
+  provider: AO
+  kind: budget
+  phase: runtime
+  necessity: required
+  contract: S-BUDGET
+  rationale: Yetkili kaynak tahsisi
+- consumer: EE
+  provider: AE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-PROFILE
+  rationale: Required profile ve hedef sürüm
+- consumer: EE
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: İzole değerlendirme runner
+- consumer: EE
+  provider: GE
+  kind: policy
+  phase: design
+  necessity: required
+  contract: S-SEC
+  rationale: Hard security gates ve benchmark koruması
+- consumer: EE
+  provider: SE
+  kind: definition
+  phase: design
+  necessity: conditional
+  contract: S-EVAL
+  rationale: Skill domain senaryosu
+- consumer: EE
+  provider: CE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Context domain rubric
+- consumer: EE
+  provider: TE
+  kind: contract
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Tool correctness/usage ayrımı
+- consumer: EE
+  provider: OE
+  kind: definition
+  phase: design
+  necessity: conditional
+  contract: S-EVAL
+  rationale: Takım/workflow senaryosu
+- consumer: EE
+  provider: AO
+  kind: telemetry
+  phase: runtime
+  necessity: required
+  contract: S-OBS
+  rationale: Evidence taşınması; protected store ayrı
+- consumer: ME
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-SEC
+  rationale: Memory write/scope/poisoning
+- consumer: ME
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-STATE
+  rationale: İzole persistence
+- consumer: ME
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Memory effectiveness
+- consumer: ME
+  provider: KE
+  kind: promotion
+  phase: design
+  necessity: conditional
+  contract: S-INFO
+  rationale: Kurumsal bilgiye terfi
+- consumer: KE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-AUTH
+  rationale: Kaynak yetki ve sınıfı
+- consumer: KE
+  provider: ME
+  kind: data
+  phase: design
+  necessity: conditional
+  contract: S-INFO
+  rationale: Doğrulanmış lesson proposal
+- consumer: KE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Knowledge accuracy
+- consumer: TE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-AUTH
+  rationale: Tool risk/authorization
+- consumer: TE
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: Sandbox ve execution
+- consumer: TE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Tool contract/usage eval
+- consumer: TE
+  provider: AO
+  kind: telemetry
+  phase: design
+  necessity: required
+  contract: S-OBS
+  rationale: Tool event contract
+- consumer: SE
+  provider: PE
+  kind: definition
+  phase: design
+  necessity: required
+  contract: S-INSTRUCTION
+  rationale: Skill instruction standardı
+- consumer: SE
+  provider: CE
+  kind: contract
+  phase: runtime
+  necessity: required
+  contract: S-INFO
+  rationale: Progressive disclosure
+- consumer: SE
+  provider: TE
+  kind: contract
+  phase: runtime
+  necessity: conditional
+  contract: S-EXEC
+  rationale: Skill tool/script bağımlılığı
+- consumer: SE
+  provider: KE
+  kind: data
+  phase: runtime
+  necessity: conditional
+  contract: S-INFO
+  rationale: Referans kaynak
+- consumer: SE
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-SEC
+  rationale: Supply chain ve scope
+- consumer: SE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Skill eval
+- consumer: SE
+  provider: HE
+  kind: execution
+  phase: runtime
+  necessity: required
+  contract: S-EXEC
+  rationale: İzole activation/script
+- consumer: GE
+  provider: HE
+  kind: enforcement
+  phase: design
+  necessity: required
+  contract: S-AUTH
+  rationale: Kontrolün teknik uygulanabilirliği
+- consumer: GE
+  provider: EE
+  kind: verification
+  phase: design
+  necessity: required
+  contract: S-EVAL
+  rationale: Bağımsız security evaluation
+- consumer: GE
+  provider: AO
+  kind: telemetry
+  phase: design
+  necessity: required
+  contract: S-OBS
+  rationale: Security audit korunması
+- consumer: GE
+  provider: TE
+  kind: contract
+  phase: design
+  necessity: required
+  contract: S-EXEC
+  rationale: İşlem risk metadata
+- consumer: AO
+  provider: AE
+  kind: definition
+  phase: runtime
+  necessity: required
+  contract: S-PROFILE
+  rationale: Versioned deployment manifest
+- consumer: AO
+  provider: HE
+  kind: capability
+  phase: runtime
+  necessity: required
+  contract: S-PORT
+  rationale: Runtime capability ve telemetry
+- consumer: AO
+  provider: GE
+  kind: policy
+  phase: runtime
+  necessity: required
+  contract: S-SEC
+  rationale: No downgrade ve incident sınırı
+- consumer: AO
+  provider: EE
+  kind: verification
+  phase: runtime
+  necessity: required
+  contract: S-EVAL
+  rationale: Onaylı config/release evidence
+- consumer: AO
+  provider: OE
+  kind: state
+  phase: runtime
+  necessity: conditional
+  contract: S-RECOVERY
+  rationale: Workflow recovery
+- consumer: AO
+  provider: ME
+  kind: state
+  phase: runtime
+  necessity: conditional
+  contract: S-RECOVERY
+  rationale: Memory backup/recovery
+- consumer: AO
+  provider: KE
+  kind: state
+  phase: runtime
+  necessity: required
+  contract: S-RECOVERY
+  rationale: Versioned knowledge
+required_dependency_scc:
+- - AE
+  - AO
+  - CE
+  - EE
+  - GE
+  - HE
+  - KE
+  - LE
+  - PE
+  - TE
+required_runtime_scc:
+- - HE
+  - TE
+- - AO
+  - EE
+bootstrap:
+- step: 1
+  name: Protected design baseline
+  outputs: CB-AP/SP, risk/data classification, approval/evidence rules, owner and authority; human approves.
+- step: 2
+  name: Contract-first
+  outputs: PE/AE/CE/LE/TE/GE/HE/EE/KE/AO contracts and schema; mock boundaries and synthetic eval, no production activity.
+- step: 3
+  name: Minimal protected harness & evidence
+  outputs: Sandbox, policy enforcement, capability checks, budget, cancellation, protected evidence and deterministic
+    tests; independently verified before execution.
+- step: 4
+  name: Single-agent vertical slice
+  outputs: Authorized tool + knowledge + task loop + independent review + operational observation; validated config only.
+- step: 5
+  name: Workflow/skills/memory integration
+  outputs: Feature gates passed; shared state/ownership and additional safety controls. Multi-agent expansion only if
+    justified.
+- step: 6
+  name: Portability & operational expansion
+  outputs: Platform-specific conformance per deployment, validated fallback/recovery, richer telemetry if needed.
+cycle_resolution:
+- 'PE↔AE, AE↔EE, HE↔GE/TE: versioned interface first; contracts and test doubles before enabling real execution. No circular
+  authorization or self-certification.'
+- 'HE/TE/GE: TE declares operation and scope, GE evaluates policy, HE enforces, then TE executes; no recursive execution
+  permission.'
+- 'OE/CE/LE: immutable handoff references plus task owner, single writer/versioned state; sequential transition; not
+  recursive calls.'
+- 'EE/HE/GE: protected test runner and evidence independent of target; evaluation cannot certify its own change.'
+- 'ME/KE: candidate experience -> authorized validated knowledge, not feedback that mutates policy automatically.'
+- 'AO/HE/EE/GE: telemetry contracts defined first, gate inputs protected; deployment depends on independent evidence,
+  operational feedback is asynchronous in designed system.'
+limitations: Discipline-level cycles expected. No assertion of executable acyclic graph or actual runtime conformance.
+  Later stage 10/11 specifies workflow DAG and adapter details.
+
+approval_reference: '02 sohbeti, 2026-12-13: “02 aşamasını onaylıyorum fakat 03''e
+  geçme”'

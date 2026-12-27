@@ -1,0 +1,484 @@
+version: '1.0'
+status: APPROVED_DESIGN
+approval_reference: '03 sohbeti, 2026-12-14: “03ü onaylıyorum ama bu chatte 04''e geçme”'
+semantics: Approved stage-03 boundaries and candidate cross-catalog links, not final shared family ownership, no merges. Pair list is targeted,
+  not exhaustive. Specialization relation describes domain-specific applications of a potential common method,
+  not automatic parent certification.
+discipline_interfaces:
+- software_discipline_id: CB-DISC-SW-001
+  ai_competency_refs:
+  - PE-01
+  - PE-05
+  - LE-10
+  - OE-05
+  - KE-20
+  ai_family_refs:
+  - F11
+  - F17
+  - F20
+  ai_contract_refs:
+  - S-LOOP
+  - S-INSTRUCTION
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün gereksinimi / business acceptance REQ; prompt talimatı, agent task planı ve bilgi authority
+    AI sahiplerinde.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-002
+  ai_competency_refs:
+  - HE-01
+  - AE-01
+  - OE-01
+  - TE-01
+  - SE-01
+  - GE-01
+  - AO-01
+  - CE-01
+  - ME-01
+  - KE-01
+  - EE-01
+  ai_family_refs:
+  - F21
+  ai_contract_refs:
+  - S-ARCH
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Genel ürün architecture ve kalite trade-off ARC; AI bileşeninin canonical sözleşme ve control-plane
+    tasarımı kendi AI disiplininde. Ortak yöntem adayı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-003
+  ai_competency_refs:
+  - PE-09
+  - AE-20
+  - SE-16
+  - HE-11
+  - LE-07
+  ai_family_refs:
+  - F03
+  - F17
+  - F19
+  ai_contract_refs:
+  - S-CHANGE
+  - S-INSTRUCTION
+  - S-EXEC
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün kodu, refactoring, debugging DEV; agent/skill debugging ve çalışma sınırları AI. Skill script
+    kod kalitesi DEV referansı kullanabilir; SE package sahibi.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-004
+  ai_competency_refs:
+  - TE-03
+  - TE-04
+  - TE-09
+  - TE-20
+  - TE-21
+  - TE-22
+  - TE-23
+  - TE-24
+  - LE-13
+  - LE-19
+  - OE-11
+  ai_family_refs:
+  - F16
+  - F19
+  - F14
+  ai_contract_refs:
+  - S-CONTRACT
+  - S-EXEC
+  - S-HANDOFF
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün API ve message contract API; agent-facing tool metadata/auth/adapter TE; LE/OE retry/delegation
+    state ayrı. Ürün idempotency kanıtı tool yetkisi değildir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-005
+  ai_competency_refs:
+  - PE-02
+  - AE-03
+  - PE-07
+  - CE-12
+  ai_family_refs:
+  - F15
+  - F16
+  ai_contract_refs:
+  - S-PROFILE
+  - S-CONTRACT
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: UI kullanıcı etkileşimi ve accessibility UX; agent persona, talimat ve structured output AI. AI
+    ürün yüzeyi testinde iki kapsam birlikte gerekir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-006
+  ai_competency_refs:
+  - ME-09
+  - ME-10
+  - ME-18
+  - ME-19
+  - ME-24
+  - KE-05
+  - KE-09
+  - KE-11
+  - KE-13
+  - CE-20
+  - OE-15
+  ai_family_refs:
+  - F13
+  - F20
+  - F12
+  ai_contract_refs:
+  - S-STATE
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Storage/transactions/migrations DATA; deneyim memory, knowledge authority/retrieval ve workflow
+    state kendi AI sahiplerinde; veri store erişimi agent izin sağlamaz.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-007
+  ai_competency_refs:
+  - EE-02
+  - EE-06
+  - EE-07
+  - EE-12
+  - EE-13
+  - EE-14
+  - EE-20
+  - EE-25
+  - EE-27
+  - HE-12
+  - HE-20
+  - TE-27
+  ai_family_refs:
+  - F02
+  - F07
+  ai_contract_refs:
+  - S-EVAL
+  - S-OBS
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün davranışını QAT doğrular; agent yetkinlik ve sertifika EE/insan; domain testleri girdi, protected
+    gate HE. Ürün testi agent certification değildir.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-008
+  ai_competency_refs:
+  - GE-03
+  - GE-04
+  - GE-10
+  - GE-11
+  - GE-12
+  - GE-13
+  - GE-14
+  - GE-15
+  - GE-16
+  - GE-17
+  - GE-18
+  - GE-24
+  - GE-25
+  - GE-26
+  - GE-27
+  - HE-09
+  - HE-10
+  - HE-19
+  - TE-17
+  - TE-18
+  ai_family_refs:
+  - F05
+  - F06
+  - F09
+  ai_contract_refs:
+  - S-AUTH
+  - S-SEC
+  - S-APPROVAL
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün principal/endpoint security SEC; agent principal/action policy/approval GE, runtime enforcement
+    HE, tool scope TE. Effective permission AND aynen; ortak güvenlik yöntemi ayrı evidence.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-009
+  ai_competency_refs:
+  - PE-12
+  - AE-19
+  - KE-22
+  - TE-30
+  - SE-24
+  - SE-13
+  - GE-24
+  - AO-05
+  - AO-32
+  - HE-07
+  ai_family_refs:
+  - F04
+  - F06
+  - F18
+  ai_contract_refs:
+  - S-CHANGE
+  - S-SEC
+  - S-REGISTRY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün kaynak/build/dependency SCM; AI artifact version ve registry domain sahibinde. Worktree sandbox
+    değildir; immutable provenance tek başına güven/izin değil.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-010
+  ai_competency_refs:
+  - AO-03
+  - AO-04
+  - AO-28
+  - AO-29
+  - HE-12
+  - HE-18
+  - GE-18
+  - EE-27
+  ai_family_refs:
+  - F04
+  - F09
+  - F10
+  ai_contract_refs:
+  - S-CHANGE
+  - S-APPROVAL
+  - S-RECOVERY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün release/promotion DEL; agent deployment AO; protected control plane GE/HE, bağımsız QAT/EE
+    evidence ve insan onayı ayrı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-011
+  ai_competency_refs:
+  - HE-05
+  - HE-06
+  - HE-07
+  - HE-16
+  - HE-02
+  - AO-06
+  - AO-22
+  - GE-20
+  ai_family_refs:
+  - F01
+  - F08
+  - F13
+  ai_contract_refs:
+  - S-PORT
+  - S-BUDGET
+  - S-STATE
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün altyapısı INF; agent sandbox/harness ve capability negotiation HE; agent capacity AO. Altyapı
+    izolasyonu agent security conformance yerine geçmez.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-012
+  ai_competency_refs:
+  - AO-12
+  - AO-13
+  - AO-14
+  - AO-15
+  - AO-16
+  - AO-17
+  - AO-18
+  - AO-19
+  - AO-20
+  - AO-21
+  - AO-30
+  - AO-31
+  - GE-26
+  - HE-15
+  ai_family_refs:
+  - F07
+  - F10
+  ai_contract_refs:
+  - S-OBS
+  - S-RECOVERY
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün SLO/operasyon REL; agent/model health AO, agent security incident GE. Ortak signal/recovery
+    yöntemi; audit/eval evidence ayrı.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-013
+  ai_competency_refs:
+  - AO-22
+  - AO-23
+  - AO-24
+  - AO-25
+  - EE-23
+  - EE-28
+  - HE-21
+  - LE-22
+  ai_family_refs:
+  - F03
+  - F08
+  - F02
+  ai_contract_refs:
+  - S-BUDGET
+  - S-CHANGE
+  - S-EVAL
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün workload ve performance PERF; LLM/agent/token cost AO ve EE. Ortak ölçüm yöntemi, farklı payda/fixture/evidence.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+- software_discipline_id: CB-DISC-SW-014
+  ai_competency_refs:
+  - AE-24
+  - SE-27
+  - AO-34
+  - KE-10
+  - KE-21
+  - KE-23
+  - ME-26
+  ai_family_refs:
+  - F03
+  - F04
+  - F20
+  ai_contract_refs:
+  - S-CHANGE
+  - S-INFO
+  relation: candidate_shared_foundation_or_adjacent_scope
+  boundary: Ürün bakım/evolution ve product documentation MNT; canonical knowledge authority KE; agent/skill
+    evolution kendi domaininde ve yetkili release.
+  resolution: retain_separate_pending_stage_05
+  approval_status: approved_boundary_pending_stage_05
+targeted_competency_pairs:
+- software_id: SW-ARC-02
+  ai_id: HE-01
+  relation: specialization
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-002
+- software_id: SW-ARC-04
+  ai_id: TE-03
+  relation: specialization
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-002
+- software_id: SW-API-01
+  ai_id: TE-03
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-004
+- software_id: SW-API-05
+  ai_id: TE-09
+  relation: overlapping_scope
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-004
+- software_id: SW-API-07
+  ai_id: TE-23
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-004
+- software_id: SW-API-09
+  ai_id: LE-13
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-004
+- software_id: SW-DATA-12
+  ai_id: ME-24
+  relation: specialization
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-006
+- software_id: SW-QAT-03
+  ai_id: EE-04
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-QAT-04
+  ai_id: EE-07
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-QAT-08
+  ai_id: EE-14
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-QAT-13
+  ai_id: HE-12
+  relation: dependency
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-QAT-14
+  ai_id: EE-12
+  relation: distinct
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-QAT-15
+  ai_id: EE-27
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-007
+- software_id: SW-SEC-01
+  ai_id: GE-04
+  relation: specialization
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-008
+- software_id: SW-SEC-04
+  ai_id: GE-12
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-008
+- software_id: SW-SEC-06
+  ai_id: GE-17
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-008
+- software_id: SW-SEC-10
+  ai_id: GE-24
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-008
+- software_id: SW-SCM-08
+  ai_id: TE-31
+  relation: dependency
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-009
+- software_id: SW-SCM-10
+  ai_id: AO-05
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-009
+- software_id: SW-DEL-06
+  ai_id: AO-03
+  relation: specialization
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-010
+- software_id: SW-DEL-07
+  ai_id: AO-28
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-010
+- software_id: SW-DEL-08
+  ai_id: AO-29
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-010
+- software_id: SW-INF-08
+  ai_id: HE-06
+  relation: overlapping_scope
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-011
+- software_id: SW-REL-02
+  ai_id: AO-19
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-012
+- software_id: SW-REL-04
+  ai_id: AO-12
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-012
+- software_id: SW-REL-08
+  ai_id: GE-26
+  relation: dependency
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-012
+- software_id: SW-PERF-03
+  ai_id: EE-03
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-013
+- software_id: SW-PERF-09
+  ai_id: EE-28
+  relation: shared_foundation
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-013
+- software_id: SW-MNT-08
+  ai_id: KE-10
+  relation: overlapping_scope
+  disposition: retain_pending_05
+  boundary_ref: CB-DISC-SW-014

@@ -1,0 +1,73 @@
+{
+  "document_id": "CB-AGENT-REGISTRY-08",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "agent_definition_count": 5,
+  "human_decision_role": "R-HUMAN (human only, never an agent definition)",
+  "role_catalog_sha256": "a98ad9767fe7b7ce42ebee63b3a36515604bd6681bf740934efd70ea0f9d074f",
+  "agents": [
+    {
+      "id": "CB-VE-001",
+      "name": "Ürün ve Yönetişim Koordinatörü",
+      "definition": "agents/CB-VE-001.yaml",
+      "role_refs": [
+        "R-GOV",
+        "R-PRODUCT",
+        "R-PROGRAM"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "deployed": false,
+      "certified": false
+    },
+    {
+      "id": "CB-VE-002",
+      "name": "AI ve Güvenlik Tasarımcısı",
+      "definition": "agents/CB-VE-002.yaml",
+      "role_refs": [
+        "R-AI",
+        "R-SEC"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "deployed": false,
+      "certified": false
+    },
+    {
+      "id": "CB-VE-003",
+      "name": "Yazılım ve Teslimat Tasarımcısı",
+      "definition": "agents/CB-VE-003.yaml",
+      "role_refs": [
+        "R-ARCH",
+        "R-DEV",
+        "R-OPS"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "deployed": false,
+      "certified": false
+    },
+    {
+      "id": "CB-VE-004",
+      "name": "Ürün Kalite Tasarımcısı",
+      "definition": "agents/CB-VE-004.yaml",
+      "role_refs": [
+        "R-QA"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "deployed": false,
+      "certified": false
+    },
+    {
+      "id": "CB-VE-005",
+      "name": "Bağımsız Değerlendirme Tasarımcısı",
+      "definition": "agents/CB-VE-005.yaml",
+      "role_refs": [
+        "R-ASSURE"
+      ],
+      "status": "APPROVED_DESIGN_NOT_ACTIVATED",
+      "deployed": false,
+      "certified": false
+    }
+  ],
+  "instances": [],
+  "note": "Five logical candidate definitions; no claim about runtime instance count or independence.",
+  "approval_reference": "ACCEPTANCE.md"
+}

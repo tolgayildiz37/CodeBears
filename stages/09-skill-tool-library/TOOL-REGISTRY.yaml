@@ -1,0 +1,93 @@
+{
+  "registry_id": "CB-TOOL-REGISTRY-09",
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "tool_count": 10,
+  "tools": [
+    {
+      "id": "CB-TOOL-001",
+      "name": "read_scoped_source",
+      "risk": "R1",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-001.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-002",
+      "name": "search_authorized_knowledge",
+      "risk": "R1",
+      "selection_strategy": "native_or_custom",
+      "contract": "tool-contracts/CB-TOOL-002.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-003",
+      "name": "read_task_context",
+      "risk": "R1",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-003.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-004",
+      "name": "apply_scoped_patch",
+      "risk": "R2",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-004.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-005",
+      "name": "run_scoped_tests",
+      "risk": "R2",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-005.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-006",
+      "name": "inspect_scoped_change",
+      "risk": "R1",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-006.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-007",
+      "name": "append_protected_evidence",
+      "risk": "R2",
+      "selection_strategy": "custom_when_needed",
+      "contract": "tool-contracts/CB-TOOL-007.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-008",
+      "name": "request_human_decision",
+      "risk": "R3",
+      "selection_strategy": "native_or_custom",
+      "contract": "tool-contracts/CB-TOOL-008.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-009",
+      "name": "create_change_request",
+      "risk": "R3",
+      "selection_strategy": "native_first",
+      "contract": "tool-contracts/CB-TOOL-009.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    },
+    {
+      "id": "CB-TOOL-010",
+      "name": "execute_critical_release",
+      "risk": "R4",
+      "selection_strategy": "deferred",
+      "contract": "tool-contracts/CB-TOOL-010.json",
+      "status": "APPROVED_DESIGN_NOT_DEPLOYED"
+    }
+  ],
+  "design_only": true,
+  "runtime_tools_created": false,
+  "source_role_catalog_sha256": "a98ad9767fe7b7ce42ebee63b3a36515604bd6681bf740934efd70ea0f9d074f",
+  "source_agent_registry_sha256": "b905153535da9d556f817f381e4c76da74c8d2fabf57c733ae1ba864ff30c362",
+  "approval_reference": "ACCEPTANCE.md"
+}

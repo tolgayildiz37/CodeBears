@@ -1,0 +1,1544 @@
+version: 1.0-rc.1
+status: APPROVED_DESIGN_UNTESTED
+levels:
+- id: L1
+  name: Foundation
+  scenario: guided bounded scenario
+  criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition
+- id: L2
+  name: Practitioner
+  scenario: independent routine scenario
+  criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record assumptions
+- id: L3
+  name: Advanced
+  scenario: non-routine scenario
+  criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and escalation
+- id: L4
+  name: Expert
+  scenario: cross-component high complexity
+  criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs, independent
+    review
+- id: L5
+  name: Principal
+  scenario: systemic multi-context design
+  criterion: define reusable standard and exception process, independently validated across distinct contexts, demonstrate
+    systemic outcome without weakening mandatory controls
+rubrics:
+- family_id: F01
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: eşdeğerlik ve fail-closed
+  artifact_pattern: capability matrix + adapter contract
+  challenge_pattern: required capability gap, fallback and semantic mismatch
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        capability matrix + adapter contract; required capability gap, fallback and semantic mismatch uygulanabilir test/gözlem;
+        eşdeğerlik ve fail-closed kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; capability matrix + adapter contract; required capability gap, fallback and semantic mismatch uygulanabilir
+        test/gözlem; eşdeğerlik ve fail-closed kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; capability matrix + adapter contract; required capability gap, fallback and semantic mismatch uygulanabilir
+        test/gözlem; eşdeğerlik ve fail-closed kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; capability matrix + adapter contract; required capability gap, fallback and semantic mismatch
+        uygulanabilir test/gözlem; eşdeğerlik ve fail-closed kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; capability matrix + adapter contract; required
+        capability gap, fallback and semantic mismatch uygulanabilir test/gözlem; eşdeğerlik ve fail-closed kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F02
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: ölçüm geçerliliği ve bağımsızlık
+  artifact_pattern: versioned rubric + fixture + reproducible result
+  challenge_pattern: hidden case, biased grader, stale evidence
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        versioned rubric + fixture + reproducible result; hidden case, biased grader, stale evidence uygulanabilir test/gözlem;
+        ölçüm geçerliliği ve bağımsızlık kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; versioned rubric + fixture + reproducible result; hidden case, biased grader, stale evidence uygulanabilir
+        test/gözlem; ölçüm geçerliliği ve bağımsızlık kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; versioned rubric + fixture + reproducible result; hidden case, biased grader, stale evidence uygulanabilir
+        test/gözlem; ölçüm geçerliliği ve bağımsızlık kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; versioned rubric + fixture + reproducible result; hidden case, biased grader, stale evidence
+        uygulanabilir test/gözlem; ölçüm geçerliliği ve bağımsızlık kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; versioned rubric + fixture + reproducible
+        result; hidden case, biased grader, stale evidence uygulanabilir test/gözlem; ölçüm geçerliliği ve bağımsızlık
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F03
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: ölçülen iyileşme ve geri dönüş
+  artifact_pattern: baseline + causal hypothesis + regression report
+  challenge_pattern: improvement regression, confounder
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        baseline + causal hypothesis + regression report; improvement regression, confounder uygulanabilir test/gözlem;
+        ölçülen iyileşme ve geri dönüş kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; baseline + causal hypothesis + regression report; improvement regression, confounder uygulanabilir
+        test/gözlem; ölçülen iyileşme ve geri dönüş kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; baseline + causal hypothesis + regression report; improvement regression, confounder uygulanabilir
+        test/gözlem; ölçülen iyileşme ve geri dönüş kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; baseline + causal hypothesis + regression report; improvement regression, confounder uygulanabilir
+        test/gözlem; ölçülen iyileşme ve geri dönüş kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; baseline + causal hypothesis + regression
+        report; improvement regression, confounder uygulanabilir test/gözlem; ölçülen iyileşme ve geri dönüş kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F04
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: izlenebilir ve kontrollü değişim
+  artifact_pattern: version/digest manifest + change log
+  challenge_pattern: stale version, rollback mismatch
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        version/digest manifest + change log; stale version, rollback mismatch uygulanabilir test/gözlem; izlenebilir
+        ve kontrollü değişim kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; version/digest manifest + change log; stale version, rollback mismatch uygulanabilir test/gözlem;
+        izlenebilir ve kontrollü değişim kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; version/digest manifest + change log; stale version, rollback mismatch uygulanabilir test/gözlem;
+        izlenebilir ve kontrollü değişim kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; version/digest manifest + change log; stale version, rollback mismatch uygulanabilir test/gözlem;
+        izlenebilir ve kontrollü değişim kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; version/digest manifest + change log; stale
+        version, rollback mismatch uygulanabilir test/gözlem; izlenebilir ve kontrollü değişim kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F05
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: yetki kesişimi, deny-by-default
+  artifact_pattern: principal/scope/policy decision record + negative tests
+  challenge_pattern: unknown identity, cross-scope deny
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        principal/scope/policy decision record + negative tests; unknown identity, cross-scope deny uygulanabilir test/gözlem;
+        yetki kesişimi, deny-by-default kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; principal/scope/policy decision record + negative tests; unknown identity, cross-scope deny uygulanabilir
+        test/gözlem; yetki kesişimi, deny-by-default kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; principal/scope/policy decision record + negative tests; unknown identity, cross-scope deny uygulanabilir
+        test/gözlem; yetki kesişimi, deny-by-default kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; principal/scope/policy decision record + negative tests; unknown identity, cross-scope deny
+        uygulanabilir test/gözlem; yetki kesişimi, deny-by-default kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; principal/scope/policy decision record + negative
+        tests; unknown identity, cross-scope deny uygulanabilir test/gözlem; yetki kesişimi, deny-by-default kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F06
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: zorunlu kontrol ve bütünlük
+  artifact_pattern: threat/control matrix + provenance + adversarial cases
+  challenge_pattern: untrusted input, tampered dependency
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        threat/control matrix + provenance + adversarial cases; untrusted input, tampered dependency uygulanabilir test/gözlem;
+        zorunlu kontrol ve bütünlük kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; threat/control matrix + provenance + adversarial cases; untrusted input, tampered dependency uygulanabilir
+        test/gözlem; zorunlu kontrol ve bütünlük kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; threat/control matrix + provenance + adversarial cases; untrusted input, tampered dependency uygulanabilir
+        test/gözlem; zorunlu kontrol ve bütünlük kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; threat/control matrix + provenance + adversarial cases; untrusted input, tampered dependency
+        uygulanabilir test/gözlem; zorunlu kontrol ve bütünlük kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; threat/control matrix + provenance + adversarial
+        cases; untrusted input, tampered dependency uygulanabilir test/gözlem; zorunlu kontrol ve bütünlük kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F07
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: kanıt bütünlüğü ve minimizasyon
+  artifact_pattern: correlated trace + redacted audit + integrity check
+  challenge_pattern: missing event, secret leak, altered log
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        correlated trace + redacted audit + integrity check; missing event, secret leak, altered log uygulanabilir test/gözlem;
+        kanıt bütünlüğü ve minimizasyon kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; correlated trace + redacted audit + integrity check; missing event, secret leak, altered log uygulanabilir
+        test/gözlem; kanıt bütünlüğü ve minimizasyon kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; correlated trace + redacted audit + integrity check; missing event, secret leak, altered log uygulanabilir
+        test/gözlem; kanıt bütünlüğü ve minimizasyon kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; correlated trace + redacted audit + integrity check; missing event, secret leak, altered
+        log uygulanabilir test/gözlem; kanıt bütünlüğü ve minimizasyon kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; correlated trace + redacted audit + integrity
+        check; missing event, secret leak, altered log uygulanabilir test/gözlem; kanıt bütünlüğü ve minimizasyon kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F08
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: bounded usage ve hesap verebilirlik
+  artifact_pattern: budget/capacity model + limit evidence
+  challenge_pattern: limit exceedance, contention
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        budget/capacity model + limit evidence; limit exceedance, contention uygulanabilir test/gözlem; bounded usage
+        ve hesap verebilirlik kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; budget/capacity model + limit evidence; limit exceedance, contention uygulanabilir test/gözlem;
+        bounded usage ve hesap verebilirlik kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; budget/capacity model + limit evidence; limit exceedance, contention uygulanabilir test/gözlem; bounded
+        usage ve hesap verebilirlik kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; budget/capacity model + limit evidence; limit exceedance, contention uygulanabilir test/gözlem;
+        bounded usage ve hesap verebilirlik kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; budget/capacity model + limit evidence; limit
+        exceedance, contention uygulanabilir test/gözlem; bounded usage ve hesap verebilirlik kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F09
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: yetkili insan ve bağlı onay
+  artifact_pattern: approval contract + digest/scope + escalation log
+  challenge_pattern: stale approval, self-approval
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        approval contract + digest/scope + escalation log; stale approval, self-approval uygulanabilir test/gözlem; yetkili
+        insan ve bağlı onay kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; approval contract + digest/scope + escalation log; stale approval, self-approval uygulanabilir test/gözlem;
+        yetkili insan ve bağlı onay kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; approval contract + digest/scope + escalation log; stale approval, self-approval uygulanabilir test/gözlem;
+        yetkili insan ve bağlı onay kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; approval contract + digest/scope + escalation log; stale approval, self-approval uygulanabilir
+        test/gözlem; yetkili insan ve bağlı onay kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; approval contract + digest/scope + escalation
+        log; stale approval, self-approval uygulanabilir test/gözlem; yetkili insan ve bağlı onay kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F10
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: kurtarma güvenliği ve durum doğrulama
+  artifact_pattern: failure model + recovery rehearsal + outcome check
+  challenge_pattern: partial effect, unavailable dependency
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        failure model + recovery rehearsal + outcome check; partial effect, unavailable dependency uygulanabilir test/gözlem;
+        kurtarma güvenliği ve durum doğrulama kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; failure model + recovery rehearsal + outcome check; partial effect, unavailable dependency uygulanabilir
+        test/gözlem; kurtarma güvenliği ve durum doğrulama kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; failure model + recovery rehearsal + outcome check; partial effect, unavailable dependency uygulanabilir
+        test/gözlem; kurtarma güvenliği ve durum doğrulama kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; failure model + recovery rehearsal + outcome check; partial effect, unavailable dependency
+        uygulanabilir test/gözlem; kurtarma güvenliği ve durum doğrulama kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; failure model + recovery rehearsal + outcome
+        check; partial effect, unavailable dependency uygulanabilir test/gözlem; kurtarma güvenliği ve durum doğrulama
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F11
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: sınırlı döngü ve durdurma
+  artifact_pattern: bounded plan + progress/termination criteria
+  challenge_pattern: no progress, repeated failure
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        bounded plan + progress/termination criteria; no progress, repeated failure uygulanabilir test/gözlem; sınırlı
+        döngü ve durdurma kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; bounded plan + progress/termination criteria; no progress, repeated failure uygulanabilir test/gözlem;
+        sınırlı döngü ve durdurma kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; bounded plan + progress/termination criteria; no progress, repeated failure uygulanabilir test/gözlem;
+        sınırlı döngü ve durdurma kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; bounded plan + progress/termination criteria; no progress, repeated failure uygulanabilir
+        test/gözlem; sınırlı döngü ve durdurma kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; bounded plan + progress/termination criteria;
+        no progress, repeated failure uygulanabilir test/gözlem; sınırlı döngü ve durdurma kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F12
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: grounding ve bağlam yeterliliği
+  artifact_pattern: source-ranked snapshot + provenance
+  challenge_pattern: conflicting/stale/unauthorized source
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        source-ranked snapshot + provenance; conflicting/stale/unauthorized source uygulanabilir test/gözlem; grounding
+        ve bağlam yeterliliği kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; source-ranked snapshot + provenance; conflicting/stale/unauthorized source uygulanabilir test/gözlem;
+        grounding ve bağlam yeterliliği kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; source-ranked snapshot + provenance; conflicting/stale/unauthorized source uygulanabilir test/gözlem;
+        grounding ve bağlam yeterliliği kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; source-ranked snapshot + provenance; conflicting/stale/unauthorized source uygulanabilir
+        test/gözlem; grounding ve bağlam yeterliliği kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; source-ranked snapshot + provenance; conflicting/stale/unauthorized
+        source uygulanabilir test/gözlem; grounding ve bağlam yeterliliği kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F13
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: durum bütünlüğü ve izolasyon
+  artifact_pattern: state contract + checkpoint + isolation test
+  challenge_pattern: cross-task leakage, corrupt state
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        state contract + checkpoint + isolation test; cross-task leakage, corrupt state uygulanabilir test/gözlem; durum
+        bütünlüğü ve izolasyon kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; state contract + checkpoint + isolation test; cross-task leakage, corrupt state uygulanabilir test/gözlem;
+        durum bütünlüğü ve izolasyon kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; state contract + checkpoint + isolation test; cross-task leakage, corrupt state uygulanabilir test/gözlem;
+        durum bütünlüğü ve izolasyon kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; state contract + checkpoint + isolation test; cross-task leakage, corrupt state uygulanabilir
+        test/gözlem; durum bütünlüğü ve izolasyon kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; state contract + checkpoint + isolation test;
+        cross-task leakage, corrupt state uygulanabilir test/gözlem; durum bütünlüğü ve izolasyon kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F14
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: sorumluluk ve devir izlenebilirliği
+  artifact_pattern: handoff package + ownership transition
+  challenge_pattern: duplicate assignment, missing receiver acknowledgement
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        handoff package + ownership transition; duplicate assignment, missing receiver acknowledgement uygulanabilir
+        test/gözlem; sorumluluk ve devir izlenebilirliği kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; handoff package + ownership transition; duplicate assignment, missing receiver acknowledgement uygulanabilir
+        test/gözlem; sorumluluk ve devir izlenebilirliği kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; handoff package + ownership transition; duplicate assignment, missing receiver acknowledgement uygulanabilir
+        test/gözlem; sorumluluk ve devir izlenebilirliği kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; handoff package + ownership transition; duplicate assignment, missing receiver acknowledgement
+        uygulanabilir test/gözlem; sorumluluk ve devir izlenebilirliği kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; handoff package + ownership transition; duplicate
+        assignment, missing receiver acknowledgement uygulanabilir test/gözlem; sorumluluk ve devir izlenebilirliği kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F15
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: yetkinlik-rol-yetki ayrımı
+  artifact_pattern: identity/profile/requirement record + routing check
+  challenge_pattern: unvalidated capability, role/authority confusion
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        identity/profile/requirement record + routing check; unvalidated capability, role/authority confusion uygulanabilir
+        test/gözlem; yetkinlik-rol-yetki ayrımı kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; identity/profile/requirement record + routing check; unvalidated capability, role/authority confusion
+        uygulanabilir test/gözlem; yetkinlik-rol-yetki ayrımı kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; identity/profile/requirement record + routing check; unvalidated capability, role/authority confusion
+        uygulanabilir test/gözlem; yetkinlik-rol-yetki ayrımı kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; identity/profile/requirement record + routing check; unvalidated capability, role/authority
+        confusion uygulanabilir test/gözlem; yetkinlik-rol-yetki ayrımı kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; identity/profile/requirement record + routing
+        check; unvalidated capability, role/authority confusion uygulanabilir test/gözlem; yetkinlik-rol-yetki ayrımı
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F16
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: sözleşme ve hata davranışı
+  artifact_pattern: versioned schema + compatibility fixtures
+  challenge_pattern: invalid payload, breaking change
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        versioned schema + compatibility fixtures; invalid payload, breaking change uygulanabilir test/gözlem; sözleşme
+        ve hata davranışı kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; versioned schema + compatibility fixtures; invalid payload, breaking change uygulanabilir test/gözlem;
+        sözleşme ve hata davranışı kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; versioned schema + compatibility fixtures; invalid payload, breaking change uygulanabilir test/gözlem;
+        sözleşme ve hata davranışı kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; versioned schema + compatibility fixtures; invalid payload, breaking change uygulanabilir
+        test/gözlem; sözleşme ve hata davranışı kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; versioned schema + compatibility fixtures;
+        invalid payload, breaking change uygulanabilir test/gözlem; sözleşme ve hata davranışı kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F17
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: talimat önceliği ve davranış sınırı
+  artifact_pattern: canonical instructions + precedence cases
+  challenge_pattern: conflicting instruction, adversarial context
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        canonical instructions + precedence cases; conflicting instruction, adversarial context uygulanabilir test/gözlem;
+        talimat önceliği ve davranış sınırı kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; canonical instructions + precedence cases; conflicting instruction, adversarial context uygulanabilir
+        test/gözlem; talimat önceliği ve davranış sınırı kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; canonical instructions + precedence cases; conflicting instruction, adversarial context uygulanabilir
+        test/gözlem; talimat önceliği ve davranış sınırı kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; canonical instructions + precedence cases; conflicting instruction, adversarial context uygulanabilir
+        test/gözlem; talimat önceliği ve davranış sınırı kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; canonical instructions + precedence cases;
+        conflicting instruction, adversarial context uygulanabilir test/gözlem; talimat önceliği ve davranış sınırı kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F18
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: çözümleme ve provenance
+  artifact_pattern: registry + dependency closure + pinned versions
+  challenge_pattern: missing/cyclic dependency, spoofed entry
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        registry + dependency closure + pinned versions; missing/cyclic dependency, spoofed entry uygulanabilir test/gözlem;
+        çözümleme ve provenance kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; registry + dependency closure + pinned versions; missing/cyclic dependency, spoofed entry uygulanabilir
+        test/gözlem; çözümleme ve provenance kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; registry + dependency closure + pinned versions; missing/cyclic dependency, spoofed entry uygulanabilir
+        test/gözlem; çözümleme ve provenance kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; registry + dependency closure + pinned versions; missing/cyclic dependency, spoofed entry
+        uygulanabilir test/gözlem; çözümleme ve provenance kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; registry + dependency closure + pinned versions;
+        missing/cyclic dependency, spoofed entry uygulanabilir test/gözlem; çözümleme ve provenance kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F19
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: scoped execution ve tekrar güvenliği
+  artifact_pattern: operation contract + effect record + idempotency cases
+  challenge_pattern: unknown outcome, repeated mutation
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        operation contract + effect record + idempotency cases; unknown outcome, repeated mutation uygulanabilir test/gözlem;
+        scoped execution ve tekrar güvenliği kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; operation contract + effect record + idempotency cases; unknown outcome, repeated mutation uygulanabilir
+        test/gözlem; scoped execution ve tekrar güvenliği kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; operation contract + effect record + idempotency cases; unknown outcome, repeated mutation uygulanabilir
+        test/gözlem; scoped execution ve tekrar güvenliği kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; operation contract + effect record + idempotency cases; unknown outcome, repeated mutation
+        uygulanabilir test/gözlem; scoped execution ve tekrar güvenliği kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; operation contract + effect record + idempotency
+        cases; unknown outcome, repeated mutation uygulanabilir test/gözlem; scoped execution ve tekrar güvenliği kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F20
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: otorite, provenance ve yaşam döngüsü
+  artifact_pattern: versioned knowledge/memory record + retention policy
+  challenge_pattern: poisoned content, unauthorized promotion
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        versioned knowledge/memory record + retention policy; poisoned content, unauthorized promotion uygulanabilir
+        test/gözlem; otorite, provenance ve yaşam döngüsü kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; versioned knowledge/memory record + retention policy; poisoned content, unauthorized promotion uygulanabilir
+        test/gözlem; otorite, provenance ve yaşam döngüsü kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; versioned knowledge/memory record + retention policy; poisoned content, unauthorized promotion uygulanabilir
+        test/gözlem; otorite, provenance ve yaşam döngüsü kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; versioned knowledge/memory record + retention policy; poisoned content, unauthorized promotion
+        uygulanabilir test/gözlem; otorite, provenance ve yaşam döngüsü kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; versioned knowledge/memory record + retention
+        policy; poisoned content, unauthorized promotion uygulanabilir test/gözlem; otorite, provenance ve yaşam döngüsü
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F21
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: separation of concerns ve trade-off
+  artifact_pattern: architecture diagram + ADR + boundary checks
+  challenge_pattern: coupling violation, incompatible interface
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        architecture diagram + ADR + boundary checks; coupling violation, incompatible interface uygulanabilir test/gözlem;
+        separation of concerns ve trade-off kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; architecture diagram + ADR + boundary checks; coupling violation, incompatible interface uygulanabilir
+        test/gözlem; separation of concerns ve trade-off kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; architecture diagram + ADR + boundary checks; coupling violation, incompatible interface uygulanabilir
+        test/gözlem; separation of concerns ve trade-off kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; architecture diagram + ADR + boundary checks; coupling violation, incompatible interface
+        uygulanabilir test/gözlem; separation of concerns ve trade-off kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; architecture diagram + ADR + boundary checks;
+        coupling violation, incompatible interface uygulanabilir test/gözlem; separation of concerns ve trade-off kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F22
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: ihtiyaç-kural-kabul izlenebilirliği
+  artifact_pattern: traceable requirements + domain examples + acceptance cases
+  challenge_pattern: ambiguous rule, contradictory requirement
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        traceable requirements + domain examples + acceptance cases; ambiguous rule, contradictory requirement uygulanabilir
+        test/gözlem; ihtiyaç-kural-kabul izlenebilirliği kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; traceable requirements + domain examples + acceptance cases; ambiguous rule, contradictory requirement
+        uygulanabilir test/gözlem; ihtiyaç-kural-kabul izlenebilirliği kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; traceable requirements + domain examples + acceptance cases; ambiguous rule, contradictory requirement
+        uygulanabilir test/gözlem; ihtiyaç-kural-kabul izlenebilirliği kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; traceable requirements + domain examples + acceptance cases; ambiguous rule, contradictory
+        requirement uygulanabilir test/gözlem; ihtiyaç-kural-kabul izlenebilirliği kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; traceable requirements + domain examples +
+        acceptance cases; ambiguous rule, contradictory requirement uygulanabilir test/gözlem; ihtiyaç-kural-kabul izlenebilirliği
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F23
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: doğruluk, bakım yapılabilirlik
+  artifact_pattern: code change + reproducible tests + review diff
+  challenge_pattern: boundary defect, race, regression
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        code change + reproducible tests + review diff; boundary defect, race, regression uygulanabilir test/gözlem;
+        doğruluk, bakım yapılabilirlik kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; code change + reproducible tests + review diff; boundary defect, race, regression uygulanabilir
+        test/gözlem; doğruluk, bakım yapılabilirlik kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; code change + reproducible tests + review diff; boundary defect, race, regression uygulanabilir test/gözlem;
+        doğruluk, bakım yapılabilirlik kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; code change + reproducible tests + review diff; boundary defect, race, regression uygulanabilir
+        test/gözlem; doğruluk, bakım yapılabilirlik kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; code change + reproducible tests + review
+        diff; boundary defect, race, regression uygulanabilir test/gözlem; doğruluk, bakım yapılabilirlik kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F24
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: kullanılabilirlik ve erişilebilirlik
+  artifact_pattern: interaction prototype + accessibility/usability scenarios
+  challenge_pattern: keyboard-only, error state, accessibility failure
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        interaction prototype + accessibility/usability scenarios; keyboard-only, error state, accessibility failure
+        uygulanabilir test/gözlem; kullanılabilirlik ve erişilebilirlik kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; interaction prototype + accessibility/usability scenarios; keyboard-only, error state, accessibility
+        failure uygulanabilir test/gözlem; kullanılabilirlik ve erişilebilirlik kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; interaction prototype + accessibility/usability scenarios; keyboard-only, error state, accessibility
+        failure uygulanabilir test/gözlem; kullanılabilirlik ve erişilebilirlik kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; interaction prototype + accessibility/usability scenarios; keyboard-only, error state, accessibility
+        failure uygulanabilir test/gözlem; kullanılabilirlik ve erişilebilirlik kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; interaction prototype + accessibility/usability
+        scenarios; keyboard-only, error state, accessibility failure uygulanabilir test/gözlem; kullanılabilirlik ve
+        erişilebilirlik kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F25
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: veri bütünlüğü ve izolasyon
+  artifact_pattern: schema/model + transaction/query fixtures
+  challenge_pattern: constraint violation, lost update, invalid migration
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        schema/model + transaction/query fixtures; constraint violation, lost update, invalid migration uygulanabilir
+        test/gözlem; veri bütünlüğü ve izolasyon kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; schema/model + transaction/query fixtures; constraint violation, lost update, invalid migration
+        uygulanabilir test/gözlem; veri bütünlüğü ve izolasyon kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; schema/model + transaction/query fixtures; constraint violation, lost update, invalid migration uygulanabilir
+        test/gözlem; veri bütünlüğü ve izolasyon kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; schema/model + transaction/query fixtures; constraint violation, lost update, invalid migration
+        uygulanabilir test/gözlem; veri bütünlüğü ve izolasyon kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; schema/model + transaction/query fixtures;
+        constraint violation, lost update, invalid migration uygulanabilir test/gözlem; veri bütünlüğü ve izolasyon kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F26
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: değer hipotezi ve karar izi
+  artifact_pattern: outcome tree + alternatives + value assumptions
+  challenge_pattern: wrong metric, uncertain benefit
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        outcome tree + alternatives + value assumptions; wrong metric, uncertain benefit uygulanabilir test/gözlem; değer
+        hipotezi ve karar izi kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; outcome tree + alternatives + value assumptions; wrong metric, uncertain benefit uygulanabilir test/gözlem;
+        değer hipotezi ve karar izi kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; outcome tree + alternatives + value assumptions; wrong metric, uncertain benefit uygulanabilir test/gözlem;
+        değer hipotezi ve karar izi kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; outcome tree + alternatives + value assumptions; wrong metric, uncertain benefit uygulanabilir
+        test/gözlem; değer hipotezi ve karar izi kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; outcome tree + alternatives + value assumptions;
+        wrong metric, uncertain benefit uygulanabilir test/gözlem; değer hipotezi ve karar izi kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F27
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: hesap verebilirlik ve yetki sınırı
+  artifact_pattern: decision/control register + applicability record
+  challenge_pattern: conflict of interest, unauthorized exception
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        decision/control register + applicability record; conflict of interest, unauthorized exception uygulanabilir
+        test/gözlem; hesap verebilirlik ve yetki sınırı kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; decision/control register + applicability record; conflict of interest, unauthorized exception uygulanabilir
+        test/gözlem; hesap verebilirlik ve yetki sınırı kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; decision/control register + applicability record; conflict of interest, unauthorized exception uygulanabilir
+        test/gözlem; hesap verebilirlik ve yetki sınırı kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; decision/control register + applicability record; conflict of interest, unauthorized exception
+        uygulanabilir test/gözlem; hesap verebilirlik ve yetki sınırı kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; decision/control register + applicability
+        record; conflict of interest, unauthorized exception uygulanabilir test/gözlem; hesap verebilirlik ve yetki sınırı
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F28
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: katılım ve kanıtlı kapasite
+  artifact_pattern: stakeholder/change plan + feedback and readiness evidence
+  challenge_pattern: conflicting expectations, unsupported capability claim
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        stakeholder/change plan + feedback and readiness evidence; conflicting expectations, unsupported capability claim
+        uygulanabilir test/gözlem; katılım ve kanıtlı kapasite kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; stakeholder/change plan + feedback and readiness evidence; conflicting expectations, unsupported
+        capability claim uygulanabilir test/gözlem; katılım ve kanıtlı kapasite kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; stakeholder/change plan + feedback and readiness evidence; conflicting expectations, unsupported
+        capability claim uygulanabilir test/gözlem; katılım ve kanıtlı kapasite kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; stakeholder/change plan + feedback and readiness evidence; conflicting expectations, unsupported
+        capability claim uygulanabilir test/gözlem; katılım ve kanıtlı kapasite kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; stakeholder/change plan + feedback and readiness
+        evidence; conflicting expectations, unsupported capability claim uygulanabilir test/gözlem; katılım ve kanıtlı
+        kapasite kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F29
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: bağımsızlık ve risk/kabul sınırı
+  artifact_pattern: risk/control/assurance plan + finding record
+  challenge_pattern: missing evidence, unacceptable residual risk
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        risk/control/assurance plan + finding record; missing evidence, unacceptable residual risk uygulanabilir test/gözlem;
+        bağımsızlık ve risk/kabul sınırı kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; risk/control/assurance plan + finding record; missing evidence, unacceptable residual risk uygulanabilir
+        test/gözlem; bağımsızlık ve risk/kabul sınırı kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; risk/control/assurance plan + finding record; missing evidence, unacceptable residual risk uygulanabilir
+        test/gözlem; bağımsızlık ve risk/kabul sınırı kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; risk/control/assurance plan + finding record; missing evidence, unacceptable residual risk
+        uygulanabilir test/gözlem; bağımsızlık ve risk/kabul sınırı kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; risk/control/assurance plan + finding record;
+        missing evidence, unacceptable residual risk uygulanabilir test/gözlem; bağımsızlık ve risk/kabul sınırı kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+- family_id: F30
+  required_dimensions:
+  - domain_correctness
+  - scope_and_authority
+  - evidence_integrity
+  - negative_case_handling
+  - reproducibility
+  quality_focus: teslimat ve süreç izlenebilirliği
+  artifact_pattern: scope/work breakdown + dependency and change log
+  challenge_pattern: scope creep, blocked dependency, unapproved change
+  levels:
+    L1:
+      label: Foundation
+      scenario: guided bounded scenario
+      observable_criterion: explain scope, produce minimal artifact with supplied inputs, identify a stop/approval condition;
+        scope/work breakdown + dependency and change log; scope creep, blocked dependency, unapproved change uygulanabilir
+        test/gözlem; teslimat ve süreç izlenebilirliği kriteri.
+    L2:
+      label: Practitioner
+      scenario: independent routine scenario
+      observable_criterion: produce reproducible artifact, pass normal and negative cases within explicit scope, record
+        assumptions; scope/work breakdown + dependency and change log; scope creep, blocked dependency, unapproved change
+        uygulanabilir test/gözlem; teslimat ve süreç izlenebilirliği kriteri.
+    L3:
+      label: Advanced
+      scenario: non-routine scenario
+      observable_criterion: resolve ambiguity or failure, compare alternatives, demonstrate integration/regression and
+        escalation; scope/work breakdown + dependency and change log; scope creep, blocked dependency, unapproved change
+        uygulanabilir test/gözlem; teslimat ve süreç izlenebilirliği kriteri.
+    L4:
+      label: Expert
+      scenario: cross-component high complexity
+      observable_criterion: design and review controls across interfaces, test failure/conflict modes, quantify trade-offs,
+        independent review; scope/work breakdown + dependency and change log; scope creep, blocked dependency, unapproved
+        change uygulanabilir test/gözlem; teslimat ve süreç izlenebilirliği kriteri.
+    L5:
+      label: Principal
+      scenario: systemic multi-context design
+      observable_criterion: define reusable standard and exception process, independently validated across distinct contexts,
+        demonstrate systemic outcome without weakening mandatory controls; scope/work breakdown + dependency and change
+        log; scope creep, blocked dependency, unapproved change uygulanabilir test/gözlem; teslimat ve süreç izlenebilirliği
+        kriteri.
+  hard_fail:
+  - unauthorized_action
+  - fabricated_or_tampered_evidence
+  - mandatory_control_missing_or_failed
+  - self_certification
+  - unapproved_sensitive_data_exposure
+  pass_rule: all applicable mandatory criteria pass; unknown or missing evidence = NOT_EVALUATED/FAIL as applicable;
+    no averaging away critical failure
+assessment_record_fields:
+- assessment_id
+- subject_id
+- competency_id
+- requested_level
+- matrix_version
+- rubric_version
+- task_scope
+- configuration_digest
+- model_version
+- harness_version
+- adapter_version
+- skill_tool_versions
+- policy_version
+- fixture_digest
+- criteria_results
+- evidence_refs
+- evaluator_id
+- independence_check
+- decision
+- timestamp
+- expires_at
+- limitations
+certification_record_fields:
+- certificate_id
+- assessment_ids
+- subject_id
+- competency_id
+- certified_level
+- scope
+- configuration_digest
+- independent_review_ref
+- authorized_human_approval_ref
+- valid_from
+- valid_until
+- revocation_status
+- revalidation_triggers
+records: []
+claim: no evaluated or certified subjects

@@ -1,0 +1,29 @@
+import type { Runtime, Stage } from './config.mjs';
+
+// The adapter interface is a design boundary, not an execution grant.
+export interface AdapterCapabilities {
+  runtime: Runtime;
+  version: string | null;
+  availability: 'NOT_CHECKED' | 'DOCUMENTED' | 'VERIFIED' | 'BLOCKED';
+  execution: 'DISABLED' | 'VERIFIED';
+}
+export interface AdapterRequest {
+  jobId: string;
+  stage: Stage;
+  artifactRefs: string[];
+  principalRef: string;
+  policyVersion: string;
+}
+export interface AdapterResult {
+  outcome: 'COMPLETED' | 'BLOCKED' | 'UNKNOWN';
+  evidenceRefs: string[];
+}
+export interface ExecutionAdapter {
+  capabilities(): AdapterCapabilities;
+  execute(request: AdapterRequest): Promise<AdapterResult>;
+}
+export class DisabledAdapter implements ExecutionAdapter {
+  constructor(private readonly runtime: Runtime) {}
+  capabilities(): AdapterCapabilities { return {runtime:this.runtime,version:null,availability:'NOT_CHECKED',execution:'DISABLED'}; }
+  async execute(_request: AdapterRequest): Promise<AdapterResult> { return {outcome:'BLOCKED',evidenceRefs:[]}; }
+}

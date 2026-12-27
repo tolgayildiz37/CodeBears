@@ -1,0 +1,9 @@
+product/node_modules/
+product/dist/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.tgz
+.env
+.env.*
+!.env.example

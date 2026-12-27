@@ -1,0 +1,18 @@
+# CodeBears — 12.1 başlangıç dilimi
+
+Yerel, private npm paket adayı. Node.js 24+ ve Git gerektirir. TypeScript kaynakları `npm run build` ile derlenir ve `node:sqlite` kullanır. Bu sürüm proje kaydı, DRAFT işi ve spec, revision kontrollü değişiklikler, kalıcı aşama yönlendirmesi, kullanıcı tarafından sağlanan usage JSON kaydı ve yerel dashboard sunar. Yönlendirme konfigürasyonu gerçek agent yetkisi veya çalıştırma sağlamaz. Varsayılan model çağrısı ve dış ağ yoktur; bağımsız reviewer, ajan yürütümü, worktree, gerçek policy enforcement ve OpenTelemetry henüz uygulanmadı. Dashboard sağlayıcı filtresi ve basit cache grafiğiyle sınırlıdır.
+
+```powershell
+npm test
+node dist/cli.mjs --home ./workspace init
+node dist/cli.mjs --home ./workspace config
+node dist/cli.mjs --home ./workspace set-route implementation opencode
+node dist/cli.mjs --home ./workspace add-project C:/Projects/Example
+node dist/cli.mjs --home ./workspace dashboard
+```
+
+Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScript `strict` denetimi etkindir. 12 tamamlanmış değildir.
+
+İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
+
+Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.

@@ -1,0 +1,361 @@
+{
+  "document_id": "CB-ORG-06",
+  "version": "1.0-rc.1",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "decision_reference": "D06-01..D06-08",
+  "scope": "organizational design only; no role, agent, permission, actual operation or certification assignment",
+  "human_authority": "U-HUMAN",
+  "units": [
+    {
+      "id": "U-HUMAN",
+      "name": "Yetkili İnsan Gözetimi",
+      "layer": "oversight",
+      "reports_to": null,
+      "mission": "Nihai hedef, zorunlu insan kararları ve bağımsızlık ihlali escalation yönetimi."
+    },
+    {
+      "id": "U-GOV",
+      "name": "Management & Governance",
+      "layer": "management_governance",
+      "reports_to": "U-HUMAN",
+      "mission": "Politika, risk, bütçe ve yönetim süreçleri için gerekçeli öneri ve izleme."
+    },
+    {
+      "id": "U-PRODUCT",
+      "name": "Product & Program Coordination",
+      "layer": "management_governance",
+      "reports_to": "U-GOV",
+      "mission": "Değer, kapsam, öncelik, proje ve paydaş koordinasyonu."
+    },
+    {
+      "id": "U-AI",
+      "name": "AI Engineering & Enablement",
+      "layer": "ai_engineering_enablement",
+      "reports_to": "U-HUMAN",
+      "mission": "AI bileşen, araç, kontrol ve işletim yeteneklerinin tasarımı; bağımsız evaluation hariç."
+    },
+    {
+      "id": "U-SW",
+      "name": "Software Delivery",
+      "layer": "software_delivery",
+      "reports_to": "U-HUMAN",
+      "mission": "Yazılım gereksinimi, geliştirme, ürün testi, teknik teslim ve operasyon."
+    },
+    {
+      "id": "U-ASSURANCE",
+      "name": "Independent Assurance & Evaluation",
+      "layer": "independent_assurance",
+      "reports_to": "U-HUMAN",
+      "mission": "Üreticiden bağımsız AI değerlendirme ve kurumsal assurance; politika/onay yetkisi değildir."
+    }
+  ],
+  "discipline_mapping": [
+    {
+      "discipline_id": "CB-DISC-AI-001",
+      "discipline_code": "PE",
+      "name": "Prompt Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-002",
+      "discipline_code": "CE",
+      "name": "Context Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-003",
+      "discipline_code": "HE",
+      "name": "Harness Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-004",
+      "discipline_code": "LE",
+      "name": "Loop Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-005",
+      "discipline_code": "AE",
+      "name": "Agent Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-006",
+      "discipline_code": "OE",
+      "name": "Orchestration Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-007",
+      "discipline_code": "EE",
+      "name": "Evaluation Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-ASSURANCE"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-008",
+      "discipline_code": "ME",
+      "name": "Memory Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-009",
+      "discipline_code": "KE",
+      "name": "Knowledge Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-010",
+      "discipline_code": "TE",
+      "name": "Tool Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-011",
+      "discipline_code": "SE",
+      "name": "Skill Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-012",
+      "discipline_code": "GE",
+      "name": "Guardrail Engineering",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-AI-013",
+      "discipline_code": "AO",
+      "name": "AgentOps & Observability",
+      "domain": "AI",
+      "primary_coordination_unit": "U-AI"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-001",
+      "discipline_code": "REQ",
+      "name": "Requirements & Domain Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-002",
+      "discipline_code": "ARC",
+      "name": "Software Architecture & Design",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-003",
+      "discipline_code": "DEV",
+      "name": "Software Construction & Code Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-004",
+      "discipline_code": "API",
+      "name": "Backend & Integration Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-005",
+      "discipline_code": "UX",
+      "name": "User Experience & Client Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-006",
+      "discipline_code": "DATA",
+      "name": "Data & Persistence Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-007",
+      "discipline_code": "QAT",
+      "name": "Software Quality & Test Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-008",
+      "discipline_code": "SEC",
+      "name": "Application & Software Security Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-009",
+      "discipline_code": "SCM",
+      "name": "Software Configuration & Build Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-010",
+      "discipline_code": "DEL",
+      "name": "Delivery & Release Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-011",
+      "discipline_code": "INF",
+      "name": "Infrastructure & Platform Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-012",
+      "discipline_code": "REL",
+      "name": "Software Reliability & Operations Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-013",
+      "discipline_code": "PERF",
+      "name": "Performance & Scalability Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-SW-014",
+      "discipline_code": "MNT",
+      "name": "Software Maintenance & Evolution Engineering",
+      "domain": "SW",
+      "primary_coordination_unit": "U-SW"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-001",
+      "discipline_code": "STR",
+      "name": "Strategy & Portfolio Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-002",
+      "discipline_code": "GOV",
+      "name": "Governance, Decision & Accountability",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-003",
+      "discipline_code": "AIG",
+      "name": "AI Governance & Responsible AI Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-004",
+      "discipline_code": "PRD",
+      "name": "Product & Value Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-PRODUCT"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-005",
+      "discipline_code": "PMG",
+      "name": "Project & Program Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-PRODUCT"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-006",
+      "discipline_code": "RES",
+      "name": "Resource, Workforce & Competency Planning",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-007",
+      "discipline_code": "FIN",
+      "name": "Financial, Budget & Value Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-008",
+      "discipline_code": "RSK",
+      "name": "Enterprise Risk, Resilience & Continuity Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-009",
+      "discipline_code": "CMP",
+      "name": "Compliance, Information & Supplier Governance",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-010",
+      "discipline_code": "QMG",
+      "name": "Quality Management & Acceptance Governance",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-011",
+      "discipline_code": "PIM",
+      "name": "Process Management & Continuous Improvement",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-012",
+      "discipline_code": "OCM",
+      "name": "Organizational Capability, Leadership & Change Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-GOV"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-013",
+      "discipline_code": "STM",
+      "name": "Stakeholder, Communication & Service Relationship Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-PRODUCT"
+    },
+    {
+      "discipline_id": "CB-DISC-OM-014",
+      "discipline_code": "AAS",
+      "name": "Independent Assurance & Audit Management",
+      "domain": "OM",
+      "primary_coordination_unit": "U-ASSURANCE"
+    }
+  ],
+  "source_sha256": {
+    "catalogs/approved/02-ai-engineering/AI-ENGINEERING-COMPETENCY-CATALOG-v1.0.yaml": "f1ee47dec5d038dbfbe05eae8a1211b3e10fa4729fd3d7a47fa6dd0094299a40",
+    "catalogs/approved/03-software-engineering/SOFTWARE-ENGINEERING-COMPETENCY-CATALOG.yaml": "dd29043f15ac6ab614fc9691b3b22d3af77fb2f0820fff3e81a421f1fbdcc266",
+    "catalogs/approved/04-organizational-management/ORGANIZATIONAL-MANAGEMENT-COMPETENCY-CATALOG.yaml": "9104227f4c32c676704915dcbe81d0aad2f517c7dae57ccf7d84985455cdd777"
+  },
+  "constraints": [
+    "A proposal or unit responsibility does not confer permission or approval authority.",
+    "The producer may not be the sole independent reviewer or approve own work.",
+    "If independence or required controls cannot be established, stop and escalate.",
+    "Capabilities may share a logical unit but conflicting functions cannot be exercised by the same subject on the same item.",
+    "Risk acceptance does not waive mandatory security controls."
+  ],
+  "workflows": "future stage 10; examples are organizational interfaces only",
+  "out_of_scope": [
+    "07 roles and individual permissions",
+    "08 named personnel",
+    "12 implementation",
+    "13 actual assessment and certification"
+  ],
+  "approval_reference": "ACCEPTANCE.md"
+}

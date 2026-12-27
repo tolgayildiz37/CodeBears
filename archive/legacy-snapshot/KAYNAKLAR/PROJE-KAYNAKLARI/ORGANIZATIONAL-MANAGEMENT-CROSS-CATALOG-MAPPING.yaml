@@ -1,0 +1,588 @@
+version: '1.0'
+status: APPROVED_DESIGN
+approval_reference: '04 sohbeti, 2026-12-14: “onaylıyorum. 05''e geçme”'
+semantics: Targeted domain interfaces and pairs only; no merges, no new common taxonomy; no authorization. Existing AI/SW
+  mappings remain unchanged.
+discipline_interfaces:
+- organizational_discipline_id: CB-DISC-OM-001
+  ai_competency_refs:
+  - AE-16
+  - AO-24
+  - EE-28
+  software_competency_refs:
+  - SW-ARC-12
+  - SW-INF-11
+  - SW-REQ-09
+  boundary: Teknik model/stack kıyasını AI/SW üretir; yatırım ve stratejik tercih önerisi STR; insan kabulü ayrıdır.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-002
+  - CB-DISC-SW-011
+- organizational_discipline_id: CB-DISC-OM-002
+  ai_competency_refs:
+  - AE-04
+  - AE-11
+  - GE-10
+  - GE-18
+  - HE-18
+  - OE-25
+  software_competency_refs:
+  - SW-ARC-09
+  - SW-DEL-10
+  - SW-QAT-13
+  boundary: GOV normatif karar mekanizmasını tanımlar; GE kontrol sözleşmesi, HE/DEL teknik gate, insan nihai yetki.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-005
+  - CB-DISC-AI-006
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-007
+  - CB-DISC-SW-010
+- organizational_discipline_id: CB-DISC-OM-003
+  ai_competency_refs:
+  - AE-12
+  - AE-16
+  - AE-18
+  - EE-13
+  - EE-15
+  - EE-20
+  - GE-04
+  - GE-15
+  - GE-18
+  - GE-21
+  - AO-09
+  - AO-11
+  software_competency_refs:
+  - SW-SEC-01
+  - SW-QAT-14
+  - SW-ARC-12
+  boundary: AIG AI kullanım amacını ve gözetim gereksinimini önerir; GE teknik risk/control, HE enforcement, EE bağımsız kanıt,
+    AO işletim; onay insan.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-012
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-007
+  - CB-DISC-SW-008
+- organizational_discipline_id: CB-DISC-OM-004
+  ai_competency_refs:
+  - PE-01
+  - OE-05
+  - EE-10
+  software_competency_refs:
+  - SW-REQ-02
+  - SW-REQ-07
+  - SW-REQ-09
+  - SW-REQ-11
+  - SW-QAT-14
+  - SW-UX-01
+  - SW-UX-10
+  boundary: PRD ne/neden/öncelik ve iş kabulü girdisi; REQ sistem sözleşmesi; QAT/EE bağımsız teknik kanıt; insan kabulü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-001
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-005
+  - CB-DISC-SW-007
+- organizational_discipline_id: CB-DISC-OM-005
+  ai_competency_refs:
+  - LE-10
+  - OE-05
+  - OE-14
+  - OE-19
+  - OE-22
+  - OE-25
+  software_competency_refs:
+  - SW-REQ-10
+  - SW-DEL-12
+  - SW-MNT-06
+  boundary: PMG girişim kapsamı ve takvimi; LE/OE yürütme state/DAG; teknik teslimat ve doğrulama AI/SW.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-004
+  - CB-DISC-AI-006
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-010
+  - CB-DISC-SW-014
+- organizational_discipline_id: CB-DISC-OM-006
+  ai_competency_refs:
+  - AE-05
+  - AE-17
+  - EE-12
+  - EE-13
+  - OE-07
+  - OE-22
+  - OE-23
+  - AO-22
+  software_competency_refs:
+  - SW-INF-08
+  - SW-INF-11
+  - SW-REL-01
+  boundary: RES planlama ihtiyacını belirler; AE profil, EE kanıt, OE assignment ve HE limit; gerçek atamalar 06–08.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+- organizational_discipline_id: CB-DISC-OM-007
+  ai_competency_refs:
+  - AO-24
+  - AO-25
+  - AO-26
+  - AO-27
+  - EE-28
+  - HE-16
+  - OE-23
+  software_competency_refs:
+  - SW-INF-11
+  - SW-REL-03
+  - SW-ARC-06
+  - SW-PERF-10
+  boundary: FIN bütçe politikası ve iş finansı; AO kullanım/maliyet ölçümü, HE limit, OE dağıtım, SW altyapı maliyet kanıtı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+  - CB-DISC-SW-013
+- organizational_discipline_id: CB-DISC-OM-008
+  ai_competency_refs:
+  - GE-04
+  - GE-15
+  - GE-20
+  - GE-26
+  - AO-30
+  - AO-31
+  software_competency_refs:
+  - SW-SEC-01
+  - SW-SEC-15
+  - SW-REL-01
+  - SW-REL-03
+  - SW-INF-09
+  boundary: RSK iş riski/tolerans önerisi ve continuity hedefi; GE/SEC teknik risk, AO/REL kurtarma, insan residual risk kabulü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-012
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-008
+  - CB-DISC-SW-011
+  - CB-DISC-SW-012
+- organizational_discipline_id: CB-DISC-OM-009
+  ai_competency_refs:
+  - KE-13
+  - KE-19
+  - KE-22
+  - ME-17
+  - ME-22
+  - GE-16
+  - GE-17
+  - GE-24
+  - TE-31
+  software_competency_refs:
+  - SW-SEC-08
+  - SW-SEC-10
+  - SW-SEC-13
+  - SW-ARC-12
+  - SW-DATA-09
+  - SW-SCM-11
+  boundary: CMP kurumsal yükümlülük/retention ve vendor şartları; KE/ME veri kaydı, GE/SEC teknik kontrol, TE/SE supply chain
+    kanıtı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-008
+  - CB-DISC-AI-009
+  - CB-DISC-AI-010
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-006
+  - CB-DISC-SW-008
+  - CB-DISC-SW-009
+- organizational_discipline_id: CB-DISC-OM-010
+  ai_competency_refs:
+  - EE-06
+  - EE-10
+  - EE-13
+  - EE-26
+  - EE-27
+  - HE-12
+  - OE-27
+  software_competency_refs:
+  - SW-QAT-01
+  - SW-QAT-13
+  - SW-QAT-14
+  - SW-QAT-15
+  - SW-DEL-03
+  - SW-DEV-12
+  boundary: QMG kalite hedefi/kanıt gereksinimi; QAT/EE teknik ölçüm, HE/DEL gate; yetkili kabul ayrı.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-006
+  - CB-DISC-AI-007
+  software_discipline_refs:
+  - CB-DISC-SW-003
+  - CB-DISC-SW-007
+  - CB-DISC-SW-010
+- organizational_discipline_id: CB-DISC-OM-011
+  ai_competency_refs:
+  - OE-04
+  - OE-19
+  - OE-28
+  - SE-01
+  - AO-34
+  - LE-07
+  software_competency_refs:
+  - SW-DEL-01
+  - SW-DEL-12
+  - SW-MNT-04
+  - SW-API-12
+  boundary: PIM kurumsal süreç ve ölçüm; OE/SE agent workflow/skill tanımı, DEL teknik pipeline; gerçek workflow 10.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-004
+  - CB-DISC-AI-006
+  - CB-DISC-AI-011
+  - CB-DISC-AI-013
+  software_discipline_refs:
+  - CB-DISC-SW-004
+  - CB-DISC-SW-010
+  - CB-DISC-SW-014
+- organizational_discipline_id: CB-DISC-OM-012
+  ai_competency_refs:
+  - AE-03
+  - AE-04
+  - AE-14
+  - AE-24
+  - EE-22
+  - ME-26
+  - SE-27
+  software_competency_refs:
+  - SW-MNT-08
+  - SW-ARC-11
+  boundary: OCM organizasyonel değişim ve davranış; AE agent persona/role binding, EE takım değerlendirmesi; atama 06–08.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-005
+  - CB-DISC-AI-007
+  - CB-DISC-AI-008
+  - CB-DISC-AI-011
+  software_discipline_refs:
+  - CB-DISC-SW-002
+  - CB-DISC-SW-014
+- organizational_discipline_id: CB-DISC-OM-013
+  ai_competency_refs:
+  - OE-10
+  - OE-11
+  - OE-17
+  - CE-12
+  - KE-20
+  software_competency_refs:
+  - SW-REQ-01
+  - SW-REQ-02
+  - SW-REQ-09
+  - SW-REL-02
+  boundary: STM insan/iş paydaşı iletişimi; OE agent protokolü, REQ teknik ihtiyacı işler; external action R3/R4 kontrolü.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-002
+  - CB-DISC-AI-006
+  - CB-DISC-AI-009
+  software_discipline_refs:
+  - CB-DISC-SW-001
+  - CB-DISC-SW-012
+- organizational_discipline_id: CB-DISC-OM-014
+  ai_competency_refs:
+  - EE-12
+  - EE-13
+  - EE-25
+  - EE-27
+  - GE-27
+  - GE-28
+  - HE-20
+  software_competency_refs:
+  - SW-QAT-14
+  - SW-QAT-15
+  - SW-SEC-12
+  - SW-DEL-02
+  boundary: AAS yönetim kontrol sistemine güvence; EE agent/skill/model, QAT ürün testleri; GE/HE/DEL kontrol ve kanıt üretimi;
+    insan nihai kabul.
+  relation: adjacent_scope_or_candidate_shared_foundation
+  resolution: retain_separate_pending_stage_05
+  status: approved_boundary_pending_stage_05
+  ai_discipline_refs:
+  - CB-DISC-AI-003
+  - CB-DISC-AI-007
+  - CB-DISC-AI-012
+  software_discipline_refs:
+  - CB-DISC-SW-007
+  - CB-DISC-SW-008
+  - CB-DISC-SW-010
+competency_pairs:
+- organizational_id: OM-STR-03
+  related_id: AE-16
+  relation: adjacent_scope
+  rationale: Model teknik seçim kriteri AE, organizasyonel değer ve yatırım uygunluğu STR.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-STR-03
+  related_id: SW-ARC-12
+  relation: adjacent_scope
+  rationale: Teknik PoC/architecture assessment ARC, iş hedeflerine uygunluk STR.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-GOV-05
+  related_id: SW-ARC-09
+  relation: candidate_shared_foundation
+  rationale: Karar gerekçe ve provenance ortak yöntem; ADR teknik nesne, GOV kurumsal karar.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-GOV-04
+  related_id: GE-10
+  relation: dependency
+  rationale: Normatif politika yaşam döngüsü GOV, teknik policy-as-code GE.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-GOV-06
+  related_id: AE-11
+  relation: adjacent_scope
+  rationale: Kurumsal delegasyon sınırı ile agent authority profili farklı; ikisi de izin değildir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-GOV-07
+  related_id: GE-18
+  relation: dependency
+  rationale: GOV insan onayı koşulu, GE teknik kontrol sözleşmesi.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-GOV-07
+  related_id: HE-18
+  relation: dependency
+  rationale: HE onay mekanizması; GOV yönetişim kuralı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AIG-04
+  related_id: GE-15
+  relation: adjacent_scope
+  rationale: AI kullanım riski gözetimi ile tekil action risk sınıflandırması farklı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AIG-06
+  related_id: EE-15
+  relation: dependency
+  rationale: Deployment uygunluğu karar girdisi gerçek cross-platform eval gerektirir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AIG-07
+  related_id: GE-21
+  relation: dependency
+  rationale: İnsan müdahale koşulları AIG; kill switch tasarımı GE.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AIG-10
+  related_id: AO-09
+  relation: adjacent_scope
+  rationale: Kurumsal AI review ile model teknik lifecycle farklı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PRD-04
+  related_id: SW-REQ-02
+  relation: adjacent_scope
+  rationale: İş backlog ve ihtiyaç önceliği PRD, teknik elicitation REQ.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PRD-06
+  related_id: SW-REQ-07
+  relation: dependency
+  rationale: İş kabul planı teknik kabul kriterlerine referans verir; ayrı yetkiler.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PRD-07
+  related_id: EE-10
+  relation: adjacent_scope
+  rationale: İş değeri ölçümü ile agent outcome eval ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PMG-02
+  related_id: OE-05
+  relation: candidate_shared_foundation
+  rationale: İş paketi/milestone ayrıştırması ile agent görev DAG ayrıştırması ayrı kapsam.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PMG-02
+  related_id: LE-10
+  relation: candidate_shared_foundation
+  rationale: Proje iş kırılımı ile agent görev içi adım planı ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PMG-03
+  related_id: OE-14
+  relation: candidate_shared_foundation
+  rationale: Takvim bağımlılığı ile runtime task graph dependency ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PMG-06
+  related_id: SW-REQ-10
+  relation: dependency
+  rationale: Proje change control teknik impact evidence kullanır.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RES-02
+  related_id: AE-05
+  relation: adjacent_scope
+  rationale: İşin yetkinlik ihtiyacı RES, agent binding AE.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RES-03
+  related_id: EE-12
+  relation: dependency
+  rationale: Gap analysis bağımsız validation kanıtını tüketir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RES-04
+  related_id: OE-23
+  relation: candidate_shared_foundation
+  rationale: Proje kapasite planı ve runtime dağıtım ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RES-01
+  related_id: AO-22
+  relation: candidate_shared_foundation
+  rationale: İş gücü/kabiliyet talebi ve fleet kapasite mühendisliği ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-FIN-04
+  related_id: AO-26
+  relation: candidate_shared_foundation
+  rationale: Finans atıf politikası FIN, teknik kullanım/maliyet atfı AO.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-FIN-07
+  related_id: AO-27
+  relation: dependency
+  rationale: Bütçe limit önerisi FIN, enforcement AO/HE; harcama izni ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-FIN-05
+  related_id: SW-PERF-10
+  relation: candidate_shared_foundation
+  rationale: İş birimi ekonomisi ve teknik cost efficiency farklı payda/kanıt.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RSK-02
+  related_id: GE-15
+  relation: candidate_shared_foundation
+  rationale: Kurumsal risk ile action risk ölçeği eşitlenmez.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-RSK-07
+  related_id: AO-31
+  relation: dependency
+  rationale: BIA ve hedefler teknik DR feasibility/evidence gerektirir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-CMP-03
+  related_id: SW-DATA-09
+  relation: dependency
+  rationale: Retention normatif gereksinimi ve veri yaşam döngüsü uygulaması ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-CMP-06
+  related_id: TE-31
+  relation: dependency
+  rationale: Sağlayıcı değerlendirmesi tool supply chain teknik kanıtı kullanır.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-CMP-07
+  related_id: SW-SCM-11
+  relation: dependency
+  rationale: Lisans incelemesi SBOM/license evidence kullanır; hukuk onayı ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-QMG-03
+  related_id: EE-06
+  relation: dependency
+  rationale: Kurumsal acceptance evidence gereksinimi ile teknik eval rubric ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-QMG-04
+  related_id: SW-QAT-13
+  relation: dependency
+  rationale: Gate değişiklik review ile teknik gate kriteri ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-QMG-08
+  related_id: SW-QAT-14
+  relation: dependency
+  rationale: Readiness bağımsız product verification kanıtını tüketir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PIM-01
+  related_id: OE-04
+  relation: candidate_shared_foundation
+  rationale: İş süreci modeli ile multi-agent workflow sözleşmesi ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-PIM-07
+  related_id: AO-34
+  relation: candidate_shared_foundation
+  rationale: Kurumsal süreç iyileştirme ile agent operasyon iyileştirmesi ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-OCM-02
+  related_id: AE-04
+  relation: adjacent_scope
+  rationale: Operating model ihtiyaçları ile agent role definition farklı; atama 06/07.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-OCM-06
+  related_id: AE-14
+  relation: adjacent_scope
+  rationale: İnsan/organizasyon kolaylaştırma ile agent collaboration design farklı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-STM-01
+  related_id: SW-REQ-01
+  relation: candidate_shared_foundation
+  rationale: Paydaş envanteri ile sistem sınırı analizi ayrı amaç.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-STM-05
+  related_id: OE-17
+  relation: candidate_shared_foundation
+  rationale: İnsan beklenti çatışması ile agent workflow çatışma çözümü ayrı.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-STM-06
+  related_id: SW-REL-02
+  relation: dependency
+  rationale: İş hizmet beklentisi teknik SLI/SLO kanıtıyla ilişkilendirilir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AAS-03
+  related_id: EE-27
+  relation: dependency
+  rationale: Kurumsal kanıt yeterlilik incelemesi teknik eval evidence tüketir.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AAS-03
+  related_id: SW-QAT-15
+  relation: dependency
+  rationale: Kurumsal assurance, ürün test evidence integrity kanıtından yararlanır.
+  resolution: retain_separate_pending_stage_05
+- organizational_id: OM-AAS-05
+  related_id: GE-28
+  relation: dependency
+  rationale: Yönetim güvence incelemesi guardrail testinin yerine geçmez.
+  resolution: retain_separate_pending_stage_05

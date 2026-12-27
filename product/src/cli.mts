@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+import { openStore, registerProject, createJob, getProjects, getJob, cancelDraft, setDraftSpec, getDraftSpec } from './store.mjs';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { recordImportedUsage } from './usage.mjs';
+import { startDashboard } from './dashboard.mjs';
+import { readConfig, setRoute } from './config.mjs';
+
+const args=process.argv.slice(2);
+const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
+Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|projects|add-project <git-kökü> [ad]|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
+Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
+try {
+ let home=join(homedir(),'.codebears');
+ if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
+ const [cmd,...rest]=args;
+ if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
+ if (!['init','config','set-route','projects','add-project','new-job','job','set-spec','spec','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ const db=openStore(home); let result;
+ switch(cmd) {
+   case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
+   case 'config': result=readConfig(home);break;
+   case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
+   case 'projects': result=getProjects(db);break;
+   case 'add-project': if(!rest[0]) throw new Error('Git kökü gerekli'); result=registerProject(db,rest[0],rest[1]);break;
+   case 'new-job': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve başlık gerekli'); result=createJob(db,rest[0],rest.slice(1).join(' '));break;
+   case 'job': result=getJob(db,rest[0]); if(!result) throw new Error('İş bulunamadı'); break;
+   case 'set-spec': if(!rest[0] || !/^\d+$/.test(rest[1]??'') || !rest[2]) throw new Error('İş ID, revision ve JSON dosyası gerekli'); result=setDraftSpec(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
+   case 'spec': if(!rest[0]) throw new Error('İş ID gerekli'); result=getDraftSpec(db,rest[0]); if(!result) throw new Error('Spec bulunamadı');break;
+   case 'cancel-draft': if(!/^\d+$/.test(rest[1]??'')) throw new Error('Sayısal revision gerekli'); result=cancelDraft(db,rest[0],Number(rest[1]));break;
+   case 'import-usage': if(!rest[0]) throw new Error('JSON dosyası gerekli'); result=recordImportedUsage(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
+   case 'dashboard': { const server=startDashboard(db); server.on('listening',()=>{const a=server.address(); if(a && typeof a!=='string') console.log(`Yerel dashboard: http://127.0.0.1:${a.port}/`);}); server.on('close',()=>db.close()); break; }
+ }
+ if(cmd!=='dashboard') { console.log(JSON.stringify(result,null,2));db.close(); }
+} catch(e) { console.error(`Hata: ${e instanceof Error ? e.message : String(e)}`);process.exitCode=1; }

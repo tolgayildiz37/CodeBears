@@ -1,0 +1,2756 @@
+version: '1.0'
+status: approved_design
+source_deliverable_count: 227
+shared_contract_count: 19
+semantics: Shared contracts use anchor artifact as coordination reference, not automatic merging of all source documents.
+  Domain deliverable remains scoped. One artifact may implement multiple contracts. IDs DLV-* are trace labels, not implementation
+  tasks. Source entries in CE are aggregated because exact original list missing.
+shared_contracts:
+  S-PORT:
+    name: Portability & Capability Contract
+    coordination_owner: HE
+    anchor_deliverable: DLV-HE-03
+    scope: CB-AP-001/002/005/006/007/008/009; domain adapter/independent test ayrı.
+    status: approved_logical_contract
+  S-EVAL:
+    name: Evaluation & Evidence Contract
+    coordination_owner: EE
+    anchor_deliverable: DLV-EE-17
+    scope: Rubric, protected evidence, independent evaluation, domain suites profiles.
+    status: approved_logical_contract
+  S-CHANGE:
+    name: Change, Version & Release Contract
+    coordination_owner: AO
+    anchor_deliverable: DLV-AO-05
+    scope: Canonical version alanları domain sahibi; operational rollout AO; approval independent.
+    status: approved_logical_contract
+  S-AUTH:
+    name: Identity, Authorization & Enforcement Contract
+    coordination_owner: GE
+    anchor_deliverable: DLV-GE-08
+    scope: Security Manifesto §3–4; runtime enforcement HE, resource/tool scope TE; all conditions.
+    status: approved_logical_contract
+  S-SEC:
+    name: Security & Supply Chain Controls
+    coordination_owner: GE
+    anchor_deliverable: DLV-GE-15
+    scope: Security Manifesto, data classes, threat and supply-chain domain profiles.
+    status: approved_logical_contract
+  S-OBS:
+    name: Telemetry, Audit & Evidence Contract
+    coordination_owner: AO
+    anchor_deliverable: DLV-AO-09
+    scope: GE protected audit, EE evidence independent; domain emitters; no sensitive logs.
+    status: approved_logical_contract
+  S-BUDGET:
+    name: Resource & Budget Contract
+    coordination_owner: AO
+    anchor_deliverable: DLV-AO-17
+    scope: HE hard limit, OE allocation, CE/LE/TE local constraints; error budget never weakens security.
+    status: approved_logical_contract
+  S-APPROVAL:
+    name: Human Approval & Escalation Contract
+    coordination_owner: GE
+    anchor_deliverable: DLV-GE-10
+    scope: GE conditions/action digest; HE gate; LE/OE pause and handoff; human final.
+    status: approved_logical_contract
+  S-RECOVERY:
+    name: Recovery & Incident Contract
+    coordination_owner: AO
+    anchor_deliverable: DLV-AO-21
+    scope: GE security incident authority; per state scope checkpoints; no blind retry.
+    status: approved_logical_contract
+  S-LOOP:
+    name: Planning, Feedback & Termination Contract
+    coordination_owner: LE
+    anchor_deliverable: DLV-LE-04
+    scope: HE feedback, LE task loop, OE workflow distinct.
+    status: approved_logical_contract
+  S-INFO:
+    name: Information & Provenance Contract
+    coordination_owner: KE
+    anchor_deliverable: DLV-KE-13
+    scope: ME experience, KE knowledge, CE context; not one store; retention and scope.
+    status: approved_logical_contract
+  S-STATE:
+    name: State, Persistence & Isolation Contract
+    coordination_owner: HE
+    anchor_deliverable: DLV-HE-13
+    scope: CE snapshot, ME memory, OE shared task state distinct; GE isolation criteria.
+    status: approved_logical_contract
+  S-HANDOFF:
+    name: Handoff & Collaboration Contract
+    coordination_owner: OE
+    anchor_deliverable: DLV-OE-08
+    scope: CE context reference, OE ownership transition, GE authority verification.
+    status: approved_logical_contract
+  S-PROFILE:
+    name: Agent & Competency Profile Contract
+    coordination_owner: AE
+    anchor_deliverable: DLV-AE-06
+    scope: Required profile AE, validated evidence EE, certification independent.
+    status: approved_logical_contract
+  S-CONTRACT:
+    name: Contract, Schema & Metadata Conventions
+    coordination_owner: TE
+    anchor_deliverable: DLV-TE-07
+    scope: Reusable conventions only; each domain schema authoritative. Cross-catalog review 05.
+    status: approved_logical_contract
+  S-INSTRUCTION:
+    name: Instruction & Composition Contract
+    coordination_owner: PE
+    anchor_deliverable: DLV-PE-01
+    scope: Canonical hierarchy; skill procedures separate; policy not overridden.
+    status: approved_logical_contract
+  S-REGISTRY:
+    name: Registry, Discovery & Dependency Conventions
+    coordination_owner: AE
+    anchor_deliverable: DLV-AE-10
+    scope: Shared conventions only; domain registry separate; discovery not authorization.
+    status: approved_logical_contract
+  S-EXEC:
+    name: Controlled Execution & Side-Effect Contract
+    coordination_owner: TE
+    anchor_deliverable: DLV-TE-07
+    scope: TE transaction/error contract; HE enforcement; LE retry; GE risk.
+    status: approved_logical_contract
+  S-ARCH:
+    name: Component Architecture Conventions
+    coordination_owner: HE
+    anchor_deliverable: DLV-HE-02
+    scope: Architecture principles cross-reference only; no common new service; domain architecture separate.
+    status: approved_logical_contract
+source_deliverables:
+- id: DLV-PE-01
+  source_discipline: PE
+  source_name: Prompt Engineering Standard
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  - S-INSTRUCTION
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: partial_archival
+- id: DLV-PE-02
+  source_discipline: PE
+  source_name: Prompt Architecture
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-03
+  source_discipline: PE
+  source_name: Prompt Library
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-04
+  source_discipline: PE
+  source_name: Prompt Templates
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-05
+  source_discipline: PE
+  source_name: Prompt Registry
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-06
+  source_discipline: PE
+  source_name: Prompt Evaluation Suite
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-07
+  source_discipline: PE
+  source_name: Prompt Security Guidelines
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-08
+  source_discipline: PE
+  source_name: Prompt Changelog
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-09
+  source_discipline: PE
+  source_name: Canonical Prompt Schema
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-10
+  source_discipline: PE
+  source_name: Prompt Compiler Specification
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-11
+  source_discipline: PE
+  source_name: Instruction Mapping Registry
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-INSTRUCTION
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-PE-12
+  source_discipline: PE
+  source_name: Prompt Portability Test Suite
+  owner: PE
+  source_version: '0.2'
+  source_iteration: '1.1'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-01
+  source_discipline: CE
+  source_name: Context Engineering Standard
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-02
+  source_discipline: CE
+  source_name: Context Architecture
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-03
+  source_discipline: CE
+  source_name: Context Assembly/Selection ve Budget kuralları
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-04
+  source_discipline: CE
+  source_name: Context Lifecycle, Handoff, Security ve Evaluation mekanizmaları (özgün tam ad listesi erişilemedi)
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-CHANGE
+  - S-SEC
+  - S-HANDOFF
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-05
+  source_discipline: CE
+  source_name: Canonical Context Schema
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-06
+  source_discipline: CE
+  source_name: Context Adapter Specification
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-07
+  source_discipline: CE
+  source_name: External Context Persistence Policy
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-STATE
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-08
+  source_discipline: CE
+  source_name: Cross-Platform Context Handoff Contract
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-HANDOFF
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-CE-09
+  source_discipline: CE
+  source_name: Context Portability Test Suite
+  owner: CE
+  source_version: '0.2'
+  source_iteration: '1.2'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-01
+  source_discipline: HE
+  source_name: Harness Engineering Standard
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-02
+  source_discipline: HE
+  source_name: Portable Harness Architecture
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  - S-PORT
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: partial_archival
+- id: DLV-HE-03
+  source_discipline: HE
+  source_name: Platform Adapter Contract
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-PORT
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: partial_archival
+- id: DLV-HE-04
+  source_discipline: HE
+  source_name: Capability Registry
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-05
+  source_discipline: HE
+  source_name: Capability Negotiation Specification
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-06
+  source_discipline: HE
+  source_name: Execution Environment Profiles
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-STATE
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-07
+  source_discipline: HE
+  source_name: Sandbox & Isolation Specification
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-STATE
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-08
+  source_discipline: HE
+  source_name: Runtime Permission Policy
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-09
+  source_discipline: HE
+  source_name: Policy Enforcement Library
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-10
+  source_discipline: HE
+  source_name: Architecture Rules
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-11
+  source_discipline: HE
+  source_name: Quality Gates
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-12
+  source_discipline: HE
+  source_name: Feedback Contract
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-13
+  source_discipline: HE
+  source_name: Checkpoint & Recovery Protocol
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  - S-STATE
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: partial_archival
+- id: DLV-HE-14
+  source_discipline: HE
+  source_name: Resource/Budget Policy
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-HE-15
+  source_discipline: HE
+  source_name: Harness Conformance Test Suite
+  owner: HE
+  source_version: '0.1'
+  source_iteration: '1.3'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: partial_archival
+- id: DLV-LE-01
+  source_discipline: LE
+  source_name: Loop Engineering Standard
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-02
+  source_discipline: LE
+  source_name: Canonical Loop Schema
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-03
+  source_discipline: LE
+  source_name: Loop Pattern Library
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-04
+  source_discipline: LE
+  source_name: Loop State Machine Specification
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  - S-STATE
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-LE-05
+  source_discipline: LE
+  source_name: Termination Policy
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-06
+  source_discipline: LE
+  source_name: Retry Strategy Library
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  - S-REGISTRY
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-07
+  source_discipline: LE
+  source_name: Stagnation Detection Policy
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-LOOP
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-08
+  source_discipline: LE
+  source_name: Escalation Protocol
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-APPROVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-09
+  source_discipline: LE
+  source_name: Loop Budget Policy
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  - S-LOOP
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-10
+  source_discipline: LE
+  source_name: Loop Checkpoint Contract
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  - S-LOOP
+  - S-STATE
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-11
+  source_discipline: LE
+  source_name: Human Intervention Protocol
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-APPROVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-LE-12
+  source_discipline: LE
+  source_name: Loop Conformance Test Suite
+  owner: LE
+  source_version: '0.1'
+  source_iteration: '1.4'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-LOOP
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-01
+  source_discipline: AE
+  source_name: Agent Engineering Standard
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-02
+  source_discipline: AE
+  source_name: Canonical Agent Schema
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-03
+  source_discipline: AE
+  source_name: Agent Identity Specification
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-04
+  source_discipline: AE
+  source_name: Personality Profile Catalog
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-05
+  source_discipline: AE
+  source_name: Agent Composition Specification
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-06
+  source_discipline: AE
+  source_name: Competency Binding Contract
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-PROFILE
+  - S-REGISTRY
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AE-07
+  source_discipline: AE
+  source_name: Competency Validation Profile
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-08
+  source_discipline: AE
+  source_name: Authority Model
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-09
+  source_discipline: AE
+  source_name: Autonomy Model
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-10
+  source_discipline: AE
+  source_name: Agent Registry Specification
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AE-11
+  source_discipline: AE
+  source_name: Agent Deployment Schema
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-PROFILE
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-12
+  source_discipline: AE
+  source_name: Model Capability Registry
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-PROFILE
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-13
+  source_discipline: AE
+  source_name: Agent Lifecycle Policy
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-14
+  source_discipline: AE
+  source_name: Agent Versioning Policy
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AE-15
+  source_discipline: AE
+  source_name: Agent Conformance Test Suite
+  owner: AE
+  source_version: '0.1'
+  source_iteration: '1.5'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-01
+  source_discipline: OE
+  source_name: Orchestration Engineering Standard
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-02
+  source_discipline: OE
+  source_name: Multi-Agent Reference Architecture
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-03
+  source_discipline: OE
+  source_name: Orchestration Pattern Library
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-04
+  source_discipline: OE
+  source_name: Canonical Workflow Schema
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-HANDOFF
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-05
+  source_discipline: OE
+  source_name: Task Lifecycle Specification
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-HANDOFF
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-06
+  source_discipline: OE
+  source_name: Task Routing Policy
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-07
+  source_discipline: OE
+  source_name: Delegation Contract
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-HANDOFF
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-08
+  source_discipline: OE
+  source_name: Agent Communication Protocol
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-HANDOFF
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-OE-09
+  source_discipline: OE
+  source_name: Dependency Management Specification
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-10
+  source_discipline: OE
+  source_name: Shared State Specification
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-STATE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-11
+  source_discipline: OE
+  source_name: Concurrency Control Policy
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-HANDOFF
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-12
+  source_discipline: OE
+  source_name: Conflict Resolution Policy
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-HANDOFF
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-13
+  source_discipline: OE
+  source_name: Cross-Platform Orchestration Contract
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-14
+  source_discipline: OE
+  source_name: Resource Allocation Policy
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-15
+  source_discipline: OE
+  source_name: Orchestration Recovery Protocol
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-OE-16
+  source_discipline: OE
+  source_name: Orchestration Conformance Test Suite
+  owner: OE
+  source_version: '0.1'
+  source_iteration: '1.6'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-01
+  source_discipline: EE
+  source_name: Evaluation Engineering Standard
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-02
+  source_discipline: EE
+  source_name: Evaluation Reference Architecture
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-03
+  source_discipline: EE
+  source_name: Canonical Evaluation Schema
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-04
+  source_discipline: EE
+  source_name: Competency Maturity Model
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-05
+  source_discipline: EE
+  source_name: Competency Assessment Library
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-PROFILE
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-06
+  source_discipline: EE
+  source_name: Benchmark Registry
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-07
+  source_discipline: EE
+  source_name: Golden Dataset Registry
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-08
+  source_discipline: EE
+  source_name: Hidden Dataset Policy
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-09
+  source_discipline: EE
+  source_name: Evaluation Rubric Library
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-10
+  source_discipline: EE
+  source_name: Deterministic Grader Library
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-11
+  source_discipline: EE
+  source_name: LLM Judge Specification
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-12
+  source_discipline: EE
+  source_name: Evaluator Calibration Suite
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-13
+  source_discipline: EE
+  source_name: Agent Certification Policy
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-14
+  source_discipline: EE
+  source_name: Cross-Platform Evaluation Suite
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-15
+  source_discipline: EE
+  source_name: Regression Evaluation Suite
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-16
+  source_discipline: EE
+  source_name: Team Evaluation Suite
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-17
+  source_discipline: EE
+  source_name: Evaluation Evidence Contract
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-EVAL
+  - S-OBS
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-EE-18
+  source_discipline: EE
+  source_name: Evaluation Reporting Standard
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-EE-19
+  source_discipline: EE
+  source_name: Benchmark Integrity Policy
+  owner: EE
+  source_version: '0.1'
+  source_iteration: '1.7'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-01
+  source_discipline: ME
+  source_name: Memory Engineering Standard
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-02
+  source_discipline: ME
+  source_name: Memory Reference Architecture
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-03
+  source_discipline: ME
+  source_name: Canonical Memory Schema
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-04
+  source_discipline: ME
+  source_name: Memory Classification Model
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-05
+  source_discipline: ME
+  source_name: Memory Write Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-06
+  source_discipline: ME
+  source_name: Memory Retrieval Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-07
+  source_discipline: ME
+  source_name: Memory Ranking Specification
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-08
+  source_discipline: ME
+  source_name: Memory Consolidation Protocol
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-09
+  source_discipline: ME
+  source_name: Memory Promotion Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-10
+  source_discipline: ME
+  source_name: Memory Isolation Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-STATE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-11
+  source_discipline: ME
+  source_name: Memory Retention Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-12
+  source_discipline: ME
+  source_name: Memory Forgetting Protocol
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-13
+  source_discipline: ME
+  source_name: Memory Security Standard
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-14
+  source_discipline: ME
+  source_name: Memory Provenance Contract
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-15
+  source_discipline: ME
+  source_name: Memory Conflict Resolution Policy
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-HANDOFF
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-16
+  source_discipline: ME
+  source_name: Continuous Learning Framework
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-17
+  source_discipline: ME
+  source_name: Memory Migration Contract
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-18
+  source_discipline: ME
+  source_name: Memory Recovery Protocol
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-ME-19
+  source_discipline: ME
+  source_name: Memory Evaluation Suite
+  owner: ME
+  source_version: '0.1'
+  source_iteration: '1.8'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-01
+  source_discipline: KE
+  source_name: Knowledge Engineering Standard
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-02
+  source_discipline: KE
+  source_name: Knowledge Reference Architecture
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-03
+  source_discipline: KE
+  source_name: Canonical Knowledge Schema
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-04
+  source_discipline: KE
+  source_name: Knowledge Classification Model
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-05
+  source_discipline: KE
+  source_name: Knowledge Taxonomy
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-06
+  source_discipline: KE
+  source_name: Knowledge Ontology
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-07
+  source_discipline: KE
+  source_name: Knowledge Registry Specification
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-08
+  source_discipline: KE
+  source_name: Knowledge Authority Model
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-09
+  source_discipline: KE
+  source_name: Documentation Standard
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-10
+  source_discipline: KE
+  source_name: Knowledge Ingestion Protocol
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-11
+  source_discipline: KE
+  source_name: Knowledge Indexing Specification
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-12
+  source_discipline: KE
+  source_name: RAG Architecture
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-13
+  source_discipline: KE
+  source_name: Knowledge Provenance Contract
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-INFO
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-KE-14
+  source_discipline: KE
+  source_name: Knowledge Validation Policy
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-15
+  source_discipline: KE
+  source_name: Knowledge Promotion Protocol
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-16
+  source_discipline: KE
+  source_name: Knowledge Versioning Policy
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-17
+  source_discipline: KE
+  source_name: Knowledge Freshness Policy
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-18
+  source_discipline: KE
+  source_name: Knowledge Governance Policy
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-19
+  source_discipline: KE
+  source_name: Knowledge Security Standard
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-20
+  source_discipline: KE
+  source_name: Knowledge Gap Analysis Framework
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-KE-21
+  source_discipline: KE
+  source_name: Knowledge Evaluation Suite
+  owner: KE
+  source_version: '0.1'
+  source_iteration: '1.9'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  - S-INFO
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-01
+  source_discipline: TE
+  source_name: Tool Engineering Standard
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-02
+  source_discipline: TE
+  source_name: Tool Reference Architecture
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-03
+  source_discipline: TE
+  source_name: Canonical Tool Schema
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-04
+  source_discipline: TE
+  source_name: Tool Classification Model
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-05
+  source_discipline: TE
+  source_name: Tool Risk Classification
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-06
+  source_discipline: TE
+  source_name: Tool Description Standard
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-07
+  source_discipline: TE
+  source_name: Tool Contract Specification
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-EXEC
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-TE-08
+  source_discipline: TE
+  source_name: Tool Registry Specification
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-09
+  source_discipline: TE
+  source_name: Tool Discovery Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-10
+  source_discipline: TE
+  source_name: Tool Resolution Specification
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-11
+  source_discipline: TE
+  source_name: Tool Adapter Contract
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-12
+  source_discipline: TE
+  source_name: MCP Integration Standard
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-13
+  source_discipline: TE
+  source_name: Tool Authorization Model
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-14
+  source_discipline: TE
+  source_name: Tool Security Standard
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-15
+  source_discipline: TE
+  source_name: Tool Error Contract
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-16
+  source_discipline: TE
+  source_name: Tool Idempotency Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-17
+  source_discipline: TE
+  source_name: Side-Effect Management Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-EXEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-18
+  source_discipline: TE
+  source_name: Tool Observability Contract
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-19
+  source_discipline: TE
+  source_name: Tool Supply Chain Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-20
+  source_discipline: TE
+  source_name: Tool Versioning Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-21
+  source_discipline: TE
+  source_name: Tool Evaluation Suite
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-TE-22
+  source_discipline: TE
+  source_name: Tool Lifecycle Policy
+  owner: TE
+  source_version: '0.1'
+  source_iteration: '1.10'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-01
+  source_discipline: SE
+  source_name: Skill Engineering Standard
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-02
+  source_discipline: SE
+  source_name: Skill Reference Architecture
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-03
+  source_discipline: SE
+  source_name: Canonical Skill Schema
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-04
+  source_discipline: SE
+  source_name: Skill Authoring Standard
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-05
+  source_discipline: SE
+  source_name: Skill Classification Model
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-06
+  source_discipline: SE
+  source_name: Skill Anatomy Specification
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-07
+  source_discipline: SE
+  source_name: Skill Description Standard
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-08
+  source_discipline: SE
+  source_name: Skill Registry Specification
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-09
+  source_discipline: SE
+  source_name: Skill Composition Library
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-INSTRUCTION
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-10
+  source_discipline: SE
+  source_name: Skill Dependency Specification
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-11
+  source_discipline: SE
+  source_name: Skill Parameterization Contract
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-12
+  source_discipline: SE
+  source_name: Agent-to-Skill Binding Contract
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-13
+  source_discipline: SE
+  source_name: Skill Discovery Policy
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-14
+  source_discipline: SE
+  source_name: Skill Activation Policy
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-REGISTRY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-15
+  source_discipline: SE
+  source_name: Skill Packaging Specification
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-16
+  source_discipline: SE
+  source_name: Skill Security Standard
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-17
+  source_discipline: SE
+  source_name: Skill Supply Chain Policy
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-18
+  source_discipline: SE
+  source_name: Skill Versioning Policy
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-19
+  source_discipline: SE
+  source_name: Skill Evolution Protocol
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-20
+  source_discipline: SE
+  source_name: Skill Evaluation Suite
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-SE-21
+  source_discipline: SE
+  source_name: Skill Lifecycle Policy
+  owner: SE
+  source_version: '0.1'
+  source_iteration: '1.11'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-01
+  source_discipline: GE
+  source_name: Guardrail Engineering Standard
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-02
+  source_discipline: GE
+  source_name: Guardrail Reference Architecture
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-03
+  source_discipline: GE
+  source_name: Canonical Guardrail Schema
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-04
+  source_discipline: GE
+  source_name: Agent Threat Model
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-05
+  source_discipline: GE
+  source_name: Guardrail Classification Model
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-06
+  source_discipline: GE
+  source_name: Policy as Code Specification
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-07
+  source_discipline: GE
+  source_name: Agent Identity Model
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-08
+  source_discipline: GE
+  source_name: Access Control Policy
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-AUTH
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-GE-09
+  source_discipline: GE
+  source_name: Action Risk Assessment Policy
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-10
+  source_discipline: GE
+  source_name: Human Approval Contract
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-APPROVAL
+  - S-CONTRACT
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-GE-11
+  source_discipline: GE
+  source_name: Data Classification Standard
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-12
+  source_discipline: GE
+  source_name: Data Loss Prevention Policy
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-13
+  source_discipline: GE
+  source_name: Secret Protection Standard
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-14
+  source_discipline: GE
+  source_name: Prompt Injection Defense Standard
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-INSTRUCTION
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-15
+  source_discipline: GE
+  source_name: Control Plane Protection Policy
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-GE-16
+  source_discipline: GE
+  source_name: Blast Radius Control Policy
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-17
+  source_discipline: GE
+  source_name: Kill Switch Specification
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-18
+  source_discipline: GE
+  source_name: Agent Red Teaming Framework
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-19
+  source_discipline: GE
+  source_name: Security Incident Response Playbook
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-SEC
+  - S-RECOVERY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-20
+  source_discipline: GE
+  source_name: Cross-Platform Security Profile
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-SEC
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-GE-21
+  source_discipline: GE
+  source_name: Guardrail Evaluation Suite
+  owner: GE
+  source_version: '0.1'
+  source_iteration: '1.12'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-01
+  source_discipline: AO
+  source_name: AgentOps Engineering Standard
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-02
+  source_discipline: AO
+  source_name: AgentOps Reference Architecture
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-03
+  source_discipline: AO
+  source_name: Canonical Operations Schema
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-04
+  source_discipline: AO
+  source_name: Agent Deployment Specification
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-05
+  source_discipline: AO
+  source_name: Agent Release Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AO-06
+  source_discipline: AO
+  source_name: Configuration Management Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-07
+  source_discipline: AO
+  source_name: Configuration Drift Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-08
+  source_discipline: AO
+  source_name: Observability Architecture
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  - S-ARCH
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-09
+  source_discipline: AO
+  source_name: Telemetry Schema
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CONTRACT
+  - S-OBS
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AO-10
+  source_discipline: AO
+  source_name: Logging Standard
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-11
+  source_discipline: AO
+  source_name: Distributed Tracing Standard
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-12
+  source_discipline: AO
+  source_name: Agent Health Model
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-13
+  source_discipline: AO
+  source_name: SLI & SLO Catalog
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-14
+  source_discipline: AO
+  source_name: Error Budget Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-15
+  source_discipline: AO
+  source_name: Model Routing Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-16
+  source_discipline: AO
+  source_name: Model Fallback Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-PROFILE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-17
+  source_discipline: AO
+  source_name: AI FinOps Framework
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AO-18
+  source_discipline: AO
+  source_name: Cost Allocation Standard
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-BUDGET
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-19
+  source_discipline: AO
+  source_name: Operational Alerting Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-OBS
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-20
+  source_discipline: AO
+  source_name: Rollout & Rollback Policy
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  - S-RECOVERY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-21
+  source_discipline: AO
+  source_name: Incident Management Playbook
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  rationalization: shared_anchor_with_domain_scope
+  source_fidelity: archival
+- id: DLV-AO-22
+  source_discipline: AO
+  source_name: Disaster Recovery Plan
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-RECOVERY
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-23
+  source_discipline: AO
+  source_name: Cross-Platform Observability Contract
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-PORT
+  - S-OBS
+  - S-CONTRACT
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-24
+  source_discipline: AO
+  source_name: Continuous Improvement Framework
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-CHANGE
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+- id: DLV-AO-25
+  source_discipline: AO
+  source_name: AgentOps Conformance Test Suite
+  owner: AO
+  source_version: '0.1'
+  source_iteration: '1.13'
+  status: approved_reference
+  shared_refs:
+  - S-EVAL
+  rationalization: domain_profile_or_reference
+  source_fidelity: archival
+principle_contract_refs:
+  CB-AP-001: S-PORT, S-PROFILE
+  CB-AP-002: S-PORT, S-EXEC
+  CB-AP-003: S-REGISTRY, S-INFO, S-CHANGE
+  CB-AP-004: S-CONTRACT, S-PORT
+  CB-AP-005: S-PORT
+  CB-AP-006: S-PROFILE, S-PORT
+  CB-AP-007: S-EVAL, S-PORT
+  CB-AP-008: S-PORT, S-AUTH
+  CB-AP-009: S-AUTH, S-SEC
+  CB-SP-001: S-SEC, S-ARCH
+  CB-SP-002: S-AUTH, S-SEC
+  CB-SP-003: S-SEC, S-EXEC
+  CB-SP-004: S-AUTH, S-EXEC
+  CB-SP-005: S-AUTH, S-REGISTRY
+  CB-SP-006: S-AUTH, S-LOOP, S-BUDGET
+  CB-SP-007: S-AUTH, S-EXEC
+  CB-SP-008: S-EVAL, S-CHANGE
+  CB-SP-009: S-APPROVAL, S-AUTH
+  CB-SP-010: S-EVAL, S-OBS
+  CB-SP-011: S-SEC, S-OBS, S-EVAL
+  CB-SP-012: S-AUTH, S-EVAL, S-APPROVAL
+  CB-SP-013: S-PORT, S-CHANGE
+  CB-SP-014: S-INFO, S-OBS, S-SEC
+  CB-SP-015: S-EVAL, S-CHANGE, S-SEC
+
+approval_reference: '02 sohbeti, 2026-12-13: “02 aşamasını onaylıyorum fakat 03''e
+  geçme”'

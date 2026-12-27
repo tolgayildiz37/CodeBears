@@ -1,0 +1,132 @@
+{
+  "version": "1.0",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "semantics": "RACI assigns functional accountability, not a grant. Same-subject conflicts block execution/acceptance even when roles differ.",
+  "tasks": [
+    {
+      "id": "T-01",
+      "name": "İş hedefi ve kapsam",
+      "R": [
+        "R-PRODUCT"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-GOV",
+        "R-PROGRAM"
+      ],
+      "I": [
+        "R-AI",
+        "R-ARCH"
+      ]
+    },
+    {
+      "id": "T-02",
+      "name": "Politika ve risk değişikliği",
+      "R": [
+        "R-GOV"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-SEC",
+        "R-ASSURE"
+      ],
+      "I": [
+        "R-PROGRAM"
+      ]
+    },
+    {
+      "id": "T-03",
+      "name": "Görev planı ve koordinasyon",
+      "R": [
+        "R-PROGRAM"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-PRODUCT",
+        "R-ARCH"
+      ],
+      "I": [
+        "R-DEV"
+      ]
+    },
+    {
+      "id": "T-04",
+      "name": "AI/yazılım tasarım ve üretimi",
+      "R": [
+        "R-AI",
+        "R-ARCH",
+        "R-DEV"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-SEC",
+        "R-QA"
+      ],
+      "I": [
+        "R-ASSURE"
+      ]
+    },
+    {
+      "id": "T-05",
+      "name": "Ürün test kanıtı",
+      "R": [
+        "R-QA"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-DEV",
+        "R-SEC"
+      ],
+      "I": [
+        "R-ASSURE"
+      ]
+    },
+    {
+      "id": "T-06",
+      "name": "Bağımsız değerlendirme",
+      "R": [
+        "R-ASSURE"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-QA",
+        "R-SEC"
+      ],
+      "I": [
+        "R-PROGRAM"
+      ]
+    },
+    {
+      "id": "T-07",
+      "name": "Kritik yayın veya dış etki kararı",
+      "R": [
+        "R-OPS"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-ASSURE",
+        "R-SEC"
+      ],
+      "I": [
+        "R-PRODUCT"
+      ]
+    },
+    {
+      "id": "T-08",
+      "name": "Güvenlik olayı ve recovery",
+      "R": [
+        "R-SEC",
+        "R-OPS"
+      ],
+      "A": "R-HUMAN",
+      "C": [
+        "R-ASSURE",
+        "R-GOV"
+      ],
+      "I": [
+        "R-PROGRAM"
+      ]
+    }
+  ],
+  "approval_reference": "ACCEPTANCE.md"
+}

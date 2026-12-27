@@ -1,0 +1,1752 @@
+catalog_id: CB-CAT-OM-COMP
+version: '1.0'
+target_version: '1.0'
+date: '2026-12-14'
+status: APPROVED
+work_authorization: CodeBears 04'e geç ve hepsini tamamla. Bana bir şey sorma. Sadece en son her şeyi yapınca özet geç. 05'e
+  geçme.
+approval_reference: '04 sohbeti, 2026-12-14: “onaylıyorum. 05''e geçme”'
+discipline_count: 14
+competency_count: 119
+authority:
+  competency_definitions: this YAML, approved design
+  discipline_boundary: ORGANIZATIONAL-MANAGEMENT-DISCIPLINE-CATALOG.md
+  approved_ai: AI-ENGINEERING-COMPETENCY-CATALOG.yaml v1.0
+  approved_software: SOFTWARE-ENGINEERING-COMPETENCY-CATALOG.yaml v1.0
+  normative:
+  - ARCHITECTURAL-PRINCIPLES.md
+  - SECURITY-MANIFESTO.md
+semantics:
+  primary_owner: definition stewardship only; not organizational assignment, execution authority or approval authority
+  evidence_candidate: design example, not executed evidence or rubric
+  priority: P0–P3 deferred to 05; mandatory applicable controls cannot be deferred
+  levels: L1–L5 and Required/Validated/Certified deferred to 05
+  cross_catalog: no merges; approved AI/SW IDs unchanged
+  human_sovereignty: critical operations, normative policies, authorization and certification remain subject to authorized
+    human and independent evidence; no self-authorization
+disciplines:
+- id: CB-DISC-OM-001
+  code: STR
+  name: Strategy & Portfolio Management
+  iteration: '3.1'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+- id: CB-DISC-OM-002
+  code: GOV
+  name: Governance, Decision & Accountability
+  iteration: '3.2'
+  competency_count: 10
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+- id: CB-DISC-OM-003
+  code: AIG
+  name: AI Governance & Responsible AI Management
+  iteration: '3.3'
+  competency_count: 10
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+- id: CB-DISC-OM-004
+  code: PRD
+  name: Product & Value Management
+  iteration: '3.4'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+- id: CB-DISC-OM-005
+  code: PMG
+  name: Project & Program Management
+  iteration: '3.5'
+  competency_count: 9
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+- id: CB-DISC-OM-006
+  code: RES
+  name: Resource, Workforce & Competency Planning
+  iteration: '3.6'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+- id: CB-DISC-OM-007
+  code: FIN
+  name: Financial, Budget & Value Management
+  iteration: '3.7'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+- id: CB-DISC-OM-008
+  code: RSK
+  name: Enterprise Risk, Resilience & Continuity Management
+  iteration: '3.8'
+  competency_count: 9
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+- id: CB-DISC-OM-009
+  code: CMP
+  name: Compliance, Information & Supplier Governance
+  iteration: '3.9'
+  competency_count: 9
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+- id: CB-DISC-OM-010
+  code: QMG
+  name: Quality Management & Acceptance Governance
+  iteration: '3.10'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+- id: CB-DISC-OM-011
+  code: PIM
+  name: Process Management & Continuous Improvement
+  iteration: '3.11'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+- id: CB-DISC-OM-012
+  code: OCM
+  name: Organizational Capability, Leadership & Change Management
+  iteration: '3.12'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+- id: CB-DISC-OM-013
+  code: STM
+  name: Stakeholder, Communication & Service Relationship Management
+  iteration: '3.13'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+- id: CB-DISC-OM-014
+  code: AAS
+  name: Independent Assurance & Audit Management
+  iteration: '3.14'
+  competency_count: 8
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+competencies:
+- id: OM-STR-01
+  name: Mission & Outcome Framing
+  responsibility: Misyonu hedeflenen sonuç, kapsam ve başarı koşuluna bağla.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Hedef ağacı ve ölçüm kaynakları.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-02
+  name: Strategic Scenario Analysis
+  responsibility: Pazar, talep, kapasite ve risk varsayımlarını karşılaştır; belirsizliği göster.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Alternatif senaryolar, duyarlılık tablosu.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-03
+  name: Strategic Technology Alignment
+  responsibility: Teknoloji seçeneklerini iş hedefi, taşınabilirlik ve risk kısıtlarına göre değerlendir.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Teknik inceleme referanslı stratejik seçenek dosyası.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-04
+  name: Portfolio Prioritization
+  responsibility: Girişimleri fayda, bağımlılık, risk ve kaynak kısıtlarına göre sıralama önerisi üret.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Gerekçeli portföy sıralaması ve çatışmalar.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-05
+  name: Investment Case Development
+  responsibility: Yatırımın alternatiflerini, beklenen faydasını ve vazgeçme maliyetini modelle.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Business case ve varsayım kaydı; finans doğrulaması.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-06
+  name: Benefits Realization Planning
+  responsibility: Beklenen iş faydası için başlangıç değeri, ölçüm sahibi ve izleme periyodu öner.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Benefit register; ölçülmemiş fayda ayrı işaretli.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-07
+  name: Portfolio Review & Rebalancing
+  responsibility: Sonuç ve risk değişiminde devam, durdurma veya yeniden öncelik öner.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Portföy review; alternatif kapasite etkileri.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STR-08
+  name: Strategic Performance Review
+  responsibility: Organizasyonel hedef gerçekleşmesini kanıtla karşılaştır ve sapma nedenlerini incele.
+  primary_owner: CB-DISC-OM-001
+  kind: management_domain
+  evidence_candidate: Hedef/gerçekleşen raporu; karar talebi.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-03
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-01
+  name: Governance Charter Design
+  responsibility: Kurumsal amaç, karar kapsamı ve insanın saklı yetkilerini tanımlayan charter öner.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Charter taslağı ve CB-SP/CB-AP referansları.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-02
+  name: Decision Rights Modeling
+  responsibility: Karar türü, öneren, bağımsız inceleyen, yetkili karar verici ve yürütücüyü sınıflandır.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Karar hakkı matrisi taslağı; gerçek atama yok.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-03
+  name: Accountability & Duty Separation
+  responsibility: Çıktı sahipliği, hesap verme ve çıkar çatışması ayrımını modelle.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Uyumsuz sorumluluk kombinasyonları listesi.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-04
+  name: Policy Lifecycle Governance
+  responsibility: Politika öneri, inceleme, yetkili kabul, versioning, yayın ve geri çekme şartlarını modelle.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Policy lifecycle ve onaylı kaynak bağlantıları.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-05
+  name: Decision Evidence & Traceability
+  responsibility: Kararın seçenek, gerekçe, kapsam, karar sahibi ve artifact sürümünü izlenebilir kaydet.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Decision record; onay kanıtı veya pending durumu.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-06
+  name: Delegated Decision Boundaries
+  responsibility: Delegasyon kapsamı ve devredilemeyen yetkileri öner; yetki artışını yasaklayan sınırı koru.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Yetki sınırı ve reddedilen delegasyon örnekleri.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-07
+  name: Human Approval Governance
+  responsibility: İnsan onayının zorunlu olduğu kararları mevcut manifestoya bağla; eksik kanıtta ilerlememe şartını belirt.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Onay gereksinim kaydı; digest/scope referansları.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-08
+  name: Exception & Conflict Governance
+  responsibility: İstisna talebinin kapsam, süre, gerekçe ve incelemesini yönet; normatif kontrol bypass edilemez.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Reddedilen ve yetkili incelemeye giden talepler.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-09
+  name: Governance Escalation & Stop Oversight
+  responsibility: Yetki belirsizliği ve kritik sapmada escalation/durdurma karar yolunu tanımla; restart için doğrulama iste.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Escalation ve stop/recovery yetki taslağı.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-GOV-10
+  name: Governance Review
+  responsibility: Karar ve politika uygulama kanıtlarını incele; iyileştirme önerisini yetkili insana ilet.
+  primary_owner: CB-DISC-OM-002
+  kind: management_domain
+  evidence_candidate: Governance review kaydı; bağımsız bulgu referansları.
+  source_refs:
+  - OM-SRC-01
+  - OM-SRC-02
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-01
+  name: AI Use-case Inventory & Purpose
+  responsibility: AI kullanımının sahibi, amaç, bağlam, kullanıcı, veri ve yasak kullanım sınırını kayıt altına almayı tasarla.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Use-case register; izinli ve kapsam dışı örnekler.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-02
+  name: AI Impact Assessment
+  responsibility: AI kullanımının insanlar, kurum ve çevre üzerindeki öngörülebilir etkilerini ve bilinmeyenleri değerlendir.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Etki kaydı; etkilenen paydaş ve azaltım önerileri.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-03
+  name: Responsible AI Requirements
+  responsibility: Şeffaflık, insan müdahalesi, adalet, mahremiyet ve uygunluk beklentilerini bağlama göre tanımla.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Gereksinim ve test girdisi; uygulanabilirlik açıklaması.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-04
+  name: AI Risk Oversight
+  responsibility: AI'ye özgü riskleri RSK ortak kaydına bağla, teknik risk kanıtı talep et, artan riski escalate et.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: AI risk görünümü ve GE/EE kanıt bağlantıları.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-05
+  name: AI Lifecycle Review Criteria
+  responsibility: AI kullanımının tasarım, deployment, değişiklik ve emeklilik review gereksinimlerini tanımla.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Lifecycle review checklist; mevcut activation gate referansları.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-06
+  name: AI Deployment Eligibility Review
+  responsibility: Model/harness/config ve amaç için zorunlu bağımsız kanıtları, veri koşullarını ve açık riskleri kontrol
+    ederek karar öner.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Go/no-go paketi; eksik capability halinde deny gerekçesi.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-07
+  name: AI Human Oversight Planning
+  responsibility: İnsan incelemesi, müdahale, itiraz ve acil durdurma sorumluluk koşullarını planla.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Oversight senaryoları; GE/HE ve GOV sınırları.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-08
+  name: AI Third-party Governance
+  responsibility: Model ve AI sağlayıcısı kullanım koşulları, veri sınırı, lisans, değişiklik ve çıkış riskini CMP ile incele.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: AI vendor risk ve onay dosyası; otomatik fallback yok.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-09
+  name: AI Accountability & Disclosure
+  responsibility: AI kullanımının açıklanması ve etkilenen paydaşların bildirim/itiraz gereksinimlerini tanımla.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Disclosure ve itiraz süreci taslağı; gizli veri yok.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AIG-10
+  name: AI Governance Monitoring & Retirement
+  responsibility: Davranış, model/config değişimi ve risk sinyalleriyle yeniden inceleme veya durdurma öner.
+  primary_owner: CB-DISC-OM-003
+  kind: management_domain
+  evidence_candidate: Review tetikleyicileri ve retirement gerekçesi.
+  source_refs:
+  - OM-SRC-05
+  - OM-SRC-06
+  - OM-SRC-07
+  - OM-SRC-08
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-01
+  name: Product Discovery & Problem Framing
+  responsibility: Kullanıcı problemi, hedef segment ve başarı varsayımını araştırma kanıtıyla tanımla.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Problem statement ve doğrulanmamış hipotezler.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-02
+  name: Product Vision & Outcome Roadmap
+  responsibility: Ürün vizyonunu hedef sonuçlar, kilometre taşları ve koşullarla ilişkilendir.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Outcome roadmap ve bağımlılıklar.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-03
+  name: Value Hypothesis & Experiment Planning
+  responsibility: Değer varsayımını doğrulanabilir hipotez ve güvenli deney planına dönüştür.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Deney taslağı, ölçüm yöntemi ve risk sınırlaması.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-04
+  name: Product Backlog Stewardship
+  responsibility: İhtiyaç kalemlerini öncelik, kaynak, sonuç ve kabul bağlantılarıyla düzenle.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Sürümlü backlog ve gerekçe kaydı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-05
+  name: Product Scope Prioritization
+  responsibility: Ürün kapsamı seçeneklerini değer, feasibility, risk ve maliyet girdileriyle kıyasla.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Öncelik önerisi ve kapsam dışı liste.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-06
+  name: Business Acceptance Planning
+  responsibility: İş kabulü için beklenti, paydaş ve gerekli teknik kanıtı önceden belirle.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Business acceptance checklist; yetkili insan kararı bekler.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-07
+  name: Product Outcome Measurement
+  responsibility: Kullanım, memnuniyet ve iş sonucunu tanımlı ölçüm bağlamında değerlendir.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Ürün outcome raporu; ölçüm sınırlamaları.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PRD-08
+  name: Product Lifecycle & Launch Readiness
+  responsibility: Lansman, bakım ve ürün sonlandırma kararlarına müşteri etkisi ve teknik hazırlık girdisi hazırla.
+  primary_owner: CB-DISC-OM-004
+  kind: management_domain
+  evidence_candidate: Launch/retirement decision pack; release yetkisi değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-09
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-01
+  name: Project Initiation & Scope Baseline
+  responsibility: Girişim hedefi, kapsam, teslimat, kısıt ve kabul otoritesi için başlangıç dosyası hazırla.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Project charter ve scope baseline önerisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-02
+  name: Work Breakdown & Milestone Planning
+  responsibility: Teslimatları yönetilebilir iş paketlerine ve kabul edilebilir kilometre taşlarına ayır.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: WBS; milestone bağımlılığı ve kabul referansı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-03
+  name: Schedule & Dependency Planning
+  responsibility: Süre tahmini, kritik bağımlılık, kapasite ve gecikme etkilerini modelle.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Takvim senaryoları; belirsizlik aralığı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-04
+  name: Project Cost & Effort Tracking
+  responsibility: Planlanan/gerçekleşen maliyet ve eforu FIN kaynaklarıyla izleyip sapmayı raporla.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Variance report; bütçe değişikliği talebi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-05
+  name: Project Issue & Blocker Management
+  responsibility: Engelleri etki, sahip, çözüm tarihi ve escalation koşuluyla takip et.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Issue log; kapatma kanıtı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-06
+  name: Project Change Control
+  responsibility: Kapsam, tarih veya maliyet değişikliklerini etki ve yetkili karar referansıyla izle.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Change request ve etki analizi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-07
+  name: Program Dependency Coordination
+  responsibility: Birden fazla ilişkili projenin teslimat ve karar bağımlılıklarını koordine et.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Program dependency map; çakışma önerileri.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-08
+  name: Delivery Status & Forecasting
+  responsibility: Kanıta dayalı ilerleme, tahmini tamamlanma ve belirsizliği raporla.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Status report; tamamlanan ve pending işler ayrı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PMG-09
+  name: Project Closure & Handoff
+  responsibility: Teslimat, kalan yükümlülük, kabul ve öğrenim kanıtını kapanış için derle.
+  primary_owner: CB-DISC-OM-005
+  kind: management_domain
+  evidence_candidate: Closure dossier; yetkili kapanış ve handoff kaydı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-10
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-01
+  name: Demand & Capacity Forecasting
+  responsibility: İş hacmi ve kısıtlardan ihtiyaç duyulan kapasite senaryolarını çıkar.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Demand/supply planı; varsayım ve belirsizlik.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-02
+  name: Competency Demand Analysis
+  responsibility: İş paketlerini mevcut katalog ID'lerine bağlayıp gerekli yetkinlik ihtiyacını öner.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Requirement-to-competency listesi; 05 rubric bekler.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-03
+  name: Verified Capability Gap Analysis
+  responsibility: İstenen kapasiteyi doğrulanmış yetkinlik kanıtı ile karşılaştır; belirsiz olanı açık göster.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Gap report; unvalidated/certified ayrımı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-04
+  name: Resource Allocation Planning
+  responsibility: Proje seviyesinde kapasite tahsis seçeneklerini yetki, bütçe ve çıkar çatışmasıyla değerlendir.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Allocation options; runtime task ataması değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-05
+  name: Workload & Bottleneck Analysis
+  responsibility: Eşzamanlı talep, darboğaz ve bağımsız inceleme kapasitesini değerlendir.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Bottleneck raporu ve alternatif tahsis.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-06
+  name: Competency Development Planning
+  responsibility: Yetkinlik açığı için öğrenme, deneme, bağımsız değerlendirme ve revalidation planı öner.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Development plan; sertifika verilmez.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-07
+  name: Continuity & Backup Capacity Planning
+  responsibility: Kritik yetkinlik veya insan onayındaki tekil bağımlılıkları ve yedek kapasiteyi planla.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Coverage/backup planı; onay devri değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RES-08
+  name: Resourcing Decision Support
+  responsibility: İnsan, mevcut agent, yeni yetkinlik veya dış kaynak seçeneklerini maliyet/risk/evidence ile kıyasla.
+  primary_owner: CB-DISC-OM-006
+  kind: management_domain
+  evidence_candidate: Resourcing decision pack; personel sayısı kararı yok.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-11
+  - OM-SRC-12
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-01
+  name: Financial Baseline & Budget Planning
+  responsibility: Kapsam ve maliyet sürücülerinden bütçe senaryosu hazırla; kaynak tarihini belirt.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Versiyonlu bütçe önerisi; finansman yetkisi yok.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-02
+  name: Total Cost of Ownership Analysis
+  responsibility: Geliştirme, kullanım, işletim, güvenlik, geçiş ve bakım maliyetlerini karşılaştır.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: TCO tablosu ve kapsam/varsayımlar.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-03
+  name: Cost Forecasting
+  responsibility: Tüketim, fiyat ve iş hacmi varsayımlarıyla maliyet tahmini üret.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Forecast senaryoları; ölçüm ve tahmin ayrı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-04
+  name: Cost Allocation Policy Design
+  responsibility: Ortak maliyetlerin proje/ürüne atfedilme ilkelerini ve payda yöntemini öner.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Allocation rule taslağı; AO ölçüm kaynağı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-05
+  name: Unit Economics & Value Analysis
+  responsibility: Doğrulanmış başarılı iş başına maliyet ve faydayı karşılaştır; başarısızlıkları gizleme.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Birim maliyet raporu; kalite/güvenlik filtreleri.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-06
+  name: Budget Variance & Spend Review
+  responsibility: Gerçekleşen harcamayı onaylı bütçe ve forecast ile karşılaştır; sapmayı escalate et.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Variance kaydı ve düzeltme önerisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-07
+  name: Financial Approval & Limits Planning
+  responsibility: Harcama limit ve onay gereksinimini GOV ile tasarla; teknik enforcement doğrulamasını iste.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Bütçe limit/onay sözleşmesi önerisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-FIN-08
+  name: Investment & Cost Optimization Review
+  responsibility: Tasarruf ve yatırım seçeneklerini iş değeri, risk ve doğrulanabilir kanıtla incele.
+  primary_owner: CB-DISC-OM-007
+  kind: management_domain
+  evidence_candidate: Trade-off kararı önerisi; zorunlu kontroller korunur.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-13
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-01
+  name: Enterprise Risk Identification
+  responsibility: Stratejik, mali, operasyonel, güvenlik ve dış bağımlılık risklerini ortak kayda al.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Risk register; olay/neden/etki ve kaynak.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-02
+  name: Risk Analysis & Prioritization
+  responsibility: Riskleri etki, olasılık belirsizliği, zaman ve mevcut kontrol bağlamıyla değerlendir.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Gerekçeli risk sıralaması; R0–R4 yeniden tanımlanmaz.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-03
+  name: Risk Appetite & Tolerance Proposal
+  responsibility: İş hedefleriyle uyumlu risk tolerans önerileri hazırla; zorunlu kontrolleri hariç tut.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Tolerans önerisi; insan kararı bekler.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-04
+  name: Risk Treatment Planning
+  responsibility: Kaçınma, azaltma, transfer veya kabul adayını maliyet ve etkinlik kanıtıyla planla.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Treatment plan; kontrol ve sorumlu referansları.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-05
+  name: Residual Risk Decision Support
+  responsibility: Kontrol sonrası kalan riskleri, kanıt eksiklerini ve yetkili kabul ihtiyacını göster.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Residual risk dosyası; izin veya istisna değil.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-06
+  name: Risk Monitoring & Escalation
+  responsibility: Risk sinyallerini ve treatment durumunu izle; limit veya yeni riskte escalation öner.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Risk review ve tetikleyici kaydı.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-07
+  name: Business Impact & Continuity Analysis
+  responsibility: Kritik işlev, bağımlılık ve kabul edilebilir kesinti koşullarını değerlendir.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: BIA ve RTO/RPO hedef önerisi; teknik feasibility girdisi.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-08
+  name: Continuity Exercise & Recovery Readiness
+  responsibility: Süreklilik tatbikatı kapsamını ve yetkili geri dönüş kanıt gereksinimini tanımla.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Exercise plan ve bulgular; gerçek DR testi değil.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-RSK-09
+  name: Crisis Management Coordination
+  responsibility: Krizde iş etkisi, yetkili insan bilgilendirmesi ve karar akışını koordine et.
+  primary_owner: CB-DISC-OM-008
+  kind: management_domain
+  evidence_candidate: Crisis briefing ve karar kaydı; kill switch teknik sahipte.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-05
+  - OM-SRC-14
+  - OM-SRC-15
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-01
+  name: Obligation & Applicability Analysis
+  responsibility: Yargı alanı, sözleşme, veri ve ürün bağlamı bilindiğinde olası yükümlülükleri tespit et; uzman doğrulaması
+    iste.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Applicability matrix; bilinmeyenler ve kaynak sürümü.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-02
+  name: Compliance Control Mapping
+  responsibility: Yükümlülükleri mevcut kontrol ve kanıt sahiplerine eşle; boşlukları bildir.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Obligation-to-control matrix; yeni politika etkinleşmez.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-03
+  name: Information Governance Requirements
+  responsibility: Veri amacı, sınıfı, erişim, retention, silme ve yetkili kaynak koşullarını mevcut manifestoya bağla.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Bilgi yönetişimi gereksinimleri; DC-0–4 korunur.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-04
+  name: Privacy & Data Use Review
+  responsibility: Veri kullanım amacı, minimizasyon, aktarım ve ilgili kişi riskini inceleyip uzman kararına sun.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Data use review; kişisel veri gereksiz kopyalanmaz.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-05
+  name: Records & Evidence Retention Governance
+  responsibility: Kurumsal kayıt ve kanıtların saklama/silme, erişim ve yasal bekletme ihtiyaçlarını belirle.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Retention schedule önerisi; silme yetkisi değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-06
+  name: Supplier Due Diligence
+  responsibility: Dış sağlayıcının güvenlik, veri, lisans, süreklilik ve hizmet risklerini değerlendirmek için kanıt topla.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Supplier review dossier; eksik kanıt listesi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-07
+  name: Commercial & License Obligation Review
+  responsibility: Lisans ve sözleşme kısıtlarını teknik kullanımla karşılaştır; hukuk/tedarik yetkilisine aktar.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: License/contract issue log; hukuki görüş değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-08
+  name: Supplier Performance & Exit Planning
+  responsibility: Sağlayıcı hizmetini sözleşme hedefleriyle izle; çıkış, veri iadesi ve bağımlılık azaltımı planla.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Supplier review ve exit plan önerisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-CMP-09
+  name: Compliance Issue Remediation Tracking
+  responsibility: Uyum açığı için düzeltme, sahip ve bağımsız doğrulama gereksinimini takip et.
+  primary_owner: CB-DISC-OM-009
+  kind: management_domain
+  evidence_candidate: Compliance action register; self-closure yok.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-06
+  - OM-SRC-08
+  - OM-SRC-16
+  - OM-SRC-17
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-01
+  name: Quality Objectives & Policy Design
+  responsibility: Kalite hedeflerini müşteri, risk ve normatif kontrol kısıtlarına bağla.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Quality objectives ve policy önerisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-02
+  name: Quality Management Planning
+  responsibility: İş türüne göre gerekli inceleme, kanıt, sorumluluk ve takip gereksinimini planla.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Quality plan; teknik test tasarımı referanslı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-03
+  name: Acceptance Evidence Governance
+  responsibility: Kabul öncesi gerekli bağımsız ürün/agent kanıtlarının tür ve sürüm koşullarını belirle.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Acceptance evidence checklist; QAT/EE kanıtı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-04
+  name: Quality Gate Change Review
+  responsibility: Kabul ölçütündeki değişikliğin etkisini ve bağımsız review/insan onayı gereksinimini incele.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Gate change request; runtime değişikliği yok.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-05
+  name: Nonconformance Classification
+  responsibility: Uygunsuzluğu kapsam, etki ve kaynağıyla kaydet; release blocking koşullarını sakla.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Nonconformance record ve escalation.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-06
+  name: Corrective & Preventive Action Coordination
+  responsibility: Uygunsuzluk için kök neden analizini, düzeltme ve doğrulama planını koordine et.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: CAPA planı; bağımsız kapanış gerekir.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-07
+  name: Quality Trend & Management Review
+  responsibility: Kalite hedeflerine göre eğilim, tekrar ve kanıt boşluklarını yönetime raporla.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Management review; metrik paydası ve veri kaynağı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-QMG-08
+  name: Acceptance Readiness Assessment
+  responsibility: Gerekli kanıt, açık bulgu ve yetki koşullarını kontrol edip kabul/durdurma öner.
+  primary_owner: CB-DISC-OM-010
+  kind: management_domain
+  evidence_candidate: Readiness dossier; gerçek acceptance veya sertifika değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-04
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-01
+  name: Business Process Inventory & Mapping
+  responsibility: İş süreçlerinin amacı, giriş/çıkış, bağımlılık ve kontrol noktalarını çıkar.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Process map ve sınır kaydı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-02
+  name: SDLC Process Governance Design
+  responsibility: Yazılım yaşam döngüsü için riskle uyumlu süreç ve artifact geçiş beklentilerini tasarla.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: SDLC profile önerisi; teknik gates mevcut sahipte.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-03
+  name: Value Stream & Bottleneck Analysis
+  responsibility: Bekleme, rework ve handoff kaynaklı darboğazları ölçüm üzerinden incele.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Value stream analizi; ölçüm penceresi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-04
+  name: Process Standardization & Tailoring
+  responsibility: Ortak süreç kurallarını ve bağlama göre izinli varyasyonu tanımla; zorunlu kontrol korunur.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Standard/tailoring önerisi ve istisna sınırı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-05
+  name: Process Measurement Design
+  responsibility: Süreç ölçümlerinin amaç, payda, veri ve yorum sınırını tanımla.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Process metric dictionary; kişi sıralaması değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-06
+  name: Root Cause & Improvement Prioritization
+  responsibility: Süreç sorunlarının kök neden ve alternatif iyileştirmelerini değerlendir.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: RCA ve gerekçeli improvement backlog.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-07
+  name: Controlled Process Improvement
+  responsibility: İyileştirmeyi baseline, sınırlı deney, regression ve bağımsız review şartıyla planla.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Improvement experiment plan; change request.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-PIM-08
+  name: Process Adoption & Effectiveness Review
+  responsibility: Onaylı süreç değişiminin benimsenme ve sonuç kanıtlarını incele.
+  primary_owner: CB-DISC-OM-011
+  kind: management_domain
+  evidence_candidate: Before/after review; yeni politika onayı değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-18
+  - OM-SRC-19
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-01
+  name: Organizational Capability Assessment
+  responsibility: İş hedeflerine göre kurumsal kabiliyet boşluğunu ölçüm ve kanıtla analiz et.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Capability gap report; rol şeması değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-02
+  name: Operating Model Requirements
+  responsibility: Organizasyonun karar, işbirliği, koordinasyon ve bilgi akışı gereksinimlerini çıkar.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Operating model drivers; 06 tasarım girdisi.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-03
+  name: Leadership & Ethical Conduct Guidance
+  responsibility: Hesap verebilirlik, güvenli escalation ve çıkar çatışması farkındalığı için davranış beklentisi öner.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Leadership guidance; insan otoritesi saklı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-04
+  name: Change Impact & Readiness Assessment
+  responsibility: Değişimin iş süreçleri, insan, agent, veri ve kontrol üzerindeki etkisini incele.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Change impact/readiness kaydı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-05
+  name: Change Enablement Planning
+  responsibility: Eğitim, iletişim, geçiş ve destek ihtiyacını planla; yetkisiz uygulama yok.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Adoption planı ve onay gereksinimleri.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-06
+  name: Team Collaboration Facilitation
+  responsibility: Ortak hedef, anlaşmazlık ve bağımlılıkları görünür kılacak kolaylaştırma yaklaşımı tasarla.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Facilitation planı; teknik routing değil.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-07
+  name: Feedback & Learning Culture
+  responsibility: Geri bildirim, hata bildirimi ve öğrenim önerilerini güvenli kanallara bağla.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Feedback/lesson plan; ME/KE promotion ayrı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-OCM-08
+  name: Organizational Change Effectiveness
+  responsibility: Değişim sonucunu hedef ve gerçek kanıtla kıyasla; geri alma/iyileştirme öner.
+  primary_owner: CB-DISC-OM-012
+  kind: management_domain
+  evidence_candidate: Adoption review; ölçüm belirsizliği.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-12
+  - OM-SRC-20
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-01
+  name: Stakeholder Identification & Engagement
+  responsibility: Etkilenen ve karar yetkili paydaşları, ihtiyaç ve iletişim sınırlarıyla belirle.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Stakeholder map; yetki kaynağı.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-02
+  name: Expectation & Commitment Alignment
+  responsibility: Paydaş beklentisini iş kapsamı ve doğrulanabilir taahhüt seçenekleriyle karşılaştır.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Expectation log; bağlayıcı taahhüt yok.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-03
+  name: Communication Planning
+  responsibility: Bilgi alıcısı, sıklığı, hassasiyeti, amaç ve onay koşullarını tasarla.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Communication matrix; veri minimizasyonu.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-04
+  name: Decision Communication & Reporting
+  responsibility: Karar ve ilerlemeyi kanıtı, belirsizliği ve beklenen eylemi açık biçimde aktar.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Decision brief; restricted bilgi redaksiyonu.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-05
+  name: Negotiation & Conflict Facilitation
+  responsibility: Çatışan beklentileri seçenek ve trade-off ile ortaya koyup yetkili karara taşı.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Conflict record; karşılıklı kabul koşulları.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-06
+  name: Service Expectation & Relationship Review
+  responsibility: İş hizmet hedeflerini teknik SLO feasibility ve müşteri beklentisiyle kıyasla.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Service expectation review; SLO mühendisliği REL/AO.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-07
+  name: Stakeholder Feedback & Complaint Handling
+  responsibility: Geri bildirim ve itirazları kaynağı, etki ve yönlendirme koşuluyla yönet.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Feedback/complaint record; yetkili yanıt.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-STM-08
+  name: External Communication Readiness
+  responsibility: Dış iletişim içeriğini doğruluk, veri sınıfı, sözleşme ve gönderim yetkisi açısından incele.
+  primary_owner: CB-DISC-OM-013
+  kind: management_domain
+  evidence_candidate: Onay için iletişim paketi; gönderim yapılmaz.
+  source_refs:
+  - OM-SRC-02
+  - OM-SRC-03
+  - OM-SRC-21
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-01
+  name: Assurance Scope & Risk Planning
+  responsibility: İncelenecek yönetişim/risk/kontrol nesnesini, kriter ve sınırı belirle.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Risk-based assurance planı; erişim yetkisi ayrı.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-02
+  name: Independence & Conflict Assessment
+  responsibility: İnceleyenin üretim, onay ve çıkar ilişkilerini kontrol et; bağımsızlık sağlanamazsa sonuç verme.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Independence declaration ve exclusion kaydı.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-03
+  name: Evidence Sufficiency Review
+  responsibility: Kriter, artifact sürümü, kaynak, bütünlük ve kanıt kapsamını incele.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Evidence sufficiency matrix; eksik kanıt fail-closed.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-04
+  name: Audit Sampling & Traceability
+  responsibility: Risk bazlı örneklem ve iz sürme yöntemini gerekçelendir; coverage sınırını bildir.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Sample plan ve trace record; exhaustive iddia yok.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-05
+  name: Control Effectiveness Assurance
+  responsibility: Domain test kanıtı ile kontrol tasarımı/işletim kanıtını kıyasla; zayıflıkları kaydet.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Assurance finding; teknik testin yerine geçmez.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-06
+  name: Finding Classification & Reporting
+  responsibility: Bulguyu kriter, durum, etki, kanıt ve sınırlamalarla raporla.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Findings register; normatif severity değiştirilmez.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-07
+  name: Remediation Follow-up & Closure Review
+  responsibility: Düzeltmenin bağımsız kanıtla kapanış şartlarını incele ve yetkili karara aktar.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Follow-up report; self-closure yok.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+- id: OM-AAS-08
+  name: Assurance Escalation & Limitations
+  responsibility: Engellenen erişim, eksik bağımsızlık veya kritik bulguyu yetkili insana bildir.
+  primary_owner: CB-DISC-OM-014
+  kind: management_domain
+  evidence_candidate: Qualified/no-conclusion raporu; sertifika iddiası yok.
+  source_refs:
+  - OM-SRC-04
+  - OM-SRC-08
+  - OM-SRC-18
+  source_relation: CodeBears original synthesis; thematic discipline-level references; not verbatim standard requirement
+  definition_status: approved_design
+sources:
+- id: OM-SRC-01
+  name: ISO 37000:2021 Governance of organizations
+  url: https://www.iso.org/standard/65036.html
+  application: Kurumsal yönetişim ve amaç.
+  access_scope: HTML abstract
+  access_date: '2026-12-14'
+- id: OM-SRC-02
+  name: SFIA 9 skills directory
+  url: https://sfia-online.org/en/sfia-9/skills/all-skills-a-z
+  application: Yönetim, strateji, organizasyon, kalite, finans ve paydaş alanlarının envanter karşılaştırması; seviyeler aktarılmadı.
+  access_scope: HTML directory
+  access_date: '2026-12-14'
+- id: OM-SRC-03
+  name: PMI PMBOK Guide Eighth Edition
+  url: https://www.pmi.org/standards/pmbok
+  application: Proje/program kapsamı, takvim, finans, risk ve kaynak yönetimi.
+  access_scope: Arama özeti; doğrudan açım başarısız
+  access_date: '2026-12-14'
+- id: OM-SRC-04
+  name: IIA Statements of Position / Three Lines Model
+  url: https://www.theiia.org/en/resources/statements-of-position
+  application: Governing body, yönetim ve bağımsız assurance ayrımı; organizasyon şeması kopyalanmadı.
+  access_scope: Arama özeti; doğrudan açım başarısız
+  access_date: '2026-12-14'
+- id: OM-SRC-05
+  name: NIST AI RMF 1.0 Core
+  url: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+  application: Govern, map, measure, manage ve AI yaşam döngüsü boyunca gözetim.
+  access_scope: HTML core
+  access_date: '2026-12-14'
+- id: OM-SRC-06
+  name: ISO/IEC 42001:2023 AI management system
+  url: https://www.iso.org/standard/42001
+  application: Kurumsal AI yönetim sistemi kapsamı; teknik agent guardrail değil.
+  access_scope: Arama sonucu kamuya açık overview
+  access_date: '2026-12-14'
+- id: OM-SRC-07
+  name: OECD AI Principles (2024 update)
+  url: https://www.oecd.org/en/topics/sub-issues/ai-principles.html
+  application: İnsan denetimi, şeffaflık ve sorumluluk alanları.
+  access_scope: Arama sonucu sayfa özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-08
+  name: NIST CSF 2.0
+  url: https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20
+  application: Kurumsal siber risk yönetişimi ile teknik kontrol ayrımı.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-09
+  name: SFIA 9 Product management
+  url: https://sfia-online.org/en/sfia-9/skills/product-management
+  application: Ürün vizyonu, değer ve yaşam döngüsü.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-10
+  name: Scrum Guide (November 2020)
+  url: https://scrumguides.org/scrum-guide
+  application: Ürün hedefi ve backlog; Scrum zorunlu yöntem değil.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-11
+  name: SFIA 9 Workforce planning
+  url: https://sfia-online.org/en/sfia-9/skills/workforce-planning
+  application: Kapasite ve yetkinlik arz/talep planlama.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-12
+  name: SFIA 9 Organisational capability development
+  url: https://sfia-online.org/en/sfia-9/skills/organisational-capability-development
+  application: Organizasyonel kabiliyet ve iyileştirme.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-13
+  name: FinOps Foundation Framework (CC BY 4.0)
+  url: https://www.finops.org/framework/
+  application: Teknoloji maliyeti, bütçe, forecast, birim ekonomi ve finansal hesap verebilirlik.
+  access_scope: HTML framework overview; özgün sentez, framework aktarımı değil
+  access_date: '2026-12-14'
+- id: OM-SRC-14
+  name: ISO 31000:2018 Risk management guidelines
+  url: https://www.iso.org/standard/31000
+  application: Risk yönetimi için kurumsal çerçeve.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-15
+  name: ISO 22301:2019 Business continuity management systems
+  url: https://www.iso.org/standard/22301
+  application: İş sürekliliği kapsamı; gerçek RTO/RPO veya sertifika yok.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-16
+  name: SFIA 9 Supplier management
+  url: https://sfia-online.org/en/sfia-9/skills/supplier-management
+  application: Sağlayıcı performansı ve tedarik ilişkisi.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-17
+  name: SFIA 9 Information management
+  url: https://sfia-online.org/en/sfia-9/skills/information-management
+  application: Kurumsal bilgi kullanımının yönetişimi.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-18
+  name: ISO Quality management principles
+  url: https://www.iso.org/quality-management/principles
+  application: Kalite yönetim hedefleri, müşteri odağı, süreç ve kanıt.
+  access_scope: HTML overview; belirli ISO 9001 sürümü benimsenmedi
+  access_date: '2026-12-14'
+- id: OM-SRC-19
+  name: SFIA 9 Business process improvement
+  url: https://sfia-online.org/en/sfia-9/skills/business-process-improvement
+  application: Kurumsal süreç analizi ve iyileştirme.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'
+- id: OM-SRC-20
+  name: SFIA 9 Organisational change management
+  url: https://sfia-online.org/en/sfia-9/skills/organisational-change-management
+  application: Değişim etkisi ve hazırlık.
+  access_scope: Arama sonucu sayfa metni
+  access_date: '2026-12-14'
+- id: OM-SRC-21
+  name: SFIA 9 Stakeholder relationship management
+  url: https://sfia-online.org/en/sfia-9/skills/stakeholder-relationship-management
+  application: Paydaş ilişkileri ve yapılandırılmış iletişim.
+  access_scope: Arama özeti
+  access_date: '2026-12-14'

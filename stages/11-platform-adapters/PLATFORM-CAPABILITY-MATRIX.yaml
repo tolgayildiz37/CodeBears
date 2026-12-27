@@ -1,0 +1,293 @@
+{
+  "id": "CB-PLATFORM-MATRIX-11",
+  "status": "APPROVED_DESIGN_WITH_OPEN_RISKS",
+  "researched_on": "2026-12-27",
+  "runtime_conformance": "NOT_RUN",
+  "documentary_status_semantics": {
+    "DOCUMENTED": "Belirtilen özellik dokümanda var; uygunluk kanıtı değildir.",
+    "CONDITIONAL": "Yüzey, konfigürasyon veya sınırlara bağlı.",
+    "NOT_ESTABLISHED": "Bu araştırmada kanıtlanmadı; destek yokluğu iddiası değildir."
+  },
+  "platforms": [
+    {
+      "id": "codex",
+      "mode": "Codex CLI, local",
+      "version": "UNPINNED",
+      "installed_version": "NOT_CHECKED",
+      "actual_configuration": "NOT_TESTED",
+      "conformance": "NOT_RUN",
+      "features": [
+        {
+          "id": "instruction",
+          "documentary_status": "DOCUMENTED",
+          "finding": "AGENTS.md global ve proje kapsamlarında yüklenir; uygulama izinleri ayrıca zorlamalıdır.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "skill",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Skill biçimi/kurulumu ve seçili sürüm bu ortamda doğrulanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "agent_delegation",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Bağımsız principal ve alt ajan yetki daralması kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "tool_mcp",
+          "documentary_status": "DOCUMENTED",
+          "finding": "CLI ve IDE uzantısında MCP bağlantısı belgelenmiştir; spesifik sunucu doğrulanmadı.",
+          "source": "https://developers.openai.com/learn/docs-mcp"
+        },
+        {
+          "id": "permission_isolation",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Seçili ortamda kontrol ve bypass direnci kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "network_egress",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Tüm süreçler için dış ağ sınırı kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "identity_independent_review",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Bağımsız kimlik ve review kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "state_cas",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Ortak durum için atomik CAS kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "unknown_outcome",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Yan etki uzlaştırma garantisi kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        },
+        {
+          "id": "audit_telemetry",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Kurcalamaya dayanıklı denetim kaydı kanıtlanmadı.",
+          "source": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide"
+        }
+      ]
+    },
+    {
+      "id": "claude_code",
+      "mode": "Claude Code CLI, local",
+      "version": "UNPINNED",
+      "installed_version": "NOT_CHECKED",
+      "actual_configuration": "NOT_TESTED",
+      "conformance": "NOT_RUN",
+      "features": [
+        {
+          "id": "instruction",
+          "documentary_status": "DOCUMENTED",
+          "finding": "CLAUDE.md proje yönergeleri; kapsam ve çakışmalar kontrol edilmeli.",
+          "source": "https://code.claude.com/docs/en/how-claude-code-works"
+        },
+        {
+          "id": "skill",
+          "documentary_status": "DOCUMENTED",
+          "finding": "Skill uzantıları desteklenir; CodeBears paketleri kurulmuş değildir.",
+          "source": "https://code.claude.com/docs/en/how-claude-code-works"
+        },
+        {
+          "id": "agent_delegation",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Alt ajan izin modu ana oturum modundan etkilenebilir; bağımsızlık kanıtlanmadı.",
+          "source": "https://code.claude.com/docs/en/sub-agents"
+        },
+        {
+          "id": "tool_mcp",
+          "documentary_status": "DOCUMENTED",
+          "finding": "MCP sunucuları alt ajan kapsamına bağlanabilir; trust/managed config koşulludur.",
+          "source": "https://code.claude.com/docs/en/sub-agents"
+        },
+        {
+          "id": "permission_isolation",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Bash sandbox varsayılan kapalıdır ve belge tek başına güvenlik sınırı saymaz.",
+          "source": "https://code.claude.com/docs/en/sandboxing"
+        },
+        {
+          "id": "network_egress",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Tüm süreçlerde zorunlu egress kontrolü kanıtlanmadı.",
+          "source": "https://code.claude.com/docs/en/sandboxing"
+        },
+        {
+          "id": "identity_independent_review",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Ayrı alt oturum bağımsız principal kanıtı değildir.",
+          "source": "https://code.claude.com/docs/en/sub-agents"
+        },
+        {
+          "id": "state_cas",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "CAS ve kalıcı güvenilir state kanıtlanmadı.",
+          "source": "https://code.claude.com/docs/en/how-claude-code-works"
+        },
+        {
+          "id": "unknown_outcome",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Yan etki uzlaştırma garantisi kanıtlanmadı.",
+          "source": "https://code.claude.com/docs/en/how-claude-code-works"
+        },
+        {
+          "id": "audit_telemetry",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Korumalı audit kanıtlanmadı.",
+          "source": "https://code.claude.com/docs/en/how-claude-code-works"
+        }
+      ]
+    },
+    {
+      "id": "opencode",
+      "mode": "OpenCode V2 Core, local",
+      "version": "V2 documentation; patch UNPINNED",
+      "installed_version": "NOT_CHECKED",
+      "actual_configuration": "NOT_TESTED",
+      "conformance": "NOT_RUN",
+      "features": [
+        {
+          "id": "instruction",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Ajan yapılandırması belgelidir; talimat hiyerarşisi uygulamada doğrulanmalı.",
+          "source": "https://opencode.ai/docs/agents/"
+        },
+        {
+          "id": "skill",
+          "documentary_status": "CONDITIONAL",
+          "finding": "V2 skill izin eylemi vardır; CodeBears skill kurulumu doğrulanmadı.",
+          "source": "https://opencode.ai/docs/permissions/"
+        },
+        {
+          "id": "agent_delegation",
+          "documentary_status": "DOCUMENTED",
+          "finding": "Alt ajan kendi izinleriyle çalışır; ebeveynin alt kümesi otomatik değildir.",
+          "source": "https://opencode.ai/docs/agents/"
+        },
+        {
+          "id": "tool_mcp",
+          "documentary_status": "CONDITIONAL",
+          "finding": "MCP araçları için izin eylemleri belgeli; sunucu kapsamı test edilmedi.",
+          "source": "https://opencode.ai/docs/permissions/"
+        },
+        {
+          "id": "permission_isolation",
+          "documentary_status": "CONDITIONAL",
+          "finding": "V2 varsayılan external_directory erişimi izinlidir; açık ask/deny gerekir.",
+          "source": "https://opencode.ai/docs/permissions/"
+        },
+        {
+          "id": "network_egress",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Tüm süreçleri kapsayan egress izolasyonu kanıtlanmadı.",
+          "source": "https://opencode.ai/docs/permissions/"
+        },
+        {
+          "id": "identity_independent_review",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Alt oturum ayrı reviewer principal kanıtı değildir.",
+          "source": "https://opencode.ai/docs/agents/"
+        },
+        {
+          "id": "state_cas",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Atomik CAS kanıtlanmadı.",
+          "source": "https://opencode.ai/docs/agents/"
+        },
+        {
+          "id": "unknown_outcome",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Yan etki uzlaştırma garantisi kanıtlanmadı.",
+          "source": "https://opencode.ai/docs/agents/"
+        },
+        {
+          "id": "audit_telemetry",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Korumalı audit kanıtlanmadı.",
+          "source": "https://opencode.ai/docs/permissions/"
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "mode": "GitHub Copilot coding agent, GitHub cloud",
+      "version": "UNPINNED service",
+      "installed_version": "NOT_CHECKED",
+      "actual_configuration": "NOT_TESTED",
+      "conformance": "NOT_RUN",
+      "features": [
+        {
+          "id": "instruction",
+          "documentary_status": "DOCUMENTED",
+          "finding": "Repo talimatları ve custom agent belgeli; yüzeye göre kapsam değişir.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "skill",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Agent skills GitHub.com için belgeli; paket ve koşullar doğrulanmadı.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "agent_delegation",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Matriste GitHub.com subagents destekli görünmez; başka yüzeyden devşirilmez.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "tool_mcp",
+          "documentary_status": "DOCUMENTED",
+          "finding": "Cloud repository MCP ayarları belgeli; sunucuya erişim ayrıca incelenir.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "permission_isolation",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Cloud firewall koşullu ve süreç kapsamı sınırlıdır.",
+          "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall"
+        },
+        {
+          "id": "network_egress",
+          "documentary_status": "CONDITIONAL",
+          "finding": "Diğer MCP sunucuları ve setup süreçleri doğrudan firewall kapsamı dışında kalır.",
+          "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall"
+        },
+        {
+          "id": "identity_independent_review",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Bağımsız reviewer principal ve yetki kanıtlanmadı.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "state_cas",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "CodeBears state CAS kanıtlanmadı.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "unknown_outcome",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "Yan etki uzlaştırma garantisi kanıtlanmadı.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        },
+        {
+          "id": "audit_telemetry",
+          "documentary_status": "NOT_ESTABLISHED",
+          "finding": "CodeBears audit bütünlüğü kanıtlanmadı.",
+          "source": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet"
+        }
+      ]
+    }
+  ]
+}
