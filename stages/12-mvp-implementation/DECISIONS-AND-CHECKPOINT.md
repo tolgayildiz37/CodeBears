@@ -1,6 +1,6 @@
 # 12 — Başlangıç kararları ve checkpoint
 
-Kullanıcı son planı onayladı ve 12'yi başlatmayı istedi. Pilot önerisi: ayrı sentetik Git reposu `D:\Projects\CodeBears-Pilot`; örnek küçük fonksiyon ve test. Sentetik Git reposu oluşturuldu; temel Node testi PASS. Henüz commit veya uzak repo yok, gerçek agent pilotu çalıştırılmadı. Codex host + Codex/OpenCode adaptörleri adaydır; komutlar sistemde bulundu, erişim/hesap/gerçek güvenlik çalışması doğrulanmadı. Onay olmadan gerçek hesap veya ağ kullanılmaz.
+Kullanıcı son planı onayladı ve 12'yi başlatmayı istedi. Pilot: ayrı sentetik Git reposu `D:\Projects\CodeBears-Pilot`; örnek küçük fonksiyon ve test. Sentetik Git reposu oluşturuldu; temel Node testi PASS ve yerel baseline commit var. Uzak repo yok, gerçek agent pilotu çalıştırılmadı. Codex host + Codex/OpenCode adaptörleri adaydır; komutlar sistemde bulundu, erişim/hesap/gerçek güvenlik çalışması doğrulanmadı. Onay olmadan gerçek hesap veya ağ kullanılmaz.
 
 Kullanıcı açıkça ücretsiz/fixture ile başlamayı ve ücretli çağrı öncesi sorulmasını istedi. Ücretli model/API çağrıları kapalı. Kullanıcı independent reviewer sorusuna açıklama istedi; ayrı gerçek principal ataması henüz yok ve nihai pilot ACCEPTED bloklu. Proje sahibi nihai kullanıcıdır.
 
@@ -10,7 +10,7 @@ Bilinen sapma: Başlangıç kodu JavaScript ES modules, TypeScript ve derleyici 
 
 Sonraki adım: seçilen pilot ve sandbox sınırını test edin; TypeScript projesi kurun; versiyonlu job/scope/acceptance ve guard modelini tasarlayıp test edin; agent adaptörlerini yalnız koşullu offline contract ile ekleyin; gerçek çağrılar ve bağımsız review için kullanıcı yetkisini bekleyin. `ACCEPTED` gibi güvenlik hassas geçişler henüz ürün CLI'ında yoktur.
 
-Pilot repo ilk CLI dilimindeki `add-project` ile ayrı test çalışma alanına başarıyla kaydedildi. Git repo ilk commit içermediğinden Git worktree pilotu için kullanıcı yetkili baseline commit ve gerçek izolasyon gerekir; henüz çalıştırılmadı.
+Pilot repo ilk CLI dilimindeki `add-project` ile ayrı test çalışma alanına başarıyla kaydedildi. Sonraki adımda sentetik baseline commit ve checkout yapılmamış worktree oluşturuldu; gerçek izolasyon henüz doğrulanmadı.
 
 ## TypeScript ve roadmap devamı
 
@@ -26,6 +26,6 @@ TypeScript paketi `npm pack` ile oluşturulup ayrı bir test dizinine çevrimdı
 
 Windows OpenSSH ve ssh-agent yetkili oturumda GitHub kimlik doğrulamasını sağladı; Git'e Windows OpenSSH açıkça seçilerek `main` dalına commit'ler push edildi. Önceki hata, farklı SSH istemcisi ve kısıtlı oturumun agent erişiminden kaynaklandı; kullanıcının anahtarı eksik değildi.
 
-`prepare-worktree` komutu DRAFT iş ve HEAD commit'i olan Git deposu için CodeBears workspace altında `--no-checkout` worktree oluşturur; çağrı öncesi SQLite kaydı CREATING olur, belirsiz sonuç UNKNOWN kabul edilir ve iş başına ikinci kayıt reddedilir. Bu checkout yapılmamış worktree'dir; kaynak içermez, sandbox değildir ve ajan çalıştırmaz. Silme, cleanup, güvenli checkout, yetkilendirilmiş otomasyon ve recovery henüz uygulanmadı. Sentetik pilotun HEAD commit'i henüz yoktur; test fixture kendi geçici reposunda çalıştı.
+`prepare-worktree` komutu DRAFT iş ve HEAD commit'i olan Git deposu için CodeBears workspace altında `--no-checkout` worktree oluşturur; çağrı öncesi SQLite kaydı CREATING olur, belirsiz sonuç UNKNOWN kabul edilir ve iş başına ikinci kayıt reddedilir. Bu checkout yapılmamış worktree'dir; kaynak içermez, sandbox değildir ve ajan çalıştırmaz. Silme, cleanup, güvenli checkout, yetkilendirilmiş otomasyon ve recovery henüz uygulanmadı. Sentetik pilot için yerel `4fc1c8c` başlangıç commit'i oluşturuldu; ayrı workspace'te bu commit'e bağlı checkout yapılmamış gerçek worktree hazırlığı agent/model çalıştırmadan doğrulandı.
 
 Codex/OpenCode argüman önizlemesi belgelenen CLI komutlarının çalıştırılmayan temsili kaydıdır. Kurulu Codex CLI 0.180.0 ve OpenCode 2.6.7 sürümleri kontrol edildi; gerçek agent çağrısı ve conformance yapılmadı. SQLite fixture review defteri iki turu ve beş tekil High/Critical uyarısını test eder; gerçek reviewer kimliği, gerçek review, insan onayı veya acceptance kanıtı değildir. Ücretli çağrı kapalı kalır.

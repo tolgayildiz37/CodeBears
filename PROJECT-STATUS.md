@@ -30,7 +30,7 @@ Kullanıcı 5 farklı doğrulanmış High/Critical bulguda uyarı/devam önerisi
 
 Kullanıcı son planı onaylayıp 12 uygulamasını başlattı; ücretsiz/fixture ile ilerlenmesini ve ücretli çağrı öncesinde sorulmasını istedi. Bağımsız reviewer kimliği açık. İlk yerel kaynak ve doğrulamalar [12 checkpoint](stages/12-mvp-implementation/README.md) altındadır; MVP ve 13 tamamlanmadı.
 
-Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi geçti ve ürün CLI kaydı doğrulandı. Pilotta commit veya uzak repo yok; gerçek agent yürütümü ve bağımsız review yapılmadı.
+Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi geçti ve ürün CLI kaydı doğrulandı. Pilotta yerel baseline commit ve checkout yapılmamış worktree vardır; uzak repo, gerçek agent yürütümü ve bağımsız review yoktur.
 
 12 kapsamında TypeScript strict derleme, npm lockfile, Docker test ortamı, kalıcı aşama rotaları, bloklu adapter portu ve revision kontrollü taslak spec eklendi. Bunlar gerçek agent yürütme veya bağımsız review sağlamaz. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
 
