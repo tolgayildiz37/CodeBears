@@ -17,6 +17,7 @@ import { previewCliAdapter } from '../dist/cli-adapters.mjs';
 import { evaluateIndependentReview, UnconfiguredIdentityAuthority } from '../dist/review-guard.mjs';
 import { isolatedCheckout } from '../dist/isolated-checkout.mjs';
 import { probePlatform } from '../dist/platform-probe.mjs';
+import { CliRuntimeAdapter } from '../dist/runtime-adapters.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
@@ -93,4 +94,13 @@ test('independent review requires trusted identity, distinct principals and curr
  assert.equal((await evaluateIndependentReview({...e,round:3},fixture)).status,'BLOCKED');
  assert.equal((await evaluateIndependentReview(e,{verify:async()=>{throw Error('offline');}})).status,'BLOCKED');
  const r=await evaluateIndependentReview(e,fixture);assert.equal(r.status,'REVIEW_PRECONDITIONS_PASSED');assert.equal(r.acceptanceGranted,false);
+});
+test('real CLI adapters fail closed and process fixture terminal events without granting review',async()=>{
+ let calls=0;const runner={run:async(runtime)=>{calls++;return {exitCode:0,stdout:JSON.stringify({type:runtime==='codex'?'turn.completed':'step_finish'})};}};
+ const req={jobId:'1',stage:'review',principalRef:'p',policyVersion:'1',workspace:'fixture',contextFile:'spec.md',prompt:'fixture'};
+ assert.equal((await new CliRuntimeAdapter('codex',runner).execute(req)).status,'BLOCKED');assert.equal(calls,0);
+ const authority={authorize:async()=>true};
+ for(const runtime of ['codex','opencode']) {const r=await new CliRuntimeAdapter(runtime,runner,authority).execute(req);assert.equal(r.status,'PROCESS_COMPLETED_UNVERIFIED');assert.equal(r.reviewVerified,false);}
+ const failed={run:async()=>({exitCode:0,stdout:'{"type":"turn.failed"}\n{"type":"turn.completed"}'})};
+ assert.equal((await new CliRuntimeAdapter('codex',failed,authority).execute(req)).status,'UNKNOWN');
 });

@@ -2,10 +2,10 @@
 
 | Aşama | Durum | Kaynak |
 |---|---|---|
-| 01 AI Engineering Discipline Catalog | Tamamlandı; başlangıç baseline | [01 baseline](catalogs/baseline/01-ai-engineering/) |
-| 02 AI Engineering Consolidation | Onaylı v1.0 | [02](catalogs/approved/02-ai-engineering/) |
-| 03 Software Engineering Catalog | Onaylı v1.0 | [03](catalogs/approved/03-software-engineering/) |
-| 04 Organizational & Management Catalog | Onaylı v1.0 | [04](catalogs/approved/04-organizational-management/) |
+| 01 AI Engineering Discipline Catalog | Tamamlandı; başlangıç baseline | [01 aşama](stages/01-ai-engineering/README.md) |
+| 02 AI Engineering Consolidation | Onaylı v1.0 | [02 aşama](stages/02-ai-engineering-consolidation/README.md) |
+| 03 Software Engineering Catalog | Onaylı v1.0 | [03 aşama](stages/03-software-engineering/README.md) |
+| 04 Organizational & Management Catalog | Onaylı v1.0 | [04 aşama](stages/04-organizational-management/README.md) |
 | 05 Competency Framework & Matrix | Kullanıcı onaylı tasarım; açık riskler sürüyor | [05 kabul](stages/05-competency-framework/ACCEPTANCE.md) |
 | 06 Organizational Design | Kullanıcı onaylı tasarım; açık riskler sürüyor | [06 kabul](stages/06-organizational-design/ACCEPTANCE.md) |
 | 07 Role & Responsibility Design | Kullanıcı onaylı tasarım; açık riskler sürüyor | [07 kabul](stages/07-role-responsibility/ACCEPTANCE.md) |
@@ -37,3 +37,5 @@ Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi ge�
 12 için checkout yapılmamış Git worktree hazırlığı ve iki turlu fixture review defteri eklendi; gerçek izolasyon, model çağrısı ve bağımsız review henüz yok. GitHub push Windows OpenSSH ile gerçekleştirildi; ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
 
 Sentetik pilot için ağsız kısıtlı Docker içinde ayrı snapshot checkout, güvenilir kimlik otoritesi yoksa reddeden review guard ve iki CLI için süreç fixture'ları test edildi. Gerçek agent sandbox konformansı, gerçek platform adaptör çalıştırması ve bağımsız review henüz tamamlanmadı.
+
+01–04 aşama girişleri onaylı katalogları kopyalamadan kaynak bağlantıları ve SHA-256 manifestleriyle eklendi. Bağlı Git worktree'nin Docker içinde checkout edilmesi sentetik fixture ile test edildi; gerçek agent sandbox uygunluğu henüz doğrulanmadı.

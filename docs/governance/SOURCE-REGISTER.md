@@ -19,3 +19,5 @@ Orijinal paketlerin SHA-256 değerleri ve indirme/kontrol geçmişi [eski kaynak
 09 kaynakları ve standart referansları [09 karar/risk kaydında](../../stages/09-skill-tool-library/DECISIONS-AND-RISKS.md) izlenir; skill ve tool adayları çalışan kaynak veya erişim izni değildir.
 
 11 platform belgesel kaynakları ve koşullu yetenekleri [11 aşamasında](../../stages/11-platform-adapters/PLATFORM-RESEARCH.md) izlenir. 10 workflow kaynak hashleri, durum modeli ve açık riskleri [10 aşamasında](../../stages/10-workflow-collaboration/README.md) izlenir.
+
+01–04 için aşama girişleri [01](../../stages/01-ai-engineering/README.md), [02](../../stages/02-ai-engineering-consolidation/README.md), [03](../../stages/03-software-engineering/README.md) ve [04](../../stages/04-organizational-management/README.md) altında bulunur. Bu girişler mevcut yetkili katalog ve ZIP'lere bağlanır; onaylı kaynakların başka kopyası değildir.

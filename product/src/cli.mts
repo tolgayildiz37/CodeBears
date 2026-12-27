@@ -14,18 +14,19 @@ import { recordFixtureReview } from './fixture-review.mjs';
 import { isolatedCheckout } from './isolated-checkout.mjs';
 import { runFixtureAdapter } from './fixture-adapter-runner.mjs';
 import { probePlatform } from './platform-probe.mjs';
+import { checkoutLinkedWorktree } from './linked-checkout.mjs';
 import type { Runtime } from './config.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
-Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|adapter-probe <runtime> <image-id>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|fixture-review <id> <artifact-sha256> <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
+Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|adapter-probe <runtime> <image-id>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-linked <id> <image-id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|fixture-review <id> <artifact-sha256> <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
 Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
 try {
  let home=join(homedir(),'.codebears');
  if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','set-route','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','prepare-worktree','checkout-snapshot','adapter-fixture','fixture-review','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','set-route','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','prepare-worktree','checkout-linked','checkout-snapshot','adapter-fixture','fixture-review','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  const db=openStore(home); let result;
  switch(cmd) {
    case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
@@ -43,6 +44,7 @@ try {
    case 'handoff': if(!rest[0]) throw new Error('İş ID gerekli'); result=draftHandoff(db,rest[0],readConfig(home));break;
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
    case 'checkout-snapshot': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=isolatedCheckout(db,home,rest[0],rest[1]);break;
+   case 'checkout-linked': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=checkoutLinkedWorktree(db,home,rest[0],rest[1]);break;
    case 'adapter-fixture': if(!rest[0] || !rest[1] || !rest[2]) throw new Error('İş ID, runtime ve image ID gerekli'); result=runFixtureAdapter(db,home,rest[0],rest[1],rest[2]);break;
    case 'fixture-review': if(!rest[0] || !rest[1] || !rest[2]) throw new Error('İş ID, artifact hash ve JSON dosyası gerekli'); result=recordFixtureReview(db,rest[0],rest[1],JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'cancel-draft': if(!/^\d+$/.test(rest[1]??'')) throw new Error('Sayısal revision gerekli'); result=cancelDraft(db,rest[0],Number(rest[1]));break;
