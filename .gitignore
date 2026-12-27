@@ -1,5 +1,6 @@
 product/node_modules/
 product/dist/
+/ts-package-check/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

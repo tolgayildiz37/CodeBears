@@ -19,3 +19,5 @@ Kullanıcı aynı sohbette 12'ye devam, TypeScript yapılandırması, Docker tes
 Proje haritalamanın ilk dilimi, Git'in listelenen dosya isimlerini salt okunur sunar; `.env`, anahtar uzantıları, ignored dosyalar ve symlink'ler dışlanır. Dosya içerikleri analiz edilmez ve bu harita tam bir proje anlayışı veya sandbox değildir. User/workspace konfigürasyonu çalışma alanı kökü başına ayrı tutulur; policy ve gerçek izin enforcement henüz uygulanmadı.
 
 Spec içeren DRAFT işleri için sürümlü ve hash'li taslak handoff üretimi eklendi. Bu yalnızca aynı verinin taşınabilir görünümüdür; gerçek platformların bağlantısı, insan onayı, secret redaksiyonu veya yetkilendirme kanıtı değildir. Handoff çıktısındaki kullanıcı verilerinin paylaşımı kullanıcı kapsamıyla sınırlıdır.
+
+TypeScript paketi `npm pack` ile oluşturulup ayrı bir test dizinine çevrimdışı kuruldu ve kurulu CLI ile `init` çalıştırıldı. GitHub HTTPS deposuna push denemesi kayıtlı kimlik bilgisi bulunmadığından başarısız oldu; yerel commit'ler korunuyor. Model API çağrısı yapılmadı.
