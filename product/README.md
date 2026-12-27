@@ -16,3 +16,5 @@ Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScri
 İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
 
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.
+
+`map-project <proje-id>` Git tarafından listelenen dosya adlarının salt okunur haritasını çıkarır; dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve symlink'leri atlar. Bu ilk harita tam kod analizi veya güvenlik izolasyonu değildir.

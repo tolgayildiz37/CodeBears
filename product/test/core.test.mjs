@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -9,13 +9,17 @@ import { normalizeUsage, cacheReadRatio, recordImportedUsage, usageSummary } fro
 import { startDashboard } from '../dist/dashboard.mjs';
 import { readConfig, setRoute } from '../dist/config.mjs';
 import { DisabledAdapter } from '../dist/ports.mjs';
+import { inspectProject } from '../dist/project-map.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
  const dir=mkdtempSync(join(tmpdir(),'codebears-')); const repo=join(dir,'repo');
  try {
   execFileSync('git',['init','--quiet',repo]); const db=openStore(join(dir,'home'));
-  const p=registerProject(db,repo,'Pilot'); const j=createJob(db,p.id,'Bir görev');
+  writeFileSync(join(repo,'feature.ts'),'export const x=1;');writeFileSync(join(repo,'.env'),'secret');
+  const p=registerProject(db,repo,'Pilot');const map=inspectProject(db,p.id);
+  assert.deepEqual(map.files,['feature.ts']);assert.equal(map.excludedCount,1);assert.equal(map.revision,null);assert.equal(map.contentsRead,false);
+  const j=createJob(db,p.id,'Bir görev');
   assert.equal(j.state,'DRAFT');
   assert.throws(()=>setDraftSpec(db,j.id,0,{scope:'',acceptanceCriteria:[]}));
   assert.equal(setDraftSpec(db,j.id,0,{scope:'Only test',acceptanceCriteria:['Test passes']}).revision,1);

@@ -15,3 +15,5 @@ Pilot repo ilk CLI dilimindeki `add-project` ile ayrı test çalışma alanına 
 ## TypeScript ve roadmap devamı
 
 Kullanıcı aynı sohbette 12'ye devam, TypeScript yapılandırması, Docker testleri ve belirtilen GitHub deposuna commit/push istedi. Ücretli API çağrısı öncesi sorma koşulu sürüyor. Kaynaklar TypeScript `.mts` biçimine geçirildi; strict derleme ve sabit TypeScript/Node tip bağımlılıkları, npm lockfile ve Docker test tanımı eklendi. Konfigürasyonda planning/implementation/review route tercihleri yerel kaydedilir; ücretli çağrı ve agent execution kapalıdır. Adapter arayüzü ve `DisabledAdapter` yalnız bloklu iskelet; gerçek adapter değildir. DRAFT task için scope ve acceptance kriterleri revision kontrollü saklanır; READY/ACCEPTED aktive edilmedi. OpenTelemetry veya gerçek review hâlâ yok.
+
+Proje haritalamanın ilk dilimi, Git'in listelenen dosya isimlerini salt okunur sunar; `.env`, anahtar uzantıları, ignored dosyalar ve symlink'ler dışlanır. Dosya içerikleri analiz edilmez ve bu harita tam bir proje anlayışı veya sandbox değildir. User/workspace konfigürasyonu çalışma alanı kökü başına ayrı tutulur; policy ve gerçek izin enforcement henüz uygulanmadı.
