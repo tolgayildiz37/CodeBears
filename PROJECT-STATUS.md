@@ -35,3 +35,5 @@ Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi ge�
 12 kapsamında TypeScript strict derleme, npm lockfile, Docker test ortamı, kalıcı aşama rotaları, bloklu adapter portu ve revision kontrollü taslak spec eklendi. Bunlar gerçek agent yürütme veya bağımsız review sağlamaz. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
 
 12 için checkout yapılmamış Git worktree hazırlığı ve iki turlu fixture review defteri eklendi; gerçek izolasyon, model çağrısı ve bağımsız review henüz yok. GitHub push Windows OpenSSH ile gerçekleştirildi; ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
+
+Sentetik pilot için ağsız kısıtlı Docker içinde ayrı snapshot checkout, güvenilir kimlik otoritesi yoksa reddeden review guard ve iki CLI için süreç fixture'ları test edildi. Gerçek agent sandbox konformansı, gerçek platform adaptör çalıştırması ve bağımsız review henüz tamamlanmadı.

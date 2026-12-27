@@ -14,6 +14,8 @@ import { draftHandoff } from '../dist/handoff.mjs';
 import { createEmptyWorktree } from '../dist/worktree.mjs';
 import { recordFixtureReview } from '../dist/fixture-review.mjs';
 import { previewCliAdapter } from '../dist/cli-adapters.mjs';
+import { evaluateIndependentReview, UnconfiguredIdentityAuthority } from '../dist/review-guard.mjs';
+import { isolatedCheckout } from '../dist/isolated-checkout.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
@@ -28,6 +30,7 @@ test('project registry and transactional revision guard', () => {
   execFileSync('git',['-C',repo,'add','feature.ts']);
   execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-m','fixture','--quiet']);
   const wt=createEmptyWorktree(db,join(dir,'home'),j.id);assert.equal(wt.state,'PREPARED_NO_CHECKOUT');assert.equal(wt.sandboxVerified,false);assert.equal(existsSync(join(wt.path,'feature.ts')),false);
+  assert.throws(()=>isolatedCheckout(db,join(dir,'home'),j.id,'node:latest'),/image ID/);
   assert.throws(()=>createEmptyWorktree(db,join(dir,'home'),j.id));
   assert.equal(db.prepare('SELECT state FROM worktrees WHERE job_id=?').get(j.id).state,'PREPARED_NO_CHECKOUT');
   assert.equal(j.state,'DRAFT');
@@ -78,4 +81,14 @@ test('routing persists without granting execution or enabling paid calls',async(
  const adapter=new DisabledAdapter('gemini_cli');
  assert.equal((await adapter.execute({jobId:'job',stage:'review',artifactRefs:[],principalRef:'p',policyVersion:'1'})).outcome,'BLOCKED');
  assert.equal(previewCliAdapter('codex').execution,'DISABLED');assert.equal(previewCliAdapter('opencode').execution,'DISABLED');
+});
+test('independent review requires trusted identity, distinct principals and current artifact',async()=>{
+ const e={producerRef:'producer',producerEvidence:'p-proof',reviewerRef:'reviewer',reviewerEvidence:'r-proof',artifactHash:'a'.repeat(64),reviewedHash:'a'.repeat(64),policyVersion:'1',expectedPolicyVersion:'1',round:1,result:'PASS'};
+ assert.equal((await evaluateIndependentReview(e,new UnconfiguredIdentityAuthority())).status,'BLOCKED');
+ const fixture={verify:async()=>true};
+ assert.equal((await evaluateIndependentReview({...e,reviewerRef:'producer'},fixture)).status,'BLOCKED');
+ assert.equal((await evaluateIndependentReview({...e,reviewedHash:'b'.repeat(64)},fixture)).status,'BLOCKED');
+ assert.equal((await evaluateIndependentReview({...e,round:3},fixture)).status,'BLOCKED');
+ assert.equal((await evaluateIndependentReview(e,{verify:async()=>{throw Error('offline');}})).status,'BLOCKED');
+ const r=await evaluateIndependentReview(e,fixture);assert.equal(r.status,'REVIEW_PRECONDITIONS_PASSED');assert.equal(r.acceptanceGranted,false);
 });

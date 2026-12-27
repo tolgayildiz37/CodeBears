@@ -1,0 +1,5 @@
+FROM codebears-mvp-test:local
+LABEL io.codebears.fixture-only="true"
+COPY fixtures/codex /usr/local/bin/codex
+COPY fixtures/opencode /usr/local/bin/opencode
+RUN chmod 0555 /usr/local/bin/codex /usr/local/bin/opencode

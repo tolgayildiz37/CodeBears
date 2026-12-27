@@ -13,6 +13,8 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, state TEXT NOT NULL, revision INTEGER NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_specs(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, scope TEXT NOT NULL, acceptance_json TEXT NOT NULL, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS worktrees(id TEXT PRIMARY KEY, job_id TEXT NOT NULL UNIQUE REFERENCES jobs(id), path TEXT NOT NULL UNIQUE, commit_hash TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS isolated_checkouts(id TEXT PRIMARY KEY, worktree_id TEXT NOT NULL UNIQUE REFERENCES worktrees(id), path TEXT NOT NULL UNIQUE, image_id TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS fixture_adapter_runs(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), runtime TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_reviews(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, artifact_hash TEXT NOT NULL, findings_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
     CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, event TEXT NOT NULL, at TEXT NOT NULL, UNIQUE(job_id,revision));
     CREATE TABLE IF NOT EXISTS findings(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), fingerprint TEXT NOT NULL, severity TEXT NOT NULL, status TEXT NOT NULL, UNIQUE(job_id,fingerprint));

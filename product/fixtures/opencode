@@ -1,0 +1,2 @@
+#!/usr/bin/env node
+process.stdout.write(JSON.stringify({type:'step_finish',fixture:true})+'\n');

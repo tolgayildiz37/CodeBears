@@ -18,6 +18,7 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
+    "test:docker": "npm run build && node --test test/docker-integration.mjs",
     "start": "node dist/cli.mjs",
     "prepack": "npm run build"
   },
