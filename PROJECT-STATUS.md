@@ -33,3 +33,5 @@ Kullanıcı son planı onaylayıp 12 uygulamasını başlattı; ücretsiz/fixtur
 Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi geçti ve ürün CLI kaydı doğrulandı. Pilotta commit veya uzak repo yok; gerçek agent yürütümü ve bağımsız review yapılmadı.
 
 12 kapsamında TypeScript strict derleme, npm lockfile, Docker test ortamı, kalıcı aşama rotaları, bloklu adapter portu ve revision kontrollü taslak spec eklendi. Bunlar gerçek agent yürütme veya bağımsız review sağlamaz. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
+
+12 için checkout yapılmamış Git worktree hazırlığı ve iki turlu fixture review defteri eklendi; gerçek izolasyon, model çağrısı ve bağımsız review henüz yok. GitHub push Windows OpenSSH ile gerçekleştirildi; ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).

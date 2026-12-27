@@ -21,3 +21,11 @@ Proje haritalamanın ilk dilimi, Git'in listelenen dosya isimlerini salt okunur 
 Spec içeren DRAFT işleri için sürümlü ve hash'li taslak handoff üretimi eklendi. Bu yalnızca aynı verinin taşınabilir görünümüdür; gerçek platformların bağlantısı, insan onayı, secret redaksiyonu veya yetkilendirme kanıtı değildir. Handoff çıktısındaki kullanıcı verilerinin paylaşımı kullanıcı kapsamıyla sınırlıdır.
 
 TypeScript paketi `npm pack` ile oluşturulup ayrı bir test dizinine çevrimdışı kuruldu ve kurulu CLI ile `init` çalıştırıldı. GitHub HTTPS deposuna push denemesi kayıtlı kimlik bilgisi bulunmadığından başarısız oldu; yerel commit'ler korunuyor. Model API çağrısı yapılmadı.
+
+## SSH, worktree ve fixture review güncellemesi
+
+Windows OpenSSH ve ssh-agent yetkili oturumda GitHub kimlik doğrulamasını sağladı; Git'e Windows OpenSSH açıkça seçilerek `main` dalına commit'ler push edildi. Önceki hata, farklı SSH istemcisi ve kısıtlı oturumun agent erişiminden kaynaklandı; kullanıcının anahtarı eksik değildi.
+
+`prepare-worktree` komutu DRAFT iş ve HEAD commit'i olan Git deposu için CodeBears workspace altında `--no-checkout` worktree oluşturur; çağrı öncesi SQLite kaydı CREATING olur, belirsiz sonuç UNKNOWN kabul edilir ve iş başına ikinci kayıt reddedilir. Bu checkout yapılmamış worktree'dir; kaynak içermez, sandbox değildir ve ajan çalıştırmaz. Silme, cleanup, güvenli checkout, yetkilendirilmiş otomasyon ve recovery henüz uygulanmadı. Sentetik pilotun HEAD commit'i henüz yoktur; test fixture kendi geçici reposunda çalıştı.
+
+Codex/OpenCode argüman önizlemesi belgelenen CLI komutlarının çalıştırılmayan temsili kaydıdır. Kurulu Codex CLI 0.180.0 ve OpenCode 2.6.7 sürümleri kontrol edildi; gerçek agent çağrısı ve conformance yapılmadı. SQLite fixture review defteri iki turu ve beş tekil High/Critical uyarısını test eder; gerçek reviewer kimliği, gerçek review, insan onayı veya acceptance kanıtı değildir. Ücretli çağrı kapalı kalır.

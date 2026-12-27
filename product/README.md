@@ -20,3 +20,7 @@ Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi",
 `map-project <proje-id>` Git tarafından listelenen dosya adlarının salt okunur haritasını çıkarır; dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve symlink'leri atlar. Bu ilk harita tam kod analizi veya güvenlik izolasyonu değildir.
 
 `handoff <iş-id>` kapsamı ve kabul kriterleri kaydedilmiş bir DRAFT iş için proje haritasını, rotaları ve içerik hash'ini üretir. Çıktı veri aktarımıdır; platformu başlatmaz ve yetki sağlamaz.
+
+`prepare-worktree <iş-id>` kullanıcı tarafından açıkça çağrıldığında commit'i olan kayıtlı Git projesi için çalışma alanında ayrılmış bir Git worktree kaydı oluşturur. **Bu ilk sürüm checkout yapmaz** (`PREPARED_NO_CHECKOUT`); kaynak dosyaları içermez ve güvenlik sandbox'ı değildir. Git işlemi belirsiz kalırsa kayıt UNKNOWN olur ve otomatik tekrar edilmez. Her iş için tek worktree kaydı tutulur; cleanup/reconciliation henüz uygulanmadı.
+
+Codex/OpenCode komut planları ve iki turlu review defteri fixture düzeyindedir; CLI'ları başlatmaz veya gerçek bağımsız review kanıtı üretmez. Model/API çağrısı için ücret, izin, izolasyon ve gerçek principal kontrolleri uygulanana kadar çalıştırma kapalıdır.

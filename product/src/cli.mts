@@ -8,22 +8,27 @@ import { startDashboard } from './dashboard.mjs';
 import { readConfig, setRoute } from './config.mjs';
 import { inspectProject } from './project-map.mjs';
 import { draftHandoff } from './handoff.mjs';
+import { createEmptyWorktree } from './worktree.mjs';
+import { previewCliAdapter } from './cli-adapters.mjs';
+import { recordFixtureReview } from './fixture-review.mjs';
+import type { Runtime } from './config.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
-Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
+Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|fixture-review <id> <artifact-sha256> <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
 Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
 try {
  let home=join(homedir(),'.codebears');
  if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','set-route','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','set-route','adapter-preview','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','prepare-worktree','fixture-review','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  const db=openStore(home); let result;
  switch(cmd) {
    case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
    case 'config': result=readConfig(home);break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
+   case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
    case 'projects': result=getProjects(db);break;
    case 'add-project': if(!rest[0]) throw new Error('Git kökü gerekli'); result=registerProject(db,rest[0],rest[1]);break;
    case 'map-project': if(!rest[0]) throw new Error('Proje ID gerekli'); result=inspectProject(db,rest[0]);break;
@@ -32,6 +37,8 @@ try {
    case 'set-spec': if(!rest[0] || !/^\d+$/.test(rest[1]??'') || !rest[2]) throw new Error('İş ID, revision ve JSON dosyası gerekli'); result=setDraftSpec(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'spec': if(!rest[0]) throw new Error('İş ID gerekli'); result=getDraftSpec(db,rest[0]); if(!result) throw new Error('Spec bulunamadı');break;
    case 'handoff': if(!rest[0]) throw new Error('İş ID gerekli'); result=draftHandoff(db,rest[0],readConfig(home));break;
+   case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
+   case 'fixture-review': if(!rest[0] || !rest[1] || !rest[2]) throw new Error('İş ID, artifact hash ve JSON dosyası gerekli'); result=recordFixtureReview(db,rest[0],rest[1],JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'cancel-draft': if(!/^\d+$/.test(rest[1]??'')) throw new Error('Sayısal revision gerekli'); result=cancelDraft(db,rest[0],Number(rest[1]));break;
    case 'import-usage': if(!rest[0]) throw new Error('JSON dosyası gerekli'); result=recordImportedUsage(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
    case 'dashboard': { const server=startDashboard(db); server.on('listening',()=>{const a=server.address(); if(a && typeof a!=='string') console.log(`Yerel dashboard: http://127.0.0.1:${a.port}/`);}); server.on('close',()=>db.close()); break; }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,6 +11,9 @@ import { readConfig, setRoute } from '../dist/config.mjs';
 import { DisabledAdapter } from '../dist/ports.mjs';
 import { inspectProject } from '../dist/project-map.mjs';
 import { draftHandoff } from '../dist/handoff.mjs';
+import { createEmptyWorktree } from '../dist/worktree.mjs';
+import { recordFixtureReview } from '../dist/fixture-review.mjs';
+import { previewCliAdapter } from '../dist/cli-adapters.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
@@ -21,11 +24,22 @@ test('project registry and transactional revision guard', () => {
   const p=registerProject(db,repo,'Pilot');const map=inspectProject(db,p.id);
   assert.deepEqual(map.files,['feature.ts']);assert.equal(map.excludedCount,1);assert.equal(map.revision,null);assert.equal(map.contentsRead,false);
   const j=createJob(db,p.id,'Bir görev');
+  assert.throws(()=>createEmptyWorktree(db,join(dir,'home'),j.id),/HEAD/);
+  execFileSync('git',['-C',repo,'add','feature.ts']);
+  execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-m','fixture','--quiet']);
+  const wt=createEmptyWorktree(db,join(dir,'home'),j.id);assert.equal(wt.state,'PREPARED_NO_CHECKOUT');assert.equal(wt.sandboxVerified,false);assert.equal(existsSync(join(wt.path,'feature.ts')),false);
+  assert.throws(()=>createEmptyWorktree(db,join(dir,'home'),j.id));
+  assert.equal(db.prepare('SELECT state FROM worktrees WHERE job_id=?').get(j.id).state,'PREPARED_NO_CHECKOUT');
   assert.equal(j.state,'DRAFT');
   assert.throws(()=>setDraftSpec(db,j.id,0,{scope:'',acceptanceCriteria:[]}));
   assert.equal(setDraftSpec(db,j.id,0,{scope:'Only test',acceptanceCriteria:['Test passes']}).revision,1);
   assert.equal(getDraftSpec(db,j.id).scope,'Only test');
   const h=draftHandoff(db,j.id,readConfig(dir));assert.equal(h.execution,'DISABLED');assert.equal(h.approval,'NOT_GRANTED');assert.equal(h.contentHash,draftHandoff(db,j.id,readConfig(dir)).contentHash);
+  const f=['a','b','c','d','e'].map(fingerprint=>({fingerprint,severity:'HIGH'}));
+  assert.equal(recordFixtureReview(db,j.id,'a'.repeat(64),f.slice(0,3)).warning,false);
+  const review=recordFixtureReview(db,j.id,'b'.repeat(64),[f[0],...f.slice(3)]);
+  assert.equal(review.warning,true);assert.equal(review.distinctCount,5);assert.equal(review.acceptanceEligible,false);
+  assert.throws(()=>recordFixtureReview(db,j.id,'c'.repeat(64),[]),/üst sınır/);
   assert.throws(()=>setDraftSpec(db,j.id,0,{scope:'Stale',acceptanceCriteria:['Test']}));
   assert.equal(cancelDraft(db,j.id,1).state,'CANCELLED');
   assert.throws(()=>cancelDraft(db,j.id,1)); assert.equal(getJob(db,j.id).revision,2);
@@ -63,4 +77,5 @@ test('routing persists without granting execution or enabling paid calls',async(
  assert.throws(()=>setRoute(dir,'admin','codex'));
  const adapter=new DisabledAdapter('gemini_cli');
  assert.equal((await adapter.execute({jobId:'job',stage:'review',artifactRefs:[],principalRef:'p',policyVersion:'1'})).outcome,'BLOCKED');
+ assert.equal(previewCliAdapter('codex').execution,'DISABLED');assert.equal(previewCliAdapter('opencode').execution,'DISABLED');
 });
