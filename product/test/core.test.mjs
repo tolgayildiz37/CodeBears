@@ -16,6 +16,7 @@ import { recordFixtureReview } from '../dist/fixture-review.mjs';
 import { previewCliAdapter } from '../dist/cli-adapters.mjs';
 import { evaluateIndependentReview, UnconfiguredIdentityAuthority } from '../dist/review-guard.mjs';
 import { isolatedCheckout } from '../dist/isolated-checkout.mjs';
+import { probePlatform } from '../dist/platform-probe.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
@@ -81,6 +82,7 @@ test('routing persists without granting execution or enabling paid calls',async(
  const adapter=new DisabledAdapter('gemini_cli');
  assert.equal((await adapter.execute({jobId:'job',stage:'review',artifactRefs:[],principalRef:'p',policyVersion:'1'})).outcome,'BLOCKED');
  assert.equal(previewCliAdapter('codex').execution,'DISABLED');assert.equal(previewCliAdapter('opencode').execution,'DISABLED');
+ assert.throws(()=>probePlatform('codex','latest'));
 });
 test('independent review requires trusted identity, distinct principals and current artifact',async()=>{
  const e={producerRef:'producer',producerEvidence:'p-proof',reviewerRef:'reviewer',reviewerEvidence:'r-proof',artifactHash:'a'.repeat(64),reviewedHash:'a'.repeat(64),policyVersion:'1',expectedPolicyVersion:'1',round:1,result:'PASS'};

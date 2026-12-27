@@ -8,9 +8,11 @@ import { openStore,registerProject,createJob } from '../dist/store.mjs';
 import { createEmptyWorktree } from '../dist/worktree.mjs';
 import { isolatedCheckout } from '../dist/isolated-checkout.mjs';
 import { runFixtureAdapter } from '../dist/fixture-adapter-runner.mjs';
+import { probePlatform } from '../dist/platform-probe.mjs';
 
 const checkoutImage=process.env.CODEBEARS_CHECKOUT_IMAGE;
 const fixtureImage=process.env.CODEBEARS_FIXTURE_IMAGE;
+const platformImage=process.env.CODEBEARS_PLATFORM_IMAGE;
 test('networkless checkout and both fixture adapter processes', {skip:!checkoutImage || !fixtureImage}, ()=>{
  const root=mkdtempSync(join(tmpdir(),'codebears-docker-')), repo=join(root,'repo'), home=join(root,'home');
  execFileSync('git',['init','--quiet',repo]);
@@ -27,4 +29,10 @@ test('networkless checkout and both fixture adapter processes', {skip:!checkoutI
   assert.equal(runFixtureAdapter(db,home,j.id,'opencode',fixtureImage).reviewVerified,false);
   assert.throws(()=>isolatedCheckout(db,home,j.id,checkoutImage));
  } finally { db.close(); }
+});
+test('real platform CLI version probes remain networkless and do not run tasks', {skip:!platformImage}, ()=>{
+ for(const runtime of ['codex','opencode']) {
+  const result=probePlatform(runtime,platformImage);
+  assert.equal(result.network,'none');assert.equal(result.operation,'VERSION_ONLY');assert.equal(result.taskExecution,'NOT_RUN');
+ }
 });

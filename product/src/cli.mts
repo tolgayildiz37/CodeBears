@@ -13,24 +13,26 @@ import { previewCliAdapter } from './cli-adapters.mjs';
 import { recordFixtureReview } from './fixture-review.mjs';
 import { isolatedCheckout } from './isolated-checkout.mjs';
 import { runFixtureAdapter } from './fixture-adapter-runner.mjs';
+import { probePlatform } from './platform-probe.mjs';
 import type { Runtime } from './config.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
-Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|fixture-review <id> <artifact-sha256> <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
+Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|adapter-probe <runtime> <image-id>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|fixture-review <id> <artifact-sha256> <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
 Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
 try {
  let home=join(homedir(),'.codebears');
  if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','set-route','adapter-preview','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','prepare-worktree','checkout-snapshot','adapter-fixture','fixture-review','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','set-route','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','job','set-spec','spec','handoff','prepare-worktree','checkout-snapshot','adapter-fixture','fixture-review','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  const db=openStore(home); let result;
  switch(cmd) {
    case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
    case 'config': result=readConfig(home);break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
    case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
+   case 'adapter-probe': if(!rest[0]||!rest[1]) throw new Error('Runtime ve image ID gerekli'); result=probePlatform(rest[0],rest[1]);break;
    case 'projects': result=getProjects(db);break;
    case 'add-project': if(!rest[0]) throw new Error('Git kökü gerekli'); result=registerProject(db,rest[0],rest[1]);break;
    case 'map-project': if(!rest[0]) throw new Error('Proje ID gerekli'); result=inspectProject(db,rest[0]);break;
