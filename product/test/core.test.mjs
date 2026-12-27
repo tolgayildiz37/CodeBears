@@ -10,6 +10,7 @@ import { startDashboard } from '../dist/dashboard.mjs';
 import { readConfig, setRoute } from '../dist/config.mjs';
 import { DisabledAdapter } from '../dist/ports.mjs';
 import { inspectProject } from '../dist/project-map.mjs';
+import { draftHandoff } from '../dist/handoff.mjs';
 import { findingWarning, canAccept } from '../dist/review.mjs';
 
 test('project registry and transactional revision guard', () => {
@@ -24,6 +25,7 @@ test('project registry and transactional revision guard', () => {
   assert.throws(()=>setDraftSpec(db,j.id,0,{scope:'',acceptanceCriteria:[]}));
   assert.equal(setDraftSpec(db,j.id,0,{scope:'Only test',acceptanceCriteria:['Test passes']}).revision,1);
   assert.equal(getDraftSpec(db,j.id).scope,'Only test');
+  const h=draftHandoff(db,j.id,readConfig(dir));assert.equal(h.execution,'DISABLED');assert.equal(h.approval,'NOT_GRANTED');assert.equal(h.contentHash,draftHandoff(db,j.id,readConfig(dir)).contentHash);
   assert.throws(()=>setDraftSpec(db,j.id,0,{scope:'Stale',acceptanceCriteria:['Test']}));
   assert.equal(cancelDraft(db,j.id,1).state,'CANCELLED');
   assert.throws(()=>cancelDraft(db,j.id,1)); assert.equal(getJob(db,j.id).revision,2);

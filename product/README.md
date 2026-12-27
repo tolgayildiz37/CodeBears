@@ -18,3 +18,5 @@ Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScri
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.
 
 `map-project <proje-id>` Git tarafından listelenen dosya adlarının salt okunur haritasını çıkarır; dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve symlink'leri atlar. Bu ilk harita tam kod analizi veya güvenlik izolasyonu değildir.
+
+`handoff <iş-id>` kapsamı ve kabul kriterleri kaydedilmiş bir DRAFT iş için proje haritasını, rotaları ve içerik hash'ini üretir. Çıktı veri aktarımıdır; platformu başlatmaz ve yetki sağlamaz.
