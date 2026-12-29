@@ -49,3 +49,11 @@ Kullanıcı bağlı worktree, gerçek adapter ve bağımsız review kapsamını 
 Bağlı worktree checkout ve symlink içeren commit'in reddi Docker entegrasyon testinde PASS. Gerçek Codex/OpenCode komut biçimleri ve ağsız Docker runner için platform adapter sınıfı eklendi; varsayılan yetki otoritesi reddeder, testte yetki/çıktı fixture'dır. Gerçek CLI sürüm probe'u dışında canlı model, ödeme, gerçek principal veya gerçek review çalıştırılmadı. OpenCode terminal event yorumlaması ve gerçek platform conformance ayrıca doğrulanmalıdır. 01–04 için 32 kaynak hash kontrolü PASS. `ACCEPTED` ve gerçek yetkilendirme hâlâ etkin değildir.
 
 `D:\Projects\CodeBears-Pilot` üzerindeki sentetik baseline commit'inden ayrı bir bağlı worktree hazırlandı ve Docker ile checkout edildi; worktree'de `math.mjs` bulundu, Git durumu temizdi ve `node --test math.test.mjs` PASS oldu. Bu sonuç gerçek agent çalıştırma, image provenance veya adversarial sandbox konformansı değildir.
+
+## Review agent ve insan kararı fixture
+
+Kullanıcı review'leri seçilen agent'ın yapmasını istedi. Ayrı agent isimleri gerçek principal bağımsızlığı kanıtı değildir; güvenilir üretici/reviewer ve insan kimliği, review/karar evidence sağlayıcısı seçilip uygulanmadı. Varsayılan otoriteler reddeder; gerçek agent review ve ACCEPTED halen BLOCKED. Ücretli/model API çağrısı yapılmadı.
+
+İki tur sınırıyla fixture review başlatma/bitirme ve fixture insan karar komutları kalıcı kayıt üretir; agent referansları eşitse, artifact/policy veya iş revision'ı değişmişse reddeder. Fixture kararı hiçbir zaman gerçek ACCEPTED üretmez. `evaluateIndependentReview` identity yanı sıra review evidence otoritesini; `evaluateHumanApproval` insan kimliği ve karar kanıtını denetler. Bu fonksiyonlar gerçek yetki otoritesi veya 10 durum makinesi CAS geçişi yerine geçmez.
+
+Ağsız Docker'da gerçek Codex/OpenCode CLI görev denemelerinde kullanıcı hesabı/model erişimi bulunmadığından UNKNOWN sonucu beklenip doğrulandı; otomatik retry yapılmaz. Kaynak testlerinin ve Docker fixture testlerinin sonucu gerçek platform üretim konformansı veya bağımsız kimlik kanıtı değildir.

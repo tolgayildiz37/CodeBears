@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 import { isAbsolute, join, relative, sep } from 'node:path';
 import type { Stage } from './config.mjs';
@@ -11,8 +12,9 @@ export interface RuntimeRunner { run(runtime:'codex'|'opencode',request:RuntimeR
 
 /** Docker runner never exposes network, credentials, host root, or Docker socket to the agent. */
 export class NetworklessDockerRunner implements RuntimeRunner {
- constructor(private readonly imageId:string,private readonly allowedRoot:string) {
+ constructor(private readonly imageId:string,private readonly allowedRoot:string,private readonly timeoutMs=60000) {
   if(!/^sha256:[a-f0-9]{64}$/.test(imageId))throw new Error('Sabit image ID gerekli');
+  if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>60000)throw new Error('Geçersiz süre sınırı');
  }
  async run(runtime:'codex'|'opencode',request:RuntimeRequest):Promise<ProcessObservation> {
   const root=realpathSync(this.allowedRoot),workspace=realpathSync(request.workspace),rel=relative(root,workspace);
@@ -22,11 +24,16 @@ export class NetworklessDockerRunner implements RuntimeRunner {
   if(!contextRel||contextRel==='..'||contextRel.startsWith('..'+sep)||isAbsolute(contextRel))throw new Error('Context workspace dışında');
   const readonly=request.stage==='review'?',readonly':'';
   const cliArgs=runtime==='codex'?['exec','--json','-']:['run','--format','json','--standalone','--file',`/workspace/${contextRel.replaceAll('\\','/')}`,'Follow the attached task specification.'];
-  const args=['run','--rm','--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','64','--memory','512m','--cpus','1','--user','65532:65532','--tmpfs','/tmp:rw,noexec,nosuid,size=64m','--env','HOME=/tmp','--mount',`type=bind,src=${workspace},dst=/workspace${readonly}`,'--workdir','/workspace','--entrypoint',runtime,this.imageId,...cliArgs];
+  const runId=randomUUID(),name=`codebears-run-${runId}`;
+  const args=['run','--rm','--name',name,'--label',`io.codebears.run=${runId}`,'--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','64','--memory','512m','--cpus','1','--user','65532:65532','--tmpfs','/tmp:rw,noexec,nosuid,size=64m','--env','HOME=/tmp','--mount',`type=bind,src=${workspace},dst=/workspace${readonly}`,'--workdir','/workspace','--entrypoint',runtime,this.imageId,...cliArgs];
   try {
-   const stdout=execFileSync('docker',args,{encoding:'utf8',input:runtime==='codex'?request.prompt:'',timeout:60000,maxBuffer:1024*1024,windowsHide:true,stdio:['pipe','pipe','pipe']});
+   const stdout=execFileSync('docker',args,{encoding:'utf8',input:runtime==='codex'?request.prompt:'',timeout:this.timeoutMs,maxBuffer:1024*1024,windowsHide:true,stdio:['pipe','pipe','pipe']});
    return {exitCode:0,stdout};
-  }catch{return {exitCode:null,stdout:''};}
+  }catch{
+   // Stop only a still-existing container carrying this invocation's random label.
+   try {const label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',timeout:5000,stdio:['ignore','pipe','ignore'],windowsHide:true}).trim();if(label===runId)execFileSync('docker',['rm','--force',name],{timeout:5000,stdio:'ignore',windowsHide:true});}catch{/* outcome remains unknown */}
+   return {exitCode:null,stdout:''};
+  }
  }
 }
 

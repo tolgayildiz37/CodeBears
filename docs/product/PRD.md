@@ -93,3 +93,7 @@ Kullanıcı beş farklı doğrulanmış High/Critical bulguda yalnız uyarı/dev
 ## 19. 12 implementasyonu başlangıcı
 
 Kullanıcı son planı onaylayarak 12 MVP gelişimini başlattı; ücretsiz/fixture ile ilerleme ve ücretli çağrıdan önce sorma tercihini belirtti. İlk offline ürün dilimi için [12 checkpoint](../../stages/12-mvp-implementation/README.md). MVP, gerçek adaptör uygunluğu, bağımsız review, OpenTelemetry ve sertifikasyon tamamlanmadı.
+
+## 20. Reviewer seçimi ve insan kararı
+
+Kullanıcı review görevini seçilen agent'ın yürütmesini istedi. Reviewer agent ile üretici için farklı isimler yeterli kimlik kanıtı değildir; yetkili gerçek principal'lar ve review evidence güvenilir otoriteyle doğrulanmalıdır. İnsan kararı ayrı bir adımdır. Fixture yaşam döngüsü bunu simüle eder ancak gerçek kimlik veya ACCEPTED sağlamaz; [12 checkpoint](../../stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).

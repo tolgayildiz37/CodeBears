@@ -39,3 +39,5 @@ Sentetik pilot D:\Projects\CodeBears-Pilot oluşturuldu; baseline Node testi ge�
 Sentetik pilot için ağsız kısıtlı Docker içinde ayrı snapshot checkout, güvenilir kimlik otoritesi yoksa reddeden review guard ve iki CLI için süreç fixture'ları test edildi. Gerçek agent sandbox konformansı, gerçek platform adaptör çalıştırması ve bağımsız review henüz tamamlanmadı.
 
 01–04 aşama girişleri onaylı katalogları kopyalamadan kaynak bağlantıları ve SHA-256 manifestleriyle eklendi. Bağlı Git worktree'nin Docker içinde checkout edilmesi sentetik fixture ile test edildi; gerçek agent sandbox uygunluğu henüz doğrulanmadı.
+
+Kullanıcı reviewer rolünü seçilen agent'ın yürütmesini istedi. Review ve insan kararı için artifact/policy/revision bağlı fixture yaşam döngüsü ve yetkili evidence guard'ları eklendi; gerçek ayrı principal broker, gerçek review ve ACCEPTED halen BLOCKED. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).

@@ -9,6 +9,7 @@ export function recordFixtureReview(db:DatabaseSync, jobId:string, artifactHash:
   try {
     const job=db.prepare('SELECT state FROM jobs WHERE id=?').get(jobId);
     if (!job || job.state!=='DRAFT') throw new Error('DRAFT fixture işi gerekli');
+    if(db.prepare('SELECT 1 FROM fixture_review_flow WHERE job_id=? LIMIT 1').get(jobId)) throw new Error('Bu iş başka fixture review defteri kullanıyor');
     const previous=db.prepare('SELECT round, findings_json FROM fixture_reviews WHERE job_id=? ORDER BY round').all(jobId);
     if(previous.length>=2) throw new Error('Review turu üst sınırına ulaşıldı');
     const round=previous.length+1;

@@ -36,6 +36,13 @@ test('networkless checkout and both fixture adapter processes', {skip:!checkoutI
    const result=await new CliRuntimeAdapter(runtime,runner,{authorize:async()=>true}).execute(request);
    assert.equal(result.status,'PROCESS_COMPLETED_UNVERIFIED');assert.equal(result.reviewVerified,false);
   }
+  if(platformImage) {
+   const offlineRunner=new NetworklessDockerRunner(platformImage,join(home,'worktrees'),8000);
+   for(const runtime of ['codex','opencode']) {
+    const result=await new CliRuntimeAdapter(runtime,offlineRunner,{authorize:async()=>true}).execute(request);
+    assert.equal(result.status,'UNKNOWN');
+   }
+  }
   assert.throws(()=>isolatedCheckout(db,home,j.id,checkoutImage));
   const linkedJob=createJob(db,p.id,'Linked checkout fixture');
   const linked=createEmptyWorktree(db,home,linkedJob.id);
