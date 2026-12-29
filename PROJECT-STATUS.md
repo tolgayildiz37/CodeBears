@@ -55,3 +55,5 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 12.1 kullanıcı/workspace profil seçimi, ayrı veri kökleri, versioned adapter portu ve çevrimdışı npm pack/install testi tamamlandı. Profiller birbirinden bağımsızdır; otomatik user → workspace ayar mirası yoktur. Gerçek platform yetenek/uyumluluk doğrulaması 12.3'e aittir. Sırada 12.2 proje ve iş yaşam döngüsünün kalan kabul koşulları vardır.
 
 12.2'de proje kimliği/branch/dirty gözlemi, plan revision ve geçmişi, commit bağlı worktree kaynak kaydı ve salt okunur worktree gözlemi eklendi. 10'un 14 geçişi için guard önizlemesi vardır ancak gerçek otorite olmadan gerçek geçiş yoktur. Güvenilir unknown reconciliation ve canlı tek görevli pilot açık; 12.2 tamamlanmadı.
+
+12.2 için 14 geçişi, CAS revision, guard reddi ve terminal/tutarlı fixture gözlemiyle unknown reconciliation uygulayan ayrı fixture defteri eklendi. Gerçek iş state'i değişmez; gerçek authority ve gerçek dış etki uzlaştırma henüz yoktur. Fixture kapsamından sonra sıradaki ürün geliştirme 12.3 adaptörleridir; 12.2'nin gerçek otorite/pilot koşulları açık kalır.

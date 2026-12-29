@@ -24,6 +24,7 @@ import { capabilityRegistry } from './capabilities.mjs';
 import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
 import { inspectWorktree } from './worktree-status.mjs';
 import { inspectTransition } from './workflow-check.mjs';
+import {startFixtureWorkflow,advanceFixtureWorkflow,observeFixtureEffect,cancelFixtureWorkflow,getFixtureWorkflow} from './fixture-workflow.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
@@ -35,6 +36,7 @@ Plan: set-plan <iş-id> <revision> <plan.json> | plan <iş-id>
 İş geçmişi: job-history <iş-id>
 Worktree gözlemi: worktree-status <iş-id>
 Durum geçişi inceleme: transition-check <iş-id> <revision> <hedef-durum>
+Test akışı: fixture-workflow-start <iş-id> <iş-revision> | fixture-workflow-step <json> | fixture-workflow-observe <json> | fixture-workflow-cancel <id> <revision> | fixture-workflow <id>
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Yetenekler: capabilities
@@ -58,7 +60,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','worktree-status','transition-check','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -92,6 +94,11 @@ try {
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
    case 'worktree-status': if(!rest[0])throw new Error('İş ID gerekli');result=inspectWorktree(db,home,rest[0]);break;
    case 'transition-check': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=inspectTransition(db,rest[0],Number(rest[1]),rest[2]);break;
+   case 'fixture-workflow-start': if(!rest[0]||!/^\d+$/.test(rest[1]??''))throw new Error('İş ID ve iş revision gerekli');result=startFixtureWorkflow(db,rest[0],Number(rest[1]));break;
+   case 'fixture-workflow-step': {if(!rest[0])throw new Error('Fixture JSON gerekli');const x=JSON.parse(readFileSync(rest[0],'utf8'));result=advanceFixtureWorkflow(db,x.id,x.revision,x.to,x.guards);break;}
+   case 'fixture-workflow-observe': {if(!rest[0])throw new Error('Fixture JSON gerekli');const x=JSON.parse(readFileSync(rest[0],'utf8'));result=observeFixtureEffect(db,x.id,x.revision,x.observation);break;}
+   case 'fixture-workflow-cancel': if(!rest[0]||!/^\d+$/.test(rest[1]??''))throw new Error('Fixture ID ve revision gerekli');result=cancelFixtureWorkflow(db,rest[0],Number(rest[1]));break;
+   case 'fixture-workflow': if(!rest[0])throw new Error('Fixture ID gerekli');result=getFixtureWorkflow(db,rest[0]);break;
    case 'checkout-snapshot': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=isolatedCheckout(db,home,rest[0],rest[1]);break;
    case 'checkout-linked': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=checkoutLinkedWorktree(db,home,rest[0],rest[1]);break;
    case 'adapter-fixture': if(!rest[0] || !rest[1] || !rest[2]) throw new Error('İş ID, runtime ve image ID gerekli'); result=runFixtureAdapter(db,home,rest[0],rest[1],rest[2]);break;

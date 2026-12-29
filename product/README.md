@@ -42,6 +42,8 @@ Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi",
 
 `set-plan <iş-id> <revision> <plan.json>` taslak spec için `{"steps":["Uygula","Test et"]}` biçiminde plan kaydeder; `plan <iş-id>` planı ve `job-history <iş-id>` revizyon olayları ile kayıtlı spec/plan anlık görüntülerini gösterir. Eski revision reddedilir; spec güncellenince mevcut plan geçersizleşir ama geçmiş korunur. Geçmiş özelliğinden önce kaydedilen ve artık mevcut olmayan eski sürümler geri oluşturulamaz. `transition-check <iş-id> <revision> <hedef>` onaylı durum makinesindeki guard'ları gösterir; güvenilir otorite bağlanmadığından bilinmeyen guard'lar BLOCKED kalır ve durum değişmez.
 
+`fixture-workflow-start <iş-id> <iş-revision>` test için ayrı bir durum makinesi oluşturur. `fixture-workflow-step <json>` örnek biçimi: `{"id":"fixture-id","revision":0,"to":"READY","guards":{"scope_defined":true,"risk_classified":true,"policy_version_bound":true,"budget_and_limits_set":true,"mandatory_capabilities_planned":true}}`. Revision kontrolü içeride yapılır. `fixture-workflow-observe <json>` örnek biçimi: `{"id":"fixture-id","revision":3,"observation":{"result":"ABSENT","terminal":true,"consistent":true,"evidence":"fixture:observation"}}`. Örnek gözlem yalnız test defteridir; gerçek dış sistemin durumu değildir. `fixture-workflow <id>` geçmişi, `fixture-workflow-cancel <id> <revision>` test iptalini gösterir. Gerçek iş değişmez ve gerçek kabul verilmez. Gerçek OUTCOME_UNKNOWN sonucu bu komutlarla uzlaştırılmış veya tekrar denenebilir sayılmaz.
+
 ### Platformlar arasında manuel çalışma
 
 İşi `jobs [proje-id]` ile bulun ve `spec` ile kapsamını kontrol edin. Örnek sıra:
