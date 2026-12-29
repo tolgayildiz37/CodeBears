@@ -72,6 +72,12 @@ export function migrateConfigFile(home:string) {
     return {status:'MIGRATED',schemaVersion:CURRENT_CONFIG_VERSION,backup} as const;
   });
 }
+export function initializeConfig(home:string) {
+  return withLock(home,(dir,path)=>{
+    if(existsSync(path)) return parse(readFileSync(path,'utf8'));
+    const config=defaultConfig();persist(dir,path,config,null);return config;
+  });
+}
 export function setRoute(home:string, stage:string, runtime:string): WorkstationConfig {
   if (!STAGES.includes(stage as Stage) || !RUNTIMES.includes(runtime as Runtime)) throw new Error('Geçersiz aşama veya runtime');
   return withLock(home,(dir,path)=>{

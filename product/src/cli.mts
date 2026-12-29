@@ -21,10 +21,13 @@ import { GitHubApiReader, verifyGitHubPullRequestEvidence } from './github-revie
 import { manualPacket, recordManualStage } from './manual-handoff.mjs';
 import { addLesson, searchLessons } from './vault.mjs';
 import { capabilityRegistry } from './capabilities.mjs';
+import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
 Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|adapter-probe <runtime> <image-id>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-linked <id> <image-id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|github-review-evidence <policy.json>|fixture-review <id> <artifact-sha256> <json>|fixture-flow-start <json>|fixture-flow-finish <json>|fixture-flow-decision <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
+Kurulum: init --scope user | init --scope workspace --path DIZIN
+Seçim: codebears --scope user <komut> | codebears --scope workspace --path DIZIN <komut>
 İşleri listele: jobs [proje-id]
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
@@ -32,14 +35,32 @@ Yetenekler: capabilities
 Yapılandırma geçişi: migrate-config
 Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
 try {
- let home=join(homedir(),'.codebears');
- if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
+ let customHome:string|undefined, scope:string|undefined, selectedPath:string|undefined;
+ for(let i=0;i<args.length;) {
+   const flag=args[i];
+   if(flag==='--home'||flag==='--scope'||flag==='--path') {
+     const value=args[i+1];if(!value||value.startsWith('--')) throw new Error(`${flag} için değer gerekli`);
+     if(flag==='--home') {if(customHome!==undefined)throw new Error('--home yalnız bir kez kullanılabilir');customHome=value;}
+     else if(flag==='--scope') {if(scope!==undefined)throw new Error('--scope yalnız bir kez kullanılabilir');scope=value;}
+     else {if(selectedPath!==undefined)throw new Error('--path yalnız bir kez kullanılabilir');selectedPath=value;}
+     args.splice(i,2);
+   } else i++;
+ }
+ if(scope!==undefined && scope!=='user' && scope!=='workspace') throw new Error('Kapsam user veya workspace olmalı');
+ if(customHome && (scope || selectedPath)) throw new Error('--home ile --scope veya --path birlikte kullanılamaz');
+ if(selectedPath && !scope) throw new Error('--path için --scope workspace gerekli');
+ const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
  if (!['init','config','migrate-config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','set-spec','spec','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
+ if(scope) {
+   if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
+   else requireProfile(home,scope as ProfileScope);
+ }
  const db=openStore(home); let result;
  switch(cmd) {
-   case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
+   case 'init': result=initProfileResult??{home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
    case 'config': result=readConfig(home);break;
    case 'migrate-config': result=migrateConfigFile(home);break;
    case 'capabilities': result=capabilityRegistry();break;

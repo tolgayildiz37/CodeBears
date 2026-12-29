@@ -11,6 +11,7 @@ test('CLI capability registry distinguishes routes and probes from actual platfo
  const cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));
  const data=JSON.parse(execFileSync(process.execPath,[cli,'--home',mkdtempSync(join(tmpdir(),'cb-capabilities-')),'capabilities'],{encoding:'utf8'}));
  assert.equal(data.contractVersion,'1.0.0');
+ assert.equal(data.adapterContractVersion,'1.0.0');
  assert.deepEqual(data.runtimes.map(x=>x.id),RUNTIMES);
  assert.ok(data.runtimes.every(x=>x.automaticExecution==='NOT_AVAILABLE'&&x.installation==='NOT_CHECKED'&&x.independentReview==='NOT_VERIFIED'));
  assert.equal(data.runtimes.find(x=>x.id==='codex').cliVersionProbe,'AVAILABLE');

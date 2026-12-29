@@ -76,4 +76,8 @@ Yol haritası sırasına dönülerek `capabilities` komutu ve 1.0.0 sürümlü y
 
 ## 12.1 yapılandırma geçişi
 
-Sürüm 1 yapılandırmaları sürüm 2 biçimine doğrulanarak geçirilir; ayarlar ve bilinmeyen alanlar korunur. Salt okuma diski değiştirmez; `migrate-config` veya `set-route` yazma öncesi eski içeriği ayrı yedekler. Geçersiz veya bilinmeyen sürüm reddedilir, CodeBears içi eşzamanlı yazımlar kilitle sınırlanır. Kilit dış editörleri yönetmez ve kesinti sonrası elle kontrol gerektirebilir. Gerçek capability tespiti, profil/kurulum kapsamı ve 12.1'in diğer kabul kriterleri henüz tamamlanmadı.
+Sürüm 1 yapılandırmaları sürüm 2 biçimine doğrulanarak geçirilir; ayarlar ve bilinmeyen alanlar korunur. Salt okuma diski değiştirmez; `migrate-config` veya `set-route` yazma öncesi eski içeriği ayrı yedekler. Geçersiz veya bilinmeyen sürüm reddedilir, CodeBears içi eşzamanlı yazımlar kilitle sınırlanır. Kilit dış editörleri yönetmez ve kesinti sonrası elle kontrol gerektirebilir.
+
+## 12.1 temel kapsam kapanışı
+
+`init --scope user` ve `init --scope workspace --path <dizin>` kendi profil/config/veri alanlarını oluşturur; sonraki komutlarda kapsam seçimi açık yapılır. Tekrar init ayarları korur, yanlış kapsam reddedilir ve `--home` geriye uyumludur. Kapsamlar arasında otomatik ayar devralma yoktur; her biri bağımsız profildir. TypeScript CLI, versioned adapter portu/capability listesi, config migration ve npm pack ile çevrimdışı install kullanımı doğrulandı. Seçilmiş çekirdek modüllerin adapter bağımlılığı testi eklendi. 12.1 MVP temel kapsamı tamamlandı; 12.2 sırada. Bu kapanış gerçek platform konformansı veya npm public yayını anlamına gelmez; bunlar sırasıyla 12.3 ve 12.8 kapsamındadır.

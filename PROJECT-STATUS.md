@@ -13,7 +13,7 @@
 | 09 Skill & Tool Library | **Kullanıcı onaylı tasarım; skill/tool kurulmuş veya çalıştırılmış değil** | [09 kabul](stages/09-skill-tool-library/ACCEPTANCE.md) |
 | 10 Workflow & Collaboration Design | **Kullanıcı onaylı tasarım; açık riskler sürüyor** | [10 kabul](stages/10-workflow-collaboration/ACCEPTANCE.md) |
 | 11 Platform Adapter Design | **Kullanıcı onaylı tasarım; açık riskler sürüyor** | [11 kabul](stages/11-platform-adapters/ACCEPTANCE.md) |
-| 12 MVP Implementation | **Başladı; ilk offline dilim, MVP tamamlanmadı** | [12 checkpoint](stages/12-mvp-implementation/README.md) |
+| 12 MVP Implementation | **12.1 temel kapsamı tamamlandı; 12.2 sırada, MVP tamamlanmadı** | [12 checkpoint](stages/12-mvp-implementation/README.md) |
 | 13 Evaluation & Certification | Başlatılmadı | [Özgün yol haritası](docs/governance/PROJECT-ROADMAP-AND-CHAT-PROMPTS.md) |
 
 Kullanıcı 11 platform adaptörü tasarımını onayladı; 12'ye geçmeden önce açık kararların önerilerle sunulmasını istedi. 10'da insan gözetimli pilot, bağımsız review ve unknown-outcome recovery olmak üzere üç tasarım akışı; 11 durum/14 transition, delegation, CAS, budget ve approval sınırları belirlendi. Bunlar gerçek workflow, agent/tool execution, insan onayı, güvenlik veya sertifikasyon kanıtı değildir. Önceki kaynak, bağımsız reviewer, platform ve runtime riskleri sürer.
@@ -48,6 +48,8 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 
 12.7 için proje bazında kaynaklı ders adayı kaydı ve basit anahtar sözcük araması eklendi. Kayıtlar SQLite'tadır; Markdown vault, onay akışı, indeksli retrieval ve otomatik context entegrasyonu henüz yoktur.
 
-12.1 sıradaki dilim: `capabilities` komutuyla sürümlü platform yetenek listesi eklendi. Bu liste kurulum veya platform uygunluğunu doğrulamaz. Gerçek yetenek doğrulama ve diğer paket/çekirdek kabul koşulları açık; 12.1 tamamlanmış değildir.
+12.1 kapsamında `capabilities` komutuyla sürümlü platform yetenek listesi eklendi. Bu liste kurulum veya platform uygunluğunu doğrulamaz; gerçek platform doğrulaması 12.3 kapsamındadır.
 
-12.1 yapılandırma geçişi: v1 → v2 dönüşümü, açık `migrate-config` komutu, tam v1 yedeği, yazma kilidi ve geçersiz/bilinmeyen sürümlerin reddi eklendi. Gerçek capability doğrulama ve 12.1'in diğer paket/çekirdek kabul koşulları açık kalır.
+12.1 yapılandırma geçişi: v1 → v2 dönüşümü, açık `migrate-config` komutu, tam v1 yedeği, yazma kilidi ve geçersiz/bilinmeyen sürümlerin reddi eklendi.
+
+12.1 kullanıcı/workspace profil seçimi, ayrı veri kökleri, versioned adapter portu ve çevrimdışı npm pack/install testi tamamlandı. Profiller birbirinden bağımsızdır; otomatik user → workspace ayar mirası yoktur. Gerçek platform yetenek/uyumluluk doğrulaması 12.3'e aittir. Sırada 12.2 proje ve iş yaşam döngüsünün kalan kabul koşulları vardır.

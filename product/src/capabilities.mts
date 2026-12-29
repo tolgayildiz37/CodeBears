@@ -1,9 +1,11 @@
 import { RUNTIMES, STAGES, type Runtime } from './config.mjs';
+import { ADAPTER_CONTRACT_VERSION } from './ports.mjs';
 
 /** Describes CodeBears capabilities, not installation or provider conformance. */
 export function capabilityRegistry() {
   return {
     contractVersion:'1.0.0',
+    adapterContractVersion:ADAPTER_CONTRACT_VERSION,
     stageRouting:[...STAGES],
     runtimes:RUNTIMES.map((id:Runtime)=>({
       id,

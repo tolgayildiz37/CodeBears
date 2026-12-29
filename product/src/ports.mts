@@ -1,4 +1,5 @@
 import type { Runtime, Stage } from './config.mjs';
+export const ADAPTER_CONTRACT_VERSION = '1.0.0';
 
 // The adapter interface is a design boundary, not an execution grant.
 export interface AdapterCapabilities {

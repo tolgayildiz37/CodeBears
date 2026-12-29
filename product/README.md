@@ -13,6 +13,17 @@ node dist/cli.mjs --home ./workspace dashboard
 
 Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScript `strict` denetimi etkindir. 12 tamamlanmış değildir.
 
+### Kullanıcı ve workspace kurulumu
+
+```powershell
+codebears init --scope user
+codebears init --scope workspace --path "C:\Users\Tolga\Desktop\CodeBears Workstation"
+codebears --scope user config
+codebears --scope workspace --path "C:\Users\Tolga\Desktop\CodeBears Workstation" set-route implementation opencode
+```
+
+User kapsamının veri kökü kullanıcının `.codebears` dizinidir; workspace kapsamının kökü seçilen dizindir. Her kapsam kendi `profile.json`, `config.json` ve SQLite verisini tutar. Workspace ayarları kullanıcı profilinden otomatik miras alınmaz; bu sürümde kapsamlar bağımsızdır. `--scope workspace --path` her komutta açıkça seçilir. Daha önce kullanılan `--home <dizin>` ayrı, geriye uyumlu veri kökü olarak çalışır ve `--scope` ile birlikte kullanılamaz. Tekrar `init` ayarları değiştirmez; başka kapsamın profil dizini veya geçersiz konfigürasyon reddedilir. npm paketinin kurulumu veri profilinden ayrıdır; `init` hedef projelere dosya yerleştirmez.
+
 `capabilities` bu CodeBears sürümünde hangi platformların rotalanabildiğini, manuel devir ve sürüm kontrolünün nerede bulunduğunu gösterir. `contractVersion` bu listenin biçiminin sürümüdür. Liste yerel CLI kurulumunu, hesap erişimini veya gerçek platform uyumluluğunu kontrol etmez; otomatik yürütme ve gerçek bağımsız review henüz kullanılabilir gösterilmez.
 
 ### Yapılandırma sürümü ve geçiş
