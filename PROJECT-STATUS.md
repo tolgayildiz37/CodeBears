@@ -58,4 +58,6 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 
 12.2 için 14 geçişi, CAS revision, guard reddi ve terminal/tutarlı fixture gözlemiyle unknown reconciliation uygulayan ayrı fixture defteri eklendi. Gerçek iş state'i değişmez; gerçek authority ve gerçek dış etki uzlaştırma henüz yoktur. Fixture kapsamından sonra sıradaki ürün geliştirme 12.3 adaptörleridir; 12.2'nin gerçek otorite/pilot koşulları açık kalır.
 
-12.3 kapsamında Codex/OpenCode ağsız fixture yürütücüsüne prompt ve context aktarımı, terminal olay doğrulaması ve açık komutla kurulabilen host skill eklendi. Skill keşfi/gerçek sohbet kullanımı ve iki platformda gerçek yetkili görev/approval/usage conformance doğrulanmadı. 12.3 tamamlanmadı.
+12.3 kapsamında Codex/OpenCode ağsız fixture yürütücüsüne prompt ve context aktarımı, terminal olay doğrulaması ve açık komutla kurulabilen host skill eklendi. Gerçek sohbet kullanımı ve iki platformda gerçek yetkili görev/approval/usage conformance doğrulanmadı. 12.3 tamamlanmadı.
+
+12.3 ücretsiz gerçek platform kontrolünde yerel Codex CLI 0.180.0 ve OpenCode CLI 2.6.7 sürümleri görüldü; Codex ChatGPT oturumu açık. İzole OpenCode 2.6.7 sunucusu ağsız API üzerinden paketli CodeBears skill'ini keşfetti. Her iki CLI'nın yardım çıktısında gerekli komut seçenekleri test edildi. Gerçek model görevi, hesap maliyet sınırları, iki platformun gerçek approval/usage/conformance sonuçları doğrulanmadı. OpenCode hesabında ücretsiz sağlayıcıya erişim bu kontrolde doğrulanamadı.

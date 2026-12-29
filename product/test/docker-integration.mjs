@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -12,6 +12,8 @@ import { probePlatform } from '../dist/platform-probe.mjs';
 import { checkoutLinkedWorktree } from '../dist/linked-checkout.mjs';
 import { existsSync } from 'node:fs';
 import { CliRuntimeAdapter, NetworklessDockerRunner } from '../dist/runtime-adapters.mjs';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
 
 const checkoutImage=process.env.CODEBEARS_CHECKOUT_IMAGE;
 const fixtureImage=process.env.CODEBEARS_FIXTURE_IMAGE;
@@ -64,5 +66,24 @@ test('real platform CLI version probes remain networkless and do not run tasks',
  for(const runtime of ['codex','opencode']) {
   const result=probePlatform(runtime,platformImage);
   assert.equal(result.network,'none');assert.equal(result.operation,'VERSION_ONLY');assert.equal(result.taskExecution,'NOT_RUN');
+ }
+});
+test('real Codex and OpenCode CLIs expose the configured command options offline', {skip:!platformImage}, ()=>{
+ const run=(runtime,...args)=>execFileSync('docker',['run','--rm','--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','64','--memory','256m','--user','65532:65532','--tmpfs','/tmp:rw,noexec,nosuid,size=64m','--env','HOME=/tmp','--entrypoint',runtime,platformImage,...args],{encoding:'utf8',timeout:30000,windowsHide:true});
+ const codex=run('codex','exec','--help'),opencode=run('opencode','run','--help');
+ for(const option of ['--json','--sandbox']) assert.ok(codex.includes(option),`codex missing ${option}`);
+ for(const option of ['--format','--file','--standalone']) assert.ok(opencode.includes(option),`opencode missing ${option}`);
+});
+test('real OpenCode CLI discovers the packaged skill without model calls', {skip:!platformImage}, ()=>{
+ const skill=fileURLToPath(new URL('../skills/codebears',import.meta.url));
+ if(skill.includes(','))throw new Error('Docker mount does not support comma in skill path');
+ const script=readFileSync(new URL('./opencode-skill-probe.cjs',import.meta.url),'utf8');
+ const runId=randomUUID(),name=`codebears-skill-probe-${runId}`;
+ const args=['run','--rm','--interactive','--name',name,'--label',`io.codebears.run=${runId}`,'--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','128','--memory','512m','--user','65532:65532','--tmpfs','/tmp:rw,nosuid,size=128m','--mount',`type=bind,src=${skill},dst=/bundle,readonly`,'--entrypoint','node',platformImage,'-'];
+ try {
+  const result=JSON.parse(execFileSync('docker',args,{input:script,encoding:'utf8',timeout:20000,windowsHide:true}));
+  assert.equal(result.httpStatus,200);assert.equal(result.codebearsSkill,'DISCOVERED');assert.equal(result.modelCalls,'NONE');assert.equal(result.network,'none');
+ } finally {
+  try {const label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',timeout:5000,stdio:['ignore','pipe','ignore'],windowsHide:true}).trim();if(label===runId)execFileSync('docker',['rm','--force',name],{timeout:5000,stdio:'ignore',windowsHide:true});}catch{/* already removed */}
  }
 });
