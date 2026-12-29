@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { openStore, registerProject, createJob, getProjects, getJobs, getJob, cancelDraft, setDraftSpec, getDraftSpec } from './store.mjs';
+import { openStore, registerProject, createJob, getProjects, getJobs, getJob, getJobHistory, cancelDraft, setDraftSpec, getDraftSpec, setDraftPlan, getDraftPlan } from './store.mjs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -22,6 +22,8 @@ import { manualPacket, recordManualStage } from './manual-handoff.mjs';
 import { addLesson, searchLessons } from './vault.mjs';
 import { capabilityRegistry } from './capabilities.mjs';
 import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
+import { inspectWorktree } from './worktree-status.mjs';
+import { inspectTransition } from './workflow-check.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
@@ -29,6 +31,10 @@ Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|ada
 Kurulum: init --scope user | init --scope workspace --path DIZIN
 Seçim: codebears --scope user <komut> | codebears --scope workspace --path DIZIN <komut>
 İşleri listele: jobs [proje-id]
+Plan: set-plan <iş-id> <revision> <plan.json> | plan <iş-id>
+İş geçmişi: job-history <iş-id>
+Worktree gözlemi: worktree-status <iş-id>
+Durum geçişi inceleme: transition-check <iş-id> <revision> <hedef-durum>
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Yetenekler: capabilities
@@ -52,7 +58,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','set-spec','spec','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','worktree-status','transition-check','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -73,14 +79,19 @@ try {
    case 'new-job': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve başlık gerekli'); result=createJob(db,rest[0],rest.slice(1).join(' '));break;
    case 'jobs': result=getJobs(db,rest[0]);break;
    case 'job': result=getJob(db,rest[0]); if(!result) throw new Error('İş bulunamadı'); break;
+   case 'job-history': if(!rest[0])throw new Error('İş ID gerekli');result=getJobHistory(db,rest[0]);break;
    case 'set-spec': if(!rest[0] || !/^\d+$/.test(rest[1]??'') || !rest[2]) throw new Error('İş ID, revision ve JSON dosyası gerekli'); result=setDraftSpec(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'spec': if(!rest[0]) throw new Error('İş ID gerekli'); result=getDraftSpec(db,rest[0]); if(!result) throw new Error('Spec bulunamadı');break;
+   case 'set-plan': if(!rest[0] || !/^\d+$/.test(rest[1]??'') || !rest[2]) throw new Error('İş ID, revision ve plan JSON gerekli');result=setDraftPlan(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
+   case 'plan': if(!rest[0])throw new Error('İş ID gerekli');result=getDraftPlan(db,rest[0]);if(!result)throw new Error('Plan bulunamadı');break;
    case 'handoff': if(!rest[0]) throw new Error('İş ID gerekli'); result=draftHandoff(db,rest[0],readConfig(home));break;
    case 'manual-packet': if(!rest[0]||!rest[1]) throw new Error('İş ID ve aşama gerekli');result=manualPacket(db,rest[0],rest[1],readConfig(home));break;
    case 'manual-record': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2]||!rest[3]||!rest[4]) throw new Error('İş ID, revision, aşama, platform ve özet dosyası gerekli');result=recordManualStage(db,rest[0],Number(rest[1]),rest[2],rest[3],readFileSync(rest[4],'utf8'));break;
    case 'vault-add': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve ders JSON dosyası gerekli');result=addLesson(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
    case 'vault-search': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve arama gerekli');result=searchLessons(db,rest[0],rest.slice(1).join(' '));break;
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
+   case 'worktree-status': if(!rest[0])throw new Error('İş ID gerekli');result=inspectWorktree(db,home,rest[0]);break;
+   case 'transition-check': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=inspectTransition(db,rest[0],Number(rest[1]),rest[2]);break;
    case 'checkout-snapshot': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=isolatedCheckout(db,home,rest[0],rest[1]);break;
    case 'checkout-linked': if(!rest[0] || !rest[1]) throw new Error('İş ID ve image ID gerekli'); result=checkoutLinkedWorktree(db,home,rest[0],rest[1]);break;
    case 'adapter-fixture': if(!rest[0] || !rest[1] || !rest[2]) throw new Error('İş ID, runtime ve image ID gerekli'); result=runFixtureAdapter(db,home,rest[0],rest[1],rest[2]);break;

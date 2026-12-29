@@ -36,9 +36,11 @@ CodeBears yazma işlemleri `config.lock` ile birbirini dışlar. İşlem beklenm
 
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.
 
-`map-project <proje-id>` Git tarafından listelenen dosya adlarının salt okunur haritasını çıkarır; dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve symlink'leri atlar. Bu ilk harita tam kod analizi veya güvenlik izolasyonu değildir.
+`map-project <proje-id>` kayıtlı Git kökü ve ortak metadata kimliğini kontrol eder; dosya adları, HEAD, branch, dirty durumu ve durum/harita hash'lerini salt okunur döndürür. Dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve proje dışına çıkan yolları atlar. Hash'ler dosya içerik hash'i değildir; aynı dosyadaki farklı içerik değişiklikleri aynı Git durumuna sahip olabilir. Harita tam kod analizi veya güvenlik izolasyonu değildir.
 
 `handoff <iş-id>` kapsamı ve kabul kriterleri kaydedilmiş bir DRAFT iş için proje haritasını, rotaları ve içerik hash'ini üretir. Çıktı veri aktarımıdır; platformu başlatmaz ve yetki sağlamaz.
+
+`set-plan <iş-id> <revision> <plan.json>` taslak spec için `{"steps":["Uygula","Test et"]}` biçiminde plan kaydeder; `plan <iş-id>` planı ve `job-history <iş-id>` revizyon olayları ile kayıtlı spec/plan anlık görüntülerini gösterir. Eski revision reddedilir; spec güncellenince mevcut plan geçersizleşir ama geçmiş korunur. Geçmiş özelliğinden önce kaydedilen ve artık mevcut olmayan eski sürümler geri oluşturulamaz. `transition-check <iş-id> <revision> <hedef>` onaylı durum makinesindeki guard'ları gösterir; güvenilir otorite bağlanmadığından bilinmeyen guard'lar BLOCKED kalır ve durum değişmez.
 
 ### Platformlar arasında manuel çalışma
 
@@ -61,7 +63,7 @@ Paket, ayarlı platformu, işi, kapsamı, önceki kullanıcı özetlerini ve var
 
 `vault-add <proje-id> <ders.json>` kaynaklı bir ders adayını yerel veritabanında saklar. Örnek JSON: `{"title":"Checkout hatası","body":"Worktree yolunu kontrol et","keywords":["git","worktree"],"source":"review kaydı 123"}`. `vault-search <proje-id> <kelimeler>` yalnız seçilen projenin eşleşen ders adaylarını döndürür. Sonuçlar otomatik olarak prompt'a veya güvenilir policy'ye eklenmez. Bu başlangıç, Markdown vault, onay yaşam döngüsü, tam metin indeksleme ve otomatik retrieval değildir.
 
-`prepare-worktree <iş-id>` kullanıcı tarafından açıkça çağrıldığında commit'i olan kayıtlı Git projesi için çalışma alanında ayrılmış bir Git worktree kaydı oluşturur. **Bu ilk sürüm checkout yapmaz** (`PREPARED_NO_CHECKOUT`); kaynak dosyaları içermez ve güvenlik sandbox'ı değildir. Git işlemi belirsiz kalırsa kayıt UNKNOWN olur ve otomatik tekrar edilmez. Her iş için tek worktree kaydı tutulur; cleanup/reconciliation henüz uygulanmadı.
+`prepare-worktree <iş-id>` kullanıcı tarafından açıkça çağrıldığında commit'i olan kayıtlı Git projesi için çalışma alanında ayrılmış bir Git worktree kaydı oluşturur. Kaynak branch ve dirty gözlemi kaydedilir; yalnız commit temel alınır, commit edilmemiş değişiklikler taşınmaz. **Bu adım checkout yapmaz** (`PREPARED_NO_CHECKOUT`); kaynak dosyaları içermez ve güvenlik sandbox'ı değildir. Git işlemi belirsiz kalırsa kayıt UNKNOWN olur ve otomatik tekrar edilmez. `worktree-status <iş-id>` salt okunur gözlem sunar; bu gözlem unknown sonucu otomatik uzlaştırmaz. Her iş için tek worktree kaydı tutulur; cleanup ve güvenilir reconciliation henüz uygulanmadı.
 
 `checkout-linked <iş-id> <image-sha256>` hazırlanan bağlı worktree'yi ağsız, kısıtlı Docker konteynerinde checkout eder. Git nesneleri salt okunur, yalnız ilgili worktree metadata ve dosyaları yazılabilir bağlanır. Symlink/submodule içeren commit'ler, boş olmayan worktree'ler veya doğrulanamayan Git metadata yolları reddedilir. İmajın güvenilirliğini kullanıcı/dağıtım politikası sağlamalıdır. Bu checkout agent izolasyonunun tamamlandığını veya bir işlem yetkisi verildiğini göstermez; hata durumunda otomatik tekrar yoktur.
 

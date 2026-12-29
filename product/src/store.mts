@@ -12,7 +12,10 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL UNIQUE, git_common_dir TEXT NOT NULL, registered_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, state TEXT NOT NULL, revision INTEGER NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_specs(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, scope TEXT NOT NULL, acceptance_json TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS job_plans(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, steps_json TEXT NOT NULL, revision INTEGER NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS job_artifacts(job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, kind TEXT NOT NULL, content_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(job_id,revision,kind));
     CREATE TABLE IF NOT EXISTS worktrees(id TEXT PRIMARY KEY, job_id TEXT NOT NULL UNIQUE REFERENCES jobs(id), path TEXT NOT NULL UNIQUE, commit_hash TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS worktree_sources(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), branch TEXT, dirty INTEGER NOT NULL, status_hash TEXT NOT NULL, map_hash TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS isolated_checkouts(id TEXT PRIMARY KEY, worktree_id TEXT NOT NULL UNIQUE REFERENCES worktrees(id), path TEXT NOT NULL UNIQUE, image_id TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_adapter_runs(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), runtime TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_reviews(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, artifact_hash TEXT NOT NULL, findings_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
@@ -61,10 +64,15 @@ export function setDraftSpec(db: DatabaseSync, id: string, expectedRevision: num
   if (!spec || typeof spec.scope!=='string' || !spec.scope.trim() || !Array.isArray(spec.acceptanceCriteria) || !spec.acceptanceCriteria.length || spec.acceptanceCriteria.some(x=>typeof x!=='string'||!x.trim())) throw new Error('Kapsam ve en az bir kabul kriteri gerekli');
   db.exec('BEGIN IMMEDIATE');
   try {
+    const priorSpec=getDraftSpec(db,id), priorPlan=getDraftPlan(db,id);
     const result=db.prepare("UPDATE jobs SET revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
     if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
     const now=new Date().toISOString();
+    if(priorSpec)db.prepare('INSERT OR IGNORE INTO job_artifacts VALUES(?,?,?,?,?)').run(id,expectedRevision,'SPEC',JSON.stringify(priorSpec),now);
+    if(priorPlan)db.prepare('INSERT OR IGNORE INTO job_artifacts VALUES(?,?,?,?,?)').run(id,expectedRevision,'PLAN',JSON.stringify(priorPlan),now);
     db.prepare('INSERT INTO job_specs(job_id,schema_version,scope,acceptance_json,updated_at) VALUES (?,1,?,?,?) ON CONFLICT(job_id) DO UPDATE SET schema_version=1,scope=excluded.scope,acceptance_json=excluded.acceptance_json,updated_at=excluded.updated_at').run(id,spec.scope.trim(),JSON.stringify(spec.acceptanceCriteria),now);
+    db.prepare('INSERT INTO job_artifacts VALUES(?,?,?,?,?)').run(id,expectedRevision+1,'SPEC',JSON.stringify({scope:spec.scope.trim(),acceptanceCriteria:spec.acceptanceCriteria}),now);
+    db.prepare('DELETE FROM job_plans WHERE job_id=?').run(id);
     db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,expectedRevision+1,'SPEC_UPDATED',now);
     db.exec('COMMIT');return getJob(db,id);
   } catch(e) {db.exec('ROLLBACK');throw e;}
@@ -73,6 +81,29 @@ export function getDraftSpec(db: DatabaseSync, id:string): JobSpec | null {
   const row=db.prepare('SELECT scope,acceptance_json FROM job_specs WHERE job_id=?').get(id);
   if (!row || typeof row.scope!=='string' || typeof row.acceptance_json!=='string') return null;
   return {scope:row.scope,acceptanceCriteria:JSON.parse(row.acceptance_json) as string[]};
+}
+export interface JobPlan { steps:string[] }
+export function setDraftPlan(db:DatabaseSync,id:string,expectedRevision:number,plan:JobPlan) {
+  if(!plan || !Array.isArray(plan.steps) || !plan.steps.length || plan.steps.length>100 || plan.steps.some(s=>typeof s!=='string'||!s.trim()||s.length>4000)) throw new Error('En az bir geçerli plan adımı gerekli');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    if(!getDraftSpec(db,id))throw new Error('Önce iş kapsamı ve kabul kriterleri gerekli');
+    const r=db.prepare("UPDATE jobs SET revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    if(r.changes!==1)throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
+    const now=new Date().toISOString();
+    db.prepare('INSERT INTO job_plans(job_id,schema_version,steps_json,revision,updated_at) VALUES(?,1,?,?,?) ON CONFLICT(job_id) DO UPDATE SET schema_version=1,steps_json=excluded.steps_json,revision=excluded.revision,updated_at=excluded.updated_at').run(id,JSON.stringify(plan.steps.map(s=>s.trim())),expectedRevision+1,now);
+    db.prepare('INSERT INTO job_artifacts VALUES(?,?,?,?,?)').run(id,expectedRevision+1,'PLAN',JSON.stringify({steps:plan.steps.map(s=>s.trim())}),now);
+    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES(?,?,?,?)').run(id,expectedRevision+1,'PLAN_UPDATED',now);
+    db.exec('COMMIT');return getJob(db,id);
+  } catch(e){db.exec('ROLLBACK');throw e;}
+}
+export function getDraftPlan(db:DatabaseSync,id:string):JobPlan|null {
+ const row=db.prepare('SELECT steps_json FROM job_plans WHERE job_id=?').get(id);
+ return row && typeof row.steps_json==='string'?{steps:JSON.parse(row.steps_json) as string[]}:null;
+}
+export function getJobHistory(db:DatabaseSync,id:string) {
+ if(!getJob(db,id))throw new Error('İş bulunamadı');
+ return {events:db.prepare('SELECT revision,event,at FROM events WHERE job_id=? ORDER BY revision').all(id),artifacts:db.prepare('SELECT revision,kind,content_json,recorded_at FROM job_artifacts WHERE job_id=? ORDER BY revision,kind').all(id).map(r=>({revision:r.revision,kind:r.kind,content:JSON.parse(r.content_json as string),recordedAt:r.recorded_at}))};
 }
 // Drafts can be cancelled; transitions requiring actual identity, gates or independent
 // evidence are deliberately unavailable until a trustworthy enforcement path exists.
