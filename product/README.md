@@ -46,6 +46,14 @@ Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi",
 
 `fixture-workflow-start <iş-id> <iş-revision>` test için ayrı bir durum makinesi oluşturur. `fixture-workflow-step <json>` örnek biçimi: `{"id":"fixture-id","revision":0,"to":"READY","guards":{"scope_defined":true,"risk_classified":true,"policy_version_bound":true,"budget_and_limits_set":true,"mandatory_capabilities_planned":true}}`. Revision kontrolü içeride yapılır. `fixture-workflow-observe <json>` örnek biçimi: `{"id":"fixture-id","revision":3,"observation":{"result":"ABSENT","terminal":true,"consistent":true,"evidence":"fixture:observation"}}`. Örnek gözlem yalnız test defteridir; gerçek dış sistemin durumu değildir. `fixture-workflow <id>` geçmişi, `fixture-workflow-cancel <id> <revision>` test iptalini gösterir. Gerçek iş değişmez ve gerçek kabul verilmez. Gerçek OUTCOME_UNKNOWN sonucu bu komutlarla uzlaştırılmış veya tekrar denenebilir sayılmaz.
 
+### Fixture review ve model değerlendirmesi
+
+`fixture-eval-start <json>` bir iş için test değerlendirmesi açar. Girdi alanları: `jobId`, `revision`, 64 karakterlik `initialArtifactHash` ve `policyHash`, `category`, `model`, `modelVersion`, `provider`, `runtime`, `rubricVersion`, `harnessVersion`, `producer`, `reviewer`. Bilinmeyen model/provider sürümü için `UNKNOWN` kullanılır; producer ve reviewer farklı referanslar olmalıdır. Bunlar gerçek kimlik kanıtı değildir.
+
+`fixture-eval-round <json>` girdisi `id`, `artifactHash`, `policyHash`, `result` (`PASS`/`FAIL`) ve `findings` içerir. Her bulguda `fingerprint`, `severity` (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), `adjudication` (`confirmed`, `disputed`, `false_positive`, `unverified`) ve `lifecycle` (`OPEN`, `RESOLVED`) gerekir. En fazla iki tur kaydedilir. Son bilinen değerlendirmede doğrulanmış farklı High/Critical bulgular sayılır; beş bulgudaki uyarı akışı tek başına durdurmaz. Fingerprint'ler dışarıdan sağlanır; gerçek bulgu doğrulaması yapılmaz.
+
+`fixture-eval-finish <json>` `id`, `outcome`, `artifactHash`, `policyHash`, `checksPassed`, `humanApproved` alanlarını alır. Testte PASS için son review PASS, güncel artifact/policy ve iki fixture gate gerekir; ikinci review sonrası artifact değişmişse sonuç BLOCKED olur. `fixture-eval-report` kategori, model/sürüm, provider, runtime, rubric ve harness gruplarını gösterir; başarı oranı `PASS/(PASS+FAIL)` olarak hesaplanır. BLOCKED, CANCELLED, NOT_EVALUATED, süren ve değişmiş iş revizyonları paydadan ayrıdır. Bu kayıtlar fixture verisidir; gerçek bağımsız review, insan kararı, model puanı veya görev kabulü değildir.
+
 ### Platformlar arasında manuel çalışma
 
 İşi `jobs [proje-id]` ile bulun ve `spec` ile kapsamını kontrol edin. Örnek sıra:
