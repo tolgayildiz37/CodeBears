@@ -20,6 +20,8 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, event TEXT NOT NULL, at TEXT NOT NULL, UNIQUE(job_id,revision));
     CREATE TABLE IF NOT EXISTS findings(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), fingerprint TEXT NOT NULL, severity TEXT NOT NULL, status TEXT NOT NULL, UNIQUE(job_id,fingerprint));
     CREATE TABLE IF NOT EXISTS usage_events(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), provider TEXT NOT NULL, source TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, cache_read INTEGER, cache_write INTEGER, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS manual_handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), job_revision INTEGER NOT NULL, stage TEXT NOT NULL, runtime TEXT NOT NULL, summary TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(job_id,job_revision,stage));
+    CREATE TABLE IF NOT EXISTS vault_lessons(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, body TEXT NOT NULL, keywords_json TEXT NOT NULL, source TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL);
   `);
   return db;
 }
@@ -51,6 +53,9 @@ export function createJob(db: DatabaseSync, projectId: string, title: string) {
 }
 export function getJob(db: DatabaseSync,id: string) { return db.prepare('SELECT * FROM jobs WHERE id=?').get(id) ?? null; }
 export function getProjects(db: DatabaseSync) { return db.prepare('SELECT * FROM projects ORDER BY registered_at').all(); }
+export function getJobs(db: DatabaseSync, projectId?: string) {
+  return projectId ? db.prepare('SELECT * FROM jobs WHERE project_id=? ORDER BY created_at, id').all(projectId) : db.prepare('SELECT * FROM jobs ORDER BY created_at, id').all();
+}
 export interface JobSpec { scope: string; acceptanceCriteria: string[] }
 export function setDraftSpec(db: DatabaseSync, id: string, expectedRevision: number, spec: JobSpec) {
   if (!spec || typeof spec.scope!=='string' || !spec.scope.trim() || !Array.isArray(spec.acceptanceCriteria) || !spec.acceptanceCriteria.length || spec.acceptanceCriteria.some(x=>typeof x!=='string'||!x.trim())) throw new Error('Kapsam ve en az bir kabul kriteri gerekli');

@@ -1,0 +1,36 @@
+import type { DatabaseSync } from 'node:sqlite';
+import { getJob, getDraftSpec } from './store.mjs';
+import { STAGES, type Stage, type WorkstationConfig } from './config.mjs';
+
+function context(db:DatabaseSync, jobId:string, stage:string) {
+  if (!STAGES.includes(stage as Stage)) throw new Error('Aşama planning, implementation veya review olmalı');
+  const job=getJob(db,jobId), spec=getDraftSpec(db,jobId);
+  if (!job || job.state!=='DRAFT' || !spec || typeof job.revision!=='number') throw new Error('Spec içeren güncel DRAFT iş gerekli');
+  const previous=db.prepare('SELECT stage,runtime,summary,created_at FROM manual_handoffs WHERE job_id=? AND job_revision=? ORDER BY id').all(jobId,job.revision);
+  const index=STAGES.indexOf(stage as Stage);
+  if (index>0 && !previous.some(row=>row.stage===STAGES[index-1])) throw new Error('Önceki aşamanın manuel kaydı gerekli');
+  return {job,spec,previous};
+}
+
+/** Transfer data for a human-controlled platform session; no execution or approval is implied. */
+export function manualPacket(db:DatabaseSync, jobId:string, stage:string, config:WorkstationConfig) {
+  const {job,spec,previous}=context(db,jobId,stage);
+  const worktree=db.prepare('SELECT path,commit_hash,state FROM worktrees WHERE job_id=?').get(jobId) ?? null;
+  const project=db.prepare('SELECT name,path FROM projects WHERE id=?').get(job.project_id as string);
+  return {schemaVersion:1, mode:'MANUAL', stage, runtime:config.routes[stage as Stage], job:{id:job.id,title:job.title,revision:job.revision}, project, spec, worktree,
+    worktreeReady:worktree?.state==='CHECKED_OUT_LINKED', priorStages:previous,
+    instructions: stage==='planning'?'Kapsam ve kabul kriterlerine göre uygulanabilir bir plan hazırlayın.':stage==='implementation'?'Planı ve kapsamı izleyerek ayrılmış çalışma ağacında uygulayın.':'Değişiklikleri bağımsız inceleyin; bulguları ve doğrulamayı açıkça kaydedin.',
+    notice:'Manuel aktarım; platform çalıştırmaz, inceleme veya onay doğrulamaz. Çıktıyı paylaşmadan önce hassas bilgileri kontrol edin.', acceptanceGranted:false} as const;
+}
+
+export function recordManualStage(db:DatabaseSync, jobId:string, revision:number, stage:string, runtime:string, summary:string) {
+  if (!Number.isSafeInteger(revision) || revision<0 || typeof summary!=='string' || !summary.trim() || summary.length>20000 || typeof runtime!=='string' || !runtime.trim() || runtime.length>100) throw new Error('Geçerli revision, platform ve özet gerekli');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const {job}=context(db,jobId,stage);
+    if(job.revision!==revision) throw new Error('İş revision değişti; güncel paketi hazırlayın');
+    db.prepare('INSERT INTO manual_handoffs(job_id,job_revision,stage,runtime,summary,created_at) VALUES(?,?,?,?,?,?)').run(jobId,revision,stage,runtime.trim(),summary.trim(),new Date().toISOString());
+    db.exec('COMMIT');
+    return {jobId,revision,stage,runtime:runtime.trim(),source:'USER_REPORTED',acceptanceGranted:false} as const;
+  } catch(e) {db.exec('ROLLBACK');throw e;}
+}

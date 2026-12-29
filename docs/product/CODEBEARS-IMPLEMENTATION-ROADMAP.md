@@ -1,6 +1,6 @@
 # CodeBears — 12 öncesi son plan ve uygulama yol haritası
 
-**Durum:** Plan kullanıcı incelemesinde. 01–11 tasarımları onaylı; 12 BAŞLAMADI. 5-bulgu uyarısı onaylı, görsel token/OTel gereksinimi kullanıcı tarafından istendi. Tarihler/süreler belirlenmedi; bağımlılıklar ve sınırlamalar aşağıdadır. [10–11 uzlaştırması ve açık kararlar](10-11-RECONCILIATION-AND-OPEN-DECISIONS.md).
+**Durum:** Plan onaylandı; 01–11 tasarımları onaylı ve 12 geliştirmesi devam ediyor. Aşağıdaki tablo hedef kapsamıdır; gerçekleşen durum için [12 checkpoint](../../stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md) ve [proje durumu](../../PROJECT-STATUS.md) esas alınır. 5-bulgu uyarısı onaylıdır. Tarihler/süreler belirlenmedi. [10–11 uzlaştırması ve açık kararlar](10-11-RECONCILIATION-AND-OPEN-DECISIONS.md).
 
 | Adım | İş / çıktı | Bitiş kanıtı ve bağımlılık |
 |---|---|---|

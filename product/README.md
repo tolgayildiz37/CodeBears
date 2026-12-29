@@ -1,6 +1,6 @@
 # CodeBears — 12.1 başlangıç dilimi
 
-Yerel, private npm paket adayı. Node.js 24+ ve Git gerektirir. TypeScript kaynakları `npm run build` ile derlenir ve `node:sqlite` kullanır. Bu sürüm proje kaydı, DRAFT işi ve spec, revision kontrollü değişiklikler, kalıcı aşama yönlendirmesi, kullanıcı tarafından sağlanan usage JSON kaydı ve yerel dashboard sunar. Yönlendirme konfigürasyonu gerçek agent yetkisi veya çalıştırma sağlamaz. Varsayılan model çağrısı ve dış ağ yoktur; bağımsız reviewer, ajan yürütümü, worktree, gerçek policy enforcement ve OpenTelemetry henüz uygulanmadı. Dashboard sağlayıcı filtresi ve basit cache grafiğiyle sınırlıdır.
+Yerel, private npm paket adayı. Node.js 24+ ve Git gerektirir. TypeScript kaynakları `npm run build` ile derlenir ve `node:sqlite` kullanır. Proje kaydı, DRAFT işi ve spec, revision kontrollü değişiklikler, manuel aşama devri, yönlendirme, bağlı worktree checkout, kullanım verisi kaydı ve ilk yerel dashboard sunar. Yönlendirme gerçek agent yetkisi veya çalıştırma sağlamaz. Gerçek bağımsız review, ajan yürütümü, gerçek policy enforcement ve OpenTelemetry henüz tamamlanmadı. Dashboard sağlayıcı filtresi ve basit cache grafiğiyle sınırlıdır.
 
 ```powershell
 npm test
@@ -20,6 +20,27 @@ Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi",
 `map-project <proje-id>` Git tarafından listelenen dosya adlarının salt okunur haritasını çıkarır; dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve symlink'leri atlar. Bu ilk harita tam kod analizi veya güvenlik izolasyonu değildir.
 
 `handoff <iş-id>` kapsamı ve kabul kriterleri kaydedilmiş bir DRAFT iş için proje haritasını, rotaları ve içerik hash'ini üretir. Çıktı veri aktarımıdır; platformu başlatmaz ve yetki sağlamaz.
+
+### Platformlar arasında manuel çalışma
+
+İşi `jobs [proje-id]` ile bulun ve `spec` ile kapsamını kontrol edin. Örnek sıra:
+
+```powershell
+codebears --home ./workspace manual-packet <iş-id> planning
+# Çıktıyı inceleyip planlama sohbetine aktarın; sonucu plan.txt dosyasına yazın.
+codebears --home ./workspace manual-record <iş-id> <revision> planning codex plan.txt
+codebears --home ./workspace manual-packet <iş-id> implementation
+# Geliştirme özetini implementation.txt dosyasına yazın.
+codebears --home ./workspace manual-record <iş-id> <revision> implementation opencode implementation.txt
+codebears --home ./workspace manual-packet <iş-id> review
+codebears --home ./workspace manual-record <iş-id> <revision> review codex review.txt
+```
+
+Paket, ayarlı platformu, işi, kapsamı, önceki kullanıcı özetlerini ve varsa worktree durumunu gösterir. Bir sonraki aşama için öncekinin kaydedilmesi gerekir; spec değişince eski revision kayıtları yeni akışta kullanılmaz. `worktreeReady: false` ise checkout tamamlanmamıştır. Özet ve platform adı kullanıcı beyanıdır; otomatik agent yürütümü, bağımsız review kanıtı veya iş kabulü değildir. Paylaşmadan önce dosya yollarını ve metindeki hassas bilgileri kontrol edin.
+
+### Vault başlangıcı
+
+`vault-add <proje-id> <ders.json>` kaynaklı bir ders adayını yerel veritabanında saklar. Örnek JSON: `{"title":"Checkout hatası","body":"Worktree yolunu kontrol et","keywords":["git","worktree"],"source":"review kaydı 123"}`. `vault-search <proje-id> <kelimeler>` yalnız seçilen projenin eşleşen ders adaylarını döndürür. Sonuçlar otomatik olarak prompt'a veya güvenilir policy'ye eklenmez. Bu başlangıç, Markdown vault, onay yaşam döngüsü, tam metin indeksleme ve otomatik retrieval değildir.
 
 `prepare-worktree <iş-id>` kullanıcı tarafından açıkça çağrıldığında commit'i olan kayıtlı Git projesi için çalışma alanında ayrılmış bir Git worktree kaydı oluşturur. **Bu ilk sürüm checkout yapmaz** (`PREPARED_NO_CHECKOUT`); kaynak dosyaları içermez ve güvenlik sandbox'ı değildir. Git işlemi belirsiz kalırsa kayıt UNKNOWN olur ve otomatik tekrar edilmez. Her iş için tek worktree kaydı tutulur; cleanup/reconciliation henüz uygulanmadı.
 

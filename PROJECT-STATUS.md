@@ -43,3 +43,7 @@ Sentetik pilot için ağsız kısıtlı Docker içinde ayrı snapshot checkout, 
 Kullanıcı reviewer rolünü seçilen agent'ın yürütmesini istedi. Review ve insan kararı için artifact/policy/revision bağlı fixture yaşam döngüsü ve yetkili evidence guard'ları eklendi; gerçek ayrı principal broker, gerçek review ve ACCEPTED halen BLOCKED. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
 
 GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixture testleri eklendi. Kullanıcı ayrı bot hesabı olmadığını belirtti; gerçek agent yürütme bağı, insan varlığı ve nihai kabul doğrulanmadı.
+
+12.3 için kullanıcı denetiminde manuel devir eklendi: planning → implementation → review paketleri, route seçimi, önceki aşama özeti ve spec revision kontrolü. `jobs` komutu işleri listeler. Aşama özetleri kullanıcı beyanıdır; canlı platform entegrasyonu, bağımsız review veya iş kabulü değildir. Diğer 12 işleri ve gerçek pilot açık kalır.
+
+12.7 için proje bazında kaynaklı ders adayı kaydı ve basit anahtar sözcük araması eklendi. Kayıtlar SQLite'tadır; Markdown vault, onay akışı, indeksli retrieval ve otomatik context entegrasyonu henüz yoktur.

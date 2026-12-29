@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+test('manual platform handoff enforces order and revision without granting acceptance',()=>{
+ const root=mkdtempSync(join(tmpdir(),'codebears-manual-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);
+ const cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));
+ const run=(...args)=>JSON.parse(execFileSync(process.execPath,[cli,'--home',home,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+ const project=run('add-project',repo,'Pilot'),job=run('new-job',project.id,'Add feature');
+ assert.equal(run('jobs',project.id)[0].id,job.id);assert.equal(run('jobs','other').length,0);
+ const spec=join(root,'spec.json');writeFileSync(spec,JSON.stringify({scope:'Add feature',acceptanceCriteria:['Tests pass']}));
+ run('set-spec',job.id,'0',spec);
+ assert.throws(()=>run('manual-packet',job.id,'implementation'));
+ let packet=run('manual-packet',job.id,'planning');assert.equal(packet.runtime,'codex');assert.equal(packet.worktreeReady,false);assert.equal(packet.acceptanceGranted,false);
+ const note=join(root,'note.txt');writeFileSync(note,'Plan: implement and test.');
+ assert.throws(()=>run('manual-record',job.id,'0','planning','codex',note));
+ assert.equal(run('manual-record',job.id,'1','planning','codex',note).source,'USER_REPORTED');
+ assert.throws(()=>run('manual-record',job.id,'1','planning','codex',note));
+ packet=run('manual-packet',job.id,'implementation');assert.equal(packet.runtime,'opencode');assert.match(packet.priorStages[0].summary,/Plan/);
+ assert.throws(()=>run('manual-packet',job.id,'review'));
+ writeFileSync(note,'Implemented in worktree; tests passed.');run('manual-record',job.id,'1','implementation','opencode',note);
+ packet=run('manual-packet',job.id,'review');assert.equal(packet.runtime,'codex');assert.equal(packet.priorStages.length,2);
+ writeFileSync(note,'Review completed.');assert.equal(run('manual-record',job.id,'1','review','codex',note).acceptanceGranted,false);
+ run('set-spec',job.id,'1',spec);assert.throws(()=>run('manual-packet',job.id,'implementation'));
+});
