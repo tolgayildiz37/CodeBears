@@ -13,6 +13,8 @@ node dist/cli.mjs --home ./workspace dashboard
 
 Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScript `strict` denetimi etkindir. 12 tamamlanmış değildir.
 
+`capabilities` bu CodeBears sürümünde hangi platformların rotalanabildiğini, manuel devir ve sürüm kontrolünün nerede bulunduğunu gösterir. `contractVersion` bu listenin biçiminin sürümüdür. Liste yerel CLI kurulumunu, hesap erişimini veya gerçek platform uyumluluğunu kontrol etmez; otomatik yürütme ve gerçek bağımsız review henüz kullanılabilir gösterilmez.
+
 İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
 
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.

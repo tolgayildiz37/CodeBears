@@ -20,6 +20,7 @@ import type { Runtime } from './config.mjs';
 import { GitHubApiReader, verifyGitHubPullRequestEvidence } from './github-review-evidence.mjs';
 import { manualPacket, recordManualStage } from './manual-handoff.mjs';
 import { addLesson, searchLessons } from './vault.mjs';
+import { capabilityRegistry } from './capabilities.mjs';
 
 const args=process.argv.slice(2);
 const help=`CodeBears 0.1.0-private — yerel temel (ajan çağrısı yok)
@@ -27,17 +28,19 @@ Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|ada
 İşleri listele: jobs [proje-id]
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
+Yetenekler: capabilities
 Varsayılan veri dizini: kullanıcı dizinindeki .codebears. Ayrı çalışma alanı için --home kullanın.`;
 try {
  let home=join(homedir(),'.codebears');
  if (args[0]==='--home') { if (!args[1]) throw new Error('--home için yol gerekli'); home=resolve(args[1]); args.splice(0,2); }
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','set-route','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','set-spec','spec','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','set-route','capabilities','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','set-spec','spec','handoff','manual-packet','manual-record','vault-add','vault-search','prepare-worktree','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  const db=openStore(home); let result;
  switch(cmd) {
    case 'init': result={home:resolve(home),status:'READY',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'}; break;
    case 'config': result=readConfig(home);break;
+   case 'capabilities': result=capabilityRegistry();break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
    case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
    case 'adapter-probe': if(!rest[0]||!rest[1]) throw new Error('Runtime ve image ID gerekli'); result=probePlatform(rest[0],rest[1]);break;

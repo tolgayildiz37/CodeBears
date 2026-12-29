@@ -69,3 +69,7 @@ Bu veri yalnız anlık GitHub hesap/PR kanıtıdır. `Bot` tipi gerçek agent ç
 `jobs`, `manual-packet` ve `manual-record` komutları eklendi. Kullanıcı planning, implementation ve review aşamalarını sırayla seçilen platformlarda elle çalıştırabilir; her özet sonraki pakete taşınır. Kayıtlar spec revision'ına bağlıdır; spec değişirse önceki aşamalar yeni revision için tekrar kaydedilir. Kayıt kullanıcı beyanıdır, agent çalıştırma/bağımsız review/insan onayı doğrulaması değildir ve ACCEPTED vermez. Gerçek platform otomasyonu, OTel, gelişmiş raporlar ve vault açık kalır.
 
 `vault-add` ve `vault-search` ile kaynaklı, proje bazında ayrılmış ders adaylarının SQLite kaydı ve basit kelime araması eklendi. Adaylar otomatik olarak güvenilir policy veya prompt yapılmaz. Markdown saklama, onay yaşam döngüsü, tam metin indeksleme, golden retrieval testleri ve context entegrasyonu açık kalır.
+
+## 12.1 yetenek listesi
+
+Yol haritası sırasına dönülerek `capabilities` komutu ve 1.0.0 sürümlü yerel yetenek sözleşmesi eklendi. Runtime rotaları, manuel devir, sınırlı CLI sürüm probe'u ve henüz sağlanmayan otomatik yürütme ve review bilgileri ayrıdır. Liste platform kurulu veya uyumlu iddiasında bulunmaz. Gerçek capability tespiti, config migration ve 12.1'in diğer kabul kriterleri açık kalır.
