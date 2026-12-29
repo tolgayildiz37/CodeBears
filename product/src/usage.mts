@@ -1,5 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite';
-type UsagePayload = { input_tokens?: unknown; output_tokens?: unknown; input_tokens_details?: {cached_tokens?: unknown; cache_write_tokens?: unknown}; cache_read_input_tokens?: unknown; cache_creation_input_tokens?: unknown };
+type UsagePayload = { input_tokens?: unknown; output_tokens?: unknown; input_tokens_details?: {cached_tokens?: unknown; cache_write_tokens?: unknown}; output_tokens_details?: {reasoning_tokens?: unknown}; cache_read_input_tokens?: unknown; cache_creation_input_tokens?: unknown };
 export type NormalizedUsage = { source:string; input:number|null; output:number|null; cacheRead:number|null; cacheWrite:number|null; total:number|null };
 type UsageRow = { input_tokens:number|null; output_tokens:number|null; cache_read:number|null; cache_write:number|null };
 type UsageImport = {id:string; jobId:string; provider:string; usage:UsagePayload};
@@ -7,13 +7,16 @@ function count(value: unknown): number | null { return typeof value === 'number'
 export function normalizeUsage(provider: string, usage: UsagePayload | null): NormalizedUsage {
   if (!usage || typeof usage !== 'object') return { source:provider, input:null, output:null, cacheRead:null, cacheWrite:null, total:null };
   if (provider === 'openai') {
-    const input=count(usage.input_tokens), output=count(usage.output_tokens), cacheRead=count(usage.input_tokens_details?.cached_tokens);
+    const input=count(usage.input_tokens), output=count(usage.output_tokens), cacheRead=count(usage.input_tokens_details?.cached_tokens),cacheWrite=count(usage.input_tokens_details?.cache_write_tokens);
     if (input !== null && cacheRead !== null && cacheRead > input) throw new Error('Cache input toplamını aşamaz');
-    return { source:provider,input,output,cacheRead,cacheWrite:count(usage.input_tokens_details?.cache_write_tokens),total:input === null || output === null ? null : input+output };
+    if(input!==null&&cacheRead!==null&&cacheWrite!==null&&cacheRead+cacheWrite>input)throw new Error('Cache bileşenleri input toplamını aşamaz');
+    if(input!==null&&output!==null&&!Number.isSafeInteger(input+output))throw new Error('Token toplamı sayı aralığını aşıyor');
+    return { source:provider,input,output,cacheRead,cacheWrite,total:input === null || output === null ? null : input+output };
   }
   if (provider === 'anthropic') {
     const uncached=count(usage.input_tokens), read=count(usage.cache_read_input_tokens), write=count(usage.cache_creation_input_tokens), output=count(usage.output_tokens);
     const input=uncached !== null && read !== null && write !== null ? uncached+read+write : null;
+    if(input!==null&&(!Number.isSafeInteger(input)||(output!==null&&!Number.isSafeInteger(input+output))))throw new Error('Token toplamı sayı aralığını aşıyor');
     return { source:provider,input,output,cacheRead:read,cacheWrite:write,total:input === null || output === null ? null : input+output };
   }
   return { source:provider,input:null,output:null,cacheRead:null,cacheWrite:null,total:null };

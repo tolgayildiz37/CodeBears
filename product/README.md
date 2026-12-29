@@ -36,6 +36,14 @@ CodeBears yazma işlemleri `config.lock` ile birbirini dışlar. İşlem beklenm
 
 İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
 
+### 12.5 kullanım kaydı ve OpenTelemetry
+
+`usage-record <dosya.json>` yeni ayrıntılı yerel deftere kullanıcı verisi veya fixture yazar. Örnek: `{"id":"event-1","jobId":"iş-id","granularity":"per_model_call","sessionId":"session-1","turnId":"turn-1","requestId":"request-1","provider":"openai","model":"model-name","stage":"review","source":"FIXTURE","usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}}}`. `source` yalnız `USER_IMPORTED` veya `FIXTURE` olabilir. Ölçekler `job_total`, `session_total`, `turn_total`, `per_model_call`, `unknown`; oturum/tur/çağrı kimlikleri ilgili ölçekte gereklidir. Aynı kimlikte aynı veri tekrarı kaydedilmez; düzeltme için `expectedRevision` gerekir ve geçmiş korunur.
+
+`usage-report [iş-id]` aynı hiyerarşide iş toplamını oturumlara, oturum toplamını turlara, tur toplamını çağrılara tercih eder; üst ve alt toplam birlikte toplanmaz. Üst toplamın tüm çocukları kapsadığı kullanıcı verisinin varsayımıdır ve bağımsız doğrulanmaz. Eksik ölçüm `null`, kapsam ve bilinen kısmi toplam ayrıca gösterilir; `unknown` granularity toplamdan çıkarılır. Eski `import-usage` defteri ve mevcut dashboard bu yeni defterle henüz birleştirilmemiştir.
+
+`otel-sample <id>` gerçek OpenTelemetry SDK ile yalnız bellekte job → stage → usage span'leri ve model çağrısı seviyesinde `gen_ai.client.token.usage` histogramı üretir. Bu açıkça çağrılan tanı örneğidir; kalıcı exporter, canlı adapter enstrümantasyonu veya harici OTLP gönderimi değildir. Prompt, yanıt ve tool içeriği eklenmez. `usage-price <id> <fiyat.json>` yalnız kullanıcı tarafından verilen eşleşen model/provider, geçerlilik aralığı, para birimi ve tam input/cache/output ayrımı ile API token maliyet tahmini üretir; fatura veya abonelik ücreti değildir. Eksik değerler UNKNOWN kalır.
+
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.
 
 `map-project <proje-id>` kayıtlı Git kökü ve ortak metadata kimliğini kontrol eder; dosya adları, HEAD, branch, dirty durumu ve durum/harita hash'lerini salt okunur döndürür. Dosya içeriklerini okumaz, `.env`, anahtar dosyaları, ignored dosyalar ve proje dışına çıkan yolları atlar. Hash'ler dosya içerik hash'i değildir; aynı dosyadaki farklı içerik değişiklikleri aynı Git durumuna sahip olabilir. Harita tam kod analizi veya güvenlik izolasyonu değildir.

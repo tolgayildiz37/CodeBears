@@ -2,6 +2,8 @@
 
 **Durum:** Kullanıcı token/cache ölçümü, OpenTelemetry ve filtrelenebilir animasyonlu grafik raporlarını istedi. Aşağıdaki formül, teknoloji ve etap ayrıntıları ürün tasarımı önerisidir. Canlı veri, çalışan sistem, kesin fatura veya platform desteği iddia edilmez.
 
+**12.5 uygulama durumu:** Yerel sürümlü kullanım defteri, üst/alt toplam çakışmasını önleyen seçim, kapsama alanları, kullanıcı fiyatı üzerinden sınırlı tahmin ve bellekte OpenTelemetry span/histogram örneği eklendi. Bu örnek gerçek çağrı yürütmez; canlı adapter enstrümantasyonu, kalıcı/dış telemetri ve eski dashboard ile veri birleşimi henüz yoktur. Üst toplamın çocukları kapsaması kullanıcının sağladığı verinin varsayımıdır.
+
 ## 1. Amaç ve ilham alınan örnekler
 
 Kullanıcı iş/proje/model/agent/harness/platform/aşama bazında tüketimi, önbellek kullanımını, maliyetin tahminini ve sonuç kalitesini anlamalı; yüksek tüketimin nereden geldiğini ilişkili iş ve çağrılara inerek görebilmeli. [Langfuse metrikleri](https://langfuse.com/docs/metrics/overview) kalite, latency, cost ve kullanım kırılımı; [Grafana değişkenleri](https://grafana.com/docs/grafana/latest/visualizations/dashboards/variables/) interaktif filtre; [Grafana data links](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/configure-data-links/) ayrıntıya inme; [OpenAI cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics) cache reuse ve teşhis; [Phoenix pricing](https://arize.com/blog/phoenix-automatic-model-pricing-updates/) sürümlü maliyet kataloğu için incelendi. Kendi ürünümüze uyarlama, bu araçların kurulumu veya birebir arayüz kopyası değildir.
