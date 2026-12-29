@@ -11,6 +11,7 @@ export function capabilityRegistry() {
       id,
       routeConfig:'AVAILABLE',
       manualHandoff:'AVAILABLE',
+      hostSkill:id==='codex'||id==='opencode'?'INSTALLABLE_NOT_VERIFIED':'NOT_VERIFIED',
       cliVersionProbe:id==='codex'||id==='opencode'?'AVAILABLE':'NOT_IMPLEMENTED',
       automaticExecution:'NOT_AVAILABLE',
       independentReview:'NOT_VERIFIED',

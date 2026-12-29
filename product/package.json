@@ -12,6 +12,7 @@
   "files": [
     "dist",
     "dashboard",
+    "skills",
     "README.md"
   ],
   "scripts": {

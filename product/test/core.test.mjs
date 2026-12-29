@@ -133,7 +133,7 @@ test('fixture CLI review and human decision never accept a real task',()=>{
  const check=openStore(home);assert.equal(getJob(check,j.id).state,'DRAFT');check.close();
 });
 test('real CLI adapters fail closed and process fixture terminal events without granting review',async()=>{
- let calls=0;const runner={run:async(runtime)=>{calls++;return {exitCode:0,stdout:JSON.stringify({type:runtime==='codex'?'turn.completed':'step_finish'})};}};
+ let calls=0;const runner={run:async(runtime)=>{calls++;return {exitCode:0,stdout:JSON.stringify(runtime==='codex'?{type:'turn.completed'}:{type:'step_finish',part:{reason:'stop'}})};}};
  const req={jobId:'1',stage:'review',principalRef:'p',policyVersion:'1',workspace:'fixture',contextFile:'spec.md',prompt:'fixture'};
  assert.equal((await new CliRuntimeAdapter('codex',runner).execute(req)).status,'BLOCKED');assert.equal(calls,0);
  const authority={authorize:async()=>true};

@@ -89,3 +89,9 @@ Proje haritası kayıtlı Git kökü/ortak metadata kimliği, branch, dirty ve s
 ### Fixture durum geçişi ve uzlaştırma
 
 Ayrı fixture defterinde 10'un 14 geçişi, transactional CAS, eksik guard ve stale revision reddi, iptalde unknown etkinin korunması test edilir. Simüle edilmiş etki UNKNOWN ise yalnız terminal ve tutarlı fixture gözleminden sonra ABSENT/COMPLETED olarak kaydedilir; ABSENT olmadan retry yolu ve COMPLETED olmadan review yolu açılmaz. Bu test verisi gerçek hedef sistemin otoriter durumunu, agent kimliğini veya insan onayını doğrulamaz; gerçek iş state'i ve ACCEPTED değiştirilmez. 12.2 fixture geliştirmesi test edildi; gerçek guard otoritesi, gerçek dış etki uzlaştırma ve canlı pilot açık kalır. 12.3 geliştirmesi bu açıklar takip edilerek yürütülebilir.
+
+## 12.3 adaptör ve host skill ilerlemesi
+
+Codex stdin ve OpenCode stdin üzerinden geçici prompt eki ile görev/context aktarımı ağsız fixture süreçlerinde test edildi; OpenCode son `step_finish.part.reason=stop` yoksa UNKNOWN kalır. Üretim CLI yürütmesi varsayılan yetki otoritesiyle kapalıdır; gerçek görev, kullanım/approval ve izin konformansı doğrulanmadı. Kullanıcı açıkça çağırırsa `install-host-skill` ortak kullanıcı skill dizinine paketlenmiş CodeBears skill'ini yazar; mevcut farklı dosyayı korur. Host uygulamalarında keşif ve gerçek sohbet entegrasyonu test edilmedi. Çevrimdışı npm pack/install ve izole skill kurulum testi geçti. 12.3'ün gerçek iki platform conformance koşulları açık kalır. Kaynaklar: [Codex entegrasyonu](https://developers.openai.com/blog/codex-as-a-platform), [OpenCode CLI](https://opencode.ai/docs/cli/commands/), [OpenCode skill](https://opencode.ai/docs/skills/).
+
+Skill creator `quick_validate.py`, yerel Python ortamında PyYAML bulunmadığı için çalışmadı; frontmatter ve kurulum/çakışma kontrolleri Node testinde doğrulandı. Bu sınırlama gerçek host davranışı için kanıt değildir.

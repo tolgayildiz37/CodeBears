@@ -26,6 +26,8 @@ User kapsamının veri kökü kullanıcının `.codebears` dizinidir; workspace 
 
 `capabilities` bu CodeBears sürümünde hangi platformların rotalanabildiğini, manuel devir ve sürüm kontrolünün nerede bulunduğunu gösterir. `contractVersion` bu listenin biçiminin sürümüdür. Liste yerel CLI kurulumunu, hesap erişimini veya gerçek platform uyumluluğunu kontrol etmez; otomatik yürütme ve gerçek bağımsız review henüz kullanılabilir gösterilmez.
 
+`install-host-skill` komutu paketlenmiş CodeBears skill'ini kullanıcıya ait `~/.agents/skills/codebears/SKILL.md` konumuna kurar. Codex ve OpenCode'un belgeli kullanıcı seviyesi skill keşif yoludur; yeni host oturumunda görünmesi ayrıca doğrulanmalıdır. Mevcut farklı skill üzerine yazılmaz. Bu skill mevcut CLI ve manuel devir akışına yol gösterir; başka bir platformu otomatik çalıştırmaz. Kurulum açık komutla yapılır, paket yüklemek tek başına host dosyalarını değiştirmez.
+
 ### Yapılandırma sürümü ve geçiş
 
 Güncel `config.json` biçimi sürüm 2'dir. `codebears --home <dizin> migrate-config`, mevcut sürüm 1 dosyasını doğrular, tam içeriğini aynı dizinde `config.v1-<id>.backup.json` dosyasına yedekler ve sürüm 2'ye geçirir. Ayarlar ve bilinmeyen ek alanlar korunur. `config` okuması eski biçimi bellekte güncel biçime dönüştürür fakat dosyayı değiştirmez; `set-route` gibi açık bir güncelleme eski dosyayı yedekleyerek geçirir. Yeni dizinde config dosyası yoksa geçiş dosya oluşturmaz. Bozuk, uyumsuz veya gelecekteki sürümler reddedilir.
@@ -79,7 +81,7 @@ Docker entegrasyon testi için önce `Dockerfile` ve `Dockerfile.fixtures` imajl
 
 `Dockerfile.platform-probe` Linux x64 için sabit Codex/OpenCode CLI paketlerinden test imajı oluşturur. `adapter-probe <codex|opencode> <image-id>` ağsız ortamda yalnız `--version` çağırır; paket veya imajın özgünlüğü, hesap yetkisi ve görev konformansı doğrulanmış sayılmaz. `CODEBEARS_PLATFORM_IMAGE` ayarlanırsa Docker entegrasyon testi bu sürüm kontrollerini de çalıştırır.
 
-`CliRuntimeAdapter` Codex/OpenCode gerçek CLI argüman biçimlerini ve JSONL çıktısı kontrolünü içerir. Varsayılan yetki otoritesi tüm istekleri reddeder; CLI üzerinden canlı görev çalıştırma bağlanmadı. `NetworklessDockerRunner` yalnız ağsız çalışır ve bu nedenle uzaktaki model servislerine erişemez. Fixture test otoritesi ve fixture CLI'larla geçen test, gerçek hesap yetkisi, model çalışması veya bağımsız review kanıtı değildir.
+`CliRuntimeAdapter` Codex/OpenCode CLI argüman biçimlerini ve JSONL çıktısı kontrolünü içerir. Görev ve context, ağsız fixture süreçlerine aktarılır; OpenCode için kısmi `step_finish` tek başına başarı sayılmaz. Varsayılan yetki otoritesi tüm istekleri reddeder; CLI üzerinden canlı görev çalıştırma bağlanmadı. `NetworklessDockerRunner` yalnız ağsız çalışır ve bu nedenle uzaktaki model servislerine erişemez. Fixture test otoritesi ve fixture CLI'larla geçen test, gerçek hesap yetkisi, model çalışması veya bağımsız review kanıtı değildir.
 
 `fixture-flow-start`, `fixture-flow-finish` ve `fixture-flow-decision` JSON girdileriyle review ve insan kararının **yalnız fixture** yaşam döngüsünü saklar. İki tur üst sınırı, farklı üretici/reviewer referansları, güncel iş revizyonu, artifact ve policy hash'i kontrol edilir. Bu komutların her sonucu `FIXTURE` olarak etiketlenir ve gerçek task kabul etmez. Gerçek review/insan kararı için güvenilir identity ve imzalı/korunmuş kanıt otoritesi henüz yapılandırılmamıştır; varsayılan yetki ve kimlik otoriteleri fail-closed davranır.
 

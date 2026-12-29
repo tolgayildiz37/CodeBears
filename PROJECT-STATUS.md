@@ -57,3 +57,5 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 12.2'de proje kimliği/branch/dirty gözlemi, plan revision ve geçmişi, commit bağlı worktree kaynak kaydı ve salt okunur worktree gözlemi eklendi. 10'un 14 geçişi için guard önizlemesi vardır ancak gerçek otorite olmadan gerçek geçiş yoktur. Güvenilir unknown reconciliation ve canlı tek görevli pilot açık; 12.2 tamamlanmadı.
 
 12.2 için 14 geçişi, CAS revision, guard reddi ve terminal/tutarlı fixture gözlemiyle unknown reconciliation uygulayan ayrı fixture defteri eklendi. Gerçek iş state'i değişmez; gerçek authority ve gerçek dış etki uzlaştırma henüz yoktur. Fixture kapsamından sonra sıradaki ürün geliştirme 12.3 adaptörleridir; 12.2'nin gerçek otorite/pilot koşulları açık kalır.
+
+12.3 kapsamında Codex/OpenCode ağsız fixture yürütücüsüne prompt ve context aktarımı, terminal olay doğrulaması ve açık komutla kurulabilen host skill eklendi. Skill keşfi/gerçek sohbet kullanımı ve iki platformda gerçek yetkili görev/approval/usage conformance doğrulanmadı. 12.3 tamamlanmadı.

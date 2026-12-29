@@ -7,5 +7,6 @@ COPY tsconfig.json ./
 COPY src ./src
 COPY test ./test
 COPY dashboard ./dashboard
+COPY skills ./skills
 RUN npm test
 CMD ["node", "--test", "test/core.test.mjs"]

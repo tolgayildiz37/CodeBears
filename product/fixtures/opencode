@@ -1,2 +1,5 @@
 #!/usr/bin/env node
-process.stdout.write(JSON.stringify({type:'step_finish',fixture:true})+'\n');
+const fs=require('node:fs');
+const fileArgs=process.argv.flatMap((x,i)=>x==='--file'?[process.argv[i+1]]:[]);
+if(fileArgs.length && (fileArgs.length!==2 || !fs.readFileSync(fileArgs[0],'utf8').includes('synthetic data') || fs.readFileSync(fileArgs[1],'utf8')!=='fixture'))process.exit(2);
+process.stdout.write(JSON.stringify({type:'step_finish',part:{reason:'stop'},fixture:true})+'\n');
