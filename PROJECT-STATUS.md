@@ -41,3 +41,5 @@ Sentetik pilot için ağsız kısıtlı Docker içinde ayrı snapshot checkout, 
 01–04 aşama girişleri onaylı katalogları kopyalamadan kaynak bağlantıları ve SHA-256 manifestleriyle eklendi. Bağlı Git worktree'nin Docker içinde checkout edilmesi sentetik fixture ile test edildi; gerçek agent sandbox uygunluğu henüz doğrulanmadı.
 
 Kullanıcı reviewer rolünü seçilen agent'ın yürütmesini istedi. Review ve insan kararı için artifact/policy/revision bağlı fixture yaşam döngüsü ve yetkili evidence guard'ları eklendi; gerçek ayrı principal broker, gerçek review ve ACCEPTED halen BLOCKED. Ayrıntı [12 checkpoint](stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
+
+GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixture testleri eklendi. Kullanıcı ayrı bot hesabı olmadığını belirtti; gerçek agent yürütme bağı, insan varlığı ve nihai kabul doğrulanmadı.

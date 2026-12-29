@@ -97,3 +97,7 @@ Kullanıcı son planı onaylayarak 12 MVP gelişimini başlattı; ücretsiz/fixt
 ## 20. Reviewer seçimi ve insan kararı
 
 Kullanıcı review görevini seçilen agent'ın yürütmesini istedi. Reviewer agent ile üretici için farklı isimler yeterli kimlik kanıtı değildir; yetkili gerçek principal'lar ve review evidence güvenilir otoriteyle doğrulanmalıdır. İnsan kararı ayrı bir adımdır. Fixture yaşam döngüsü bunu simüle eder ancak gerçek kimlik veya ACCEPTED sağlamaz; [12 checkpoint](../../stages/12-mvp-implementation/DECISIONS-AND-CHECKPOINT.md).
+
+## 21. GitHub review kanıt adaptörü
+
+İsteğe bağlı GitHub adaptörü PR ve review kayıtlarını salt okunur doğrular; core platform bağımsız kalır. GitHub bot/user hesap tipi tek başına gerçek agent yürütmesini veya fiziksel insan varlığını kanıtlamaz; yetkili principal broker ve güncel artifact/policy bağları olmadan nihai kabul yoktur. Kullanıcı gerçek bot hesabı olmadığını, fixture ile devam edilmesini belirtti.
