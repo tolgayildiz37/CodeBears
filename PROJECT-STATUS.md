@@ -48,4 +48,6 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 
 12.7 için proje bazında kaynaklı ders adayı kaydı ve basit anahtar sözcük araması eklendi. Kayıtlar SQLite'tadır; Markdown vault, onay akışı, indeksli retrieval ve otomatik context entegrasyonu henüz yoktur.
 
-12.1 sıradaki dilim: `capabilities` komutuyla sürümlü platform yetenek listesi eklendi. Bu liste kurulum veya platform uygunluğunu doğrulamaz. 12.1'de config migration, gerçek yetenek doğrulama ve diğer paket/çekirdek kabul koşulları açık; 12.1 tamamlanmış değildir.
+12.1 sıradaki dilim: `capabilities` komutuyla sürümlü platform yetenek listesi eklendi. Bu liste kurulum veya platform uygunluğunu doğrulamaz. Gerçek yetenek doğrulama ve diğer paket/çekirdek kabul koşulları açık; 12.1 tamamlanmış değildir.
+
+12.1 yapılandırma geçişi: v1 → v2 dönüşümü, açık `migrate-config` komutu, tam v1 yedeği, yazma kilidi ve geçersiz/bilinmeyen sürümlerin reddi eklendi. Gerçek capability doğrulama ve 12.1'in diğer paket/çekirdek kabul koşulları açık kalır.

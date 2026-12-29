@@ -72,4 +72,8 @@ Bu veri yalnız anlık GitHub hesap/PR kanıtıdır. `Bot` tipi gerçek agent ç
 
 ## 12.1 yetenek listesi
 
-Yol haritası sırasına dönülerek `capabilities` komutu ve 1.0.0 sürümlü yerel yetenek sözleşmesi eklendi. Runtime rotaları, manuel devir, sınırlı CLI sürüm probe'u ve henüz sağlanmayan otomatik yürütme ve review bilgileri ayrıdır. Liste platform kurulu veya uyumlu iddiasında bulunmaz. Gerçek capability tespiti, config migration ve 12.1'in diğer kabul kriterleri açık kalır.
+Yol haritası sırasına dönülerek `capabilities` komutu ve 1.0.0 sürümlü yerel yetenek sözleşmesi eklendi. Runtime rotaları, manuel devir, sınırlı CLI sürüm probe'u ve henüz sağlanmayan otomatik yürütme ve review bilgileri ayrıdır. Liste platform kurulu veya uyumlu iddiasında bulunmaz. Gerçek capability tespiti ve 12.1'in diğer kabul kriterleri açık kalır.
+
+## 12.1 yapılandırma geçişi
+
+Sürüm 1 yapılandırmaları sürüm 2 biçimine doğrulanarak geçirilir; ayarlar ve bilinmeyen alanlar korunur. Salt okuma diski değiştirmez; `migrate-config` veya `set-route` yazma öncesi eski içeriği ayrı yedekler. Geçersiz veya bilinmeyen sürüm reddedilir, CodeBears içi eşzamanlı yazımlar kilitle sınırlanır. Kilit dış editörleri yönetmez ve kesinti sonrası elle kontrol gerektirebilir. Gerçek capability tespiti, profil/kurulum kapsamı ve 12.1'in diğer kabul kriterleri henüz tamamlanmadı.

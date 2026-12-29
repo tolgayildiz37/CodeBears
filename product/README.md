@@ -15,6 +15,12 @@ Paket adı yer tutucudur, npm yayını veya global kurulum yapılmadı. TypeScri
 
 `capabilities` bu CodeBears sürümünde hangi platformların rotalanabildiğini, manuel devir ve sürüm kontrolünün nerede bulunduğunu gösterir. `contractVersion` bu listenin biçiminin sürümüdür. Liste yerel CLI kurulumunu, hesap erişimini veya gerçek platform uyumluluğunu kontrol etmez; otomatik yürütme ve gerçek bağımsız review henüz kullanılabilir gösterilmez.
 
+### Yapılandırma sürümü ve geçiş
+
+Güncel `config.json` biçimi sürüm 2'dir. `codebears --home <dizin> migrate-config`, mevcut sürüm 1 dosyasını doğrular, tam içeriğini aynı dizinde `config.v1-<id>.backup.json` dosyasına yedekler ve sürüm 2'ye geçirir. Ayarlar ve bilinmeyen ek alanlar korunur. `config` okuması eski biçimi bellekte güncel biçime dönüştürür fakat dosyayı değiştirmez; `set-route` gibi açık bir güncelleme eski dosyayı yedekleyerek geçirir. Yeni dizinde config dosyası yoksa geçiş dosya oluşturmaz. Bozuk, uyumsuz veya gelecekteki sürümler reddedilir.
+
+CodeBears yazma işlemleri `config.lock` ile birbirini dışlar. İşlem beklenmedik biçimde kesilirse kilit kalabilir; başka CodeBears yapılandırma işlemi çalışmadığı doğrulandıktan sonra kullanıcı bu kilit dosyasını kaldırabilir. Kilit harici editörlerin aynı dosyaya yazmasını engellemez. Yedekleri ayar dosyasıyla aynı hassasiyette koruyun.
+
 İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
 
 Taslak spec JSON örneği: `{"scope":"Sentetik projede yalnız toplama işlevi", "acceptanceCriteria":["Tüm ilgili testler geçer"]}`. Bir iş için `set-spec <iş-id> <revision> <dosya.json>` kullanılır. Spec yazmak işi READY veya yürütülebilir yapmaz.
