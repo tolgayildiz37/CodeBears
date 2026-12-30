@@ -105,3 +105,7 @@ Kullanıcı review görevini seçilen agent'ın yürütmesini istedi. Reviewer a
 ## 22. Vault uygulama durumu (12.7)
 
 Proje kapsamlı SQLite ders adayları FTS5 ile aranır; içerik digest'iyle ilişkili yerel inceleme beyanları güncellik, iptal ve süre kontrolünden geçer. Seçili güncel notlar manuel devir paketine güvenilmeyen referans olarak eklenir; politika veya doğrulanmış insan kararı değildir. Markdown, SQLite kaynağından dışa aktarılan ve kullanıcı değişiklikleri üzerine yazılmayan anlık görüntüdür. Fixture review'daki confirmed High/Critical bulgular kaynaklı aday oluşturur. Gerçek review entegrasyonu, doğrulanabilir inceleme otoritesi ve gerçek uçtan uca değerlendirme açık kalır. Vektör veritabanı benchmark olmadan zorunlu değildir.
+
+## 23. Pilot ve paket hazırlığı uygulama durumu (12.8)
+
+Birleşik çevrimdışı fixture pilotu ve private npm paket hazırlığı, yerel tarball/SBOM/lisans envanteri/hash raporu sunar. Yerel rapor imzalı provenance veya lisans uygunluk kararı değildir. Gerçek pilot, doğrulanabilir review/insan otoritesi, canlı platform/telemetri ve release doğrulamaları tamamlanmadan MVP ve public release tamamlanmış sayılmaz.

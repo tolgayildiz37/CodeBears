@@ -6,4 +6,4 @@
 - [Başlangıç kararları ve durumu](DECISIONS-AND-CHECKPOINT.md)
 - [Onaylı roadmap](../../docs/product/CODEBEARS-IMPLEMENTATION-ROADMAP.md)
 
-Güncel kaynak TypeScript strict derlemesi, yerel profil/yönlendirme, Git repo kaydı, DRAFT iş/spec, SQLite revision, kullanıcıdan import edilmiş kullanım özeti ve yerel gösterge ekranı içerir. Agent başlatma, gerçek platform handoff/review, gerçek bağımsız yetki, OpenTelemetry, worktree ve diğer kapsam henüz uygulanmadı. Model veya ücretli çağrı yapılmadı; tam pilot başarı iddiası yoktur.
+Güncel kaynak TypeScript CLI, profil, proje/iş, worktree hazırlığı, manuel devir, fixture review ve recovery, yerel OTel örneği, dashboard, Vault ve offline paket hazırlığını içerir. Gerçek agent çalıştırma, bağımsız yetki ve review, kalıcı canlı telemetri ve gerçek pilot açık kalır; güncel ayrıntı checkpoint ve roadmap içindedir. Model veya ücretli çağrı yapılmadı; tam pilot başarı iddiası yoktur.

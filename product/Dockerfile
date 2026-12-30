@@ -6,6 +6,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY tsconfig.json ./
 COPY src ./src
 COPY test ./test
+COPY tools ./tools
 COPY dashboard ./dashboard
 COPY skills ./skills
 RUN npm test
