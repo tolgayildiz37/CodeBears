@@ -46,7 +46,7 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 
 12.3 için kullanıcı denetiminde manuel devir eklendi: planning → implementation → review paketleri, route seçimi, önceki aşama özeti ve spec revision kontrolü. `jobs` komutu işleri listeler. Aşama özetleri kullanıcı beyanıdır; canlı platform entegrasyonu, bağımsız review veya iş kabulü değildir. Diğer 12 işleri ve gerçek pilot açık kalır.
 
-12.7 için proje bazında kaynaklı ders adayı kaydı ve basit anahtar sözcük araması eklendi. Kayıtlar SQLite'tadır; Markdown vault, onay akışı, indeksli retrieval ve otomatik context entegrasyonu henüz yoktur.
+12.7 yerel/fixture ilerlemesi için aşağıdaki güncel kayda bakın.
 
 12.1 kapsamında `capabilities` komutuyla sürümlü platform yetenek listesi eklendi. Bu liste kurulum veya platform uygunluğunu doğrulamaz; gerçek platform doğrulaması 12.3 kapsamındadır.
 
@@ -67,3 +67,5 @@ GitHub PR için isteğe bağlı salt okunur hesap/onay kanıt adaptörü ve fixt
 12.5'te yerel sürümlü usage defteri, granularity bazlı parent/child toplama koruması, UNKNOWN/coverage, kullanıcı fiyatıyla sınırlı maliyet tahmini ve OTel SDK ile yerel bellek içi span/histogram örneği eklendi. Gerçek adapter usage enstrümantasyonu ve sürekli/kalıcı OTel açık; 12.5 tamamlanmadı. 12.2–12.4 gerçek yetki ve canlı platform açıkları sürer.
 
 12.6'da yeni deftere bağlı yerel dashboard, filtreler, grafikler, cache/coverage, fixture kalite tablosu ve JSON/token CSV indirmesi eklendi. Tarayıcıda örnek veri, aşama filtresi ve hareket azaltma kontrol edildi. Eski import defteri, gerçek fiyat/latency/adapter verisi ve tüm erişilebilirlik/cihaz testleri açık; 12.6 tamamen tamamlanmadı.
+
+12.7'de proje sınırlı FTS5, digest/süre/iptal kontrollü yerel inceleme beyanı, güvenilmeyen referans olarak manuel handoff retrieval, Markdown anlık görüntüsü ve fixture High/Critical bulgusundan aday üretimi eklendi. SQLite asıl kaynaktır; Markdown çift yönlü senkronize edilmez. İnsan kimliği doğrulanmış değildir; gerçek review kaynakları, doğrulanabilir otorite ve uçtan uca pilot açık kalır. 12.2–12.6 canlı ortam açıkları devam eder; sıradaki planlı aşama 12.8 pilot ve paket hazırlığıdır.

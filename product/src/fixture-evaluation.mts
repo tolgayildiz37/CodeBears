@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import type {DatabaseSync} from 'node:sqlite';
 import {getJob} from './store.mjs';
+import {createFixtureFindingCandidate} from './vault.mjs';
 
 const hash=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const label=(v:unknown):v is string=>typeof v==='string'&&!!v.trim()&&v.length<=128&&!/[\r\n\0]/.test(v);
@@ -38,7 +39,8 @@ export function recordFixtureEvaluationRound(db:DatabaseSync,id:string,artifactH
   const round=previous.length+1;
   if(round===1&&artifactHash!==e.initial_artifact)throw new Error('İlk review artifact eşleşmiyor');
   db.prepare('INSERT INTO fixture_evaluation_rounds VALUES(?,?,?,?,?,?)').run(id,round,artifactHash,result,JSON.stringify(findings),new Date().toISOString());
-  return {source:'FIXTURE',round,findings:findingsSummary(rounds(db,id),Number(e.threshold)),reviewerIdentityVerified:false,acceptanceGranted:false} as const;
+  const lessons=findings.filter(f=>f.adjudication==='confirmed'&&['HIGH','CRITICAL'].includes(f.severity)).map(f=>createFixtureFindingCandidate(db,id,round,f.fingerprint));
+  return {source:'FIXTURE',round,findings:findingsSummary(rounds(db,id),Number(e.threshold)),lessonCandidates:lessons,reviewerIdentityVerified:false,acceptanceGranted:false} as const;
  });
 }
 export function finishFixtureEvaluation(db:DatabaseSync,id:string,input:{outcome:string;artifactHash:string;policyHash:string;checksPassed:boolean;humanApproved:boolean}) {

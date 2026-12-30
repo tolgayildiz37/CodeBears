@@ -7,11 +7,26 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {openStore,registerProject,createJob,setDraftSpec,getJob} from '../dist/store.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound,finishFixtureEvaluation,fixtureEvaluationReport} from '../dist/fixture-evaluation.mjs';
+import {getLesson,candidateFromFixtureFinding} from '../dist/vault.mjs';
 
 const a='a'.repeat(64),b='b'.repeat(64),policy='c'.repeat(64);
 function setup(){const root=mkdtempSync(join(tmpdir(),'cb-eval-')),repo=join(root,'repo');execFileSync('git',['init','--quiet',repo]);const db=openStore(join(root,'home'));return {root,db,project:registerProject(db,repo)};}
 function start(db,p,opts={}){const j=createJob(db,p.id,'Fixture evaluation');const input={jobId:j.id,revision:0,initialArtifactHash:a,policyHash:policy,category:'bugfix',model:'model-x',modelVersion:'v1',provider:'provider-x',runtime:'codex',rubricVersion:'1',harnessVersion:'1',producer:'agent:writer',reviewer:'agent:reviewer',...opts};return {j,e:startFixtureEvaluation(db,input,5)};}
 const f=(fingerprint,severity='HIGH',adjudication='confirmed',lifecycle='OPEN')=>({fingerprint,severity,adjudication,lifecycle});
+test('fixture findings create isolated, deduplicated, untrusted lesson candidates',()=>{
+ const {db,project}=setup();try {
+  const {e}=start(db,project);
+  const first=recordFixtureEvaluationRound(db,e.id,a,policy,'FAIL',[f('high'),f('disputed','CRITICAL','disputed'),f('low','LOW')]);
+  assert.equal(first.lessonCandidates.length,1);assert.equal(first.lessonCandidates[0].status,'CREATED');
+  const id=first.lessonCandidates[0].lessonId,lesson=getLesson(db,project.id,id);
+  assert.equal(lesson.reviewStatus,'UNREVIEWED');assert.equal(lesson.trustedPolicy,false);assert.match(lesson.source,/^fixture-evaluation:/);
+  assert.throws(()=>candidateFromFixtureFinding(db,e.id,1,'disputed'),/fixture High\/Critical/);
+  const second=recordFixtureEvaluationRound(db,e.id,b,policy,'PASS',[f('high'),f('critical','CRITICAL')]);
+  assert.equal(second.lessonCandidates[0].lessonId,id);assert.equal(second.lessonCandidates[0].status,'EXISTING');assert.equal(second.lessonCandidates[1].status,'CREATED');
+  assert.equal(candidateFromFixtureFinding(db,e.id,1,'high').lessonId,id);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM vault_lessons').get().n,2);
+ }finally{db.close();}
+});
 test('two rounds deduplicate confirmed findings and warn without granting acceptance',()=>{
  const {db,project}=setup();try{
   const {j,e}=start(db,project);

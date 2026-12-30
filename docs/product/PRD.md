@@ -101,3 +101,7 @@ Kullanıcı review görevini seçilen agent'ın yürütmesini istedi. Reviewer a
 ## 21. GitHub review kanıt adaptörü
 
 İsteğe bağlı GitHub adaptörü PR ve review kayıtlarını salt okunur doğrular; core platform bağımsız kalır. GitHub bot/user hesap tipi tek başına gerçek agent yürütmesini veya fiziksel insan varlığını kanıtlamaz; yetkili principal broker ve güncel artifact/policy bağları olmadan nihai kabul yoktur. Kullanıcı gerçek bot hesabı olmadığını, fixture ile devam edilmesini belirtti.
+
+## 22. Vault uygulama durumu (12.7)
+
+Proje kapsamlı SQLite ders adayları FTS5 ile aranır; içerik digest'iyle ilişkili yerel inceleme beyanları güncellik, iptal ve süre kontrolünden geçer. Seçili güncel notlar manuel devir paketine güvenilmeyen referans olarak eklenir; politika veya doğrulanmış insan kararı değildir. Markdown, SQLite kaynağından dışa aktarılan ve kullanıcı değişiklikleri üzerine yazılmayan anlık görüntüdür. Fixture review'daki confirmed High/Critical bulgular kaynaklı aday oluşturur. Gerçek review entegrasyonu, doğrulanabilir inceleme otoritesi ve gerçek uçtan uca değerlendirme açık kalır. Vektör veritabanı benchmark olmadan zorunlu değildir.

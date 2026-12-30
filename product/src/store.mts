@@ -31,7 +31,20 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS usage_observation_history(observation_id TEXT NOT NULL REFERENCES usage_observations(id), revision INTEGER NOT NULL, normalized_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(observation_id,revision));
     CREATE TABLE IF NOT EXISTS manual_handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), job_revision INTEGER NOT NULL, stage TEXT NOT NULL, runtime TEXT NOT NULL, summary TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(job_id,job_revision,stage));
     CREATE TABLE IF NOT EXISTS vault_lessons(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, body TEXT NOT NULL, keywords_json TEXT NOT NULL, source TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS vault_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, lesson_id TEXT NOT NULL REFERENCES vault_lessons(id), digest TEXT NOT NULL, decision TEXT NOT NULL, reviewer TEXT NOT NULL, evidence TEXT NOT NULL, valid_until TEXT, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS vault_fixture_origins(project_id TEXT NOT NULL REFERENCES projects(id), origin TEXT NOT NULL, lesson_id TEXT NOT NULL REFERENCES vault_lessons(id), PRIMARY KEY(project_id,origin));
   `);
+  // FTS is a derived index; source rows remain the existing SQLite records.
+  db.exec('BEGIN IMMEDIATE');
+  try {
+  const existed=!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='vault_fts'").get();
+  db.exec(`CREATE VIRTUAL TABLE IF NOT EXISTS vault_fts USING fts5(id UNINDEXED,project_id UNINDEXED,title,body,keywords,source,tokenize='unicode61 remove_diacritics 2');
+    CREATE TRIGGER IF NOT EXISTS vault_fts_insert AFTER INSERT ON vault_lessons BEGIN INSERT INTO vault_fts(id,project_id,title,body,keywords,source) VALUES(new.id,new.project_id,new.title,new.body,new.keywords_json,new.source); END;
+    CREATE TRIGGER IF NOT EXISTS vault_fts_delete AFTER DELETE ON vault_lessons BEGIN DELETE FROM vault_fts WHERE id=old.id; END;
+    CREATE TRIGGER IF NOT EXISTS vault_fts_update AFTER UPDATE ON vault_lessons BEGIN DELETE FROM vault_fts WHERE id=old.id; INSERT INTO vault_fts(id,project_id,title,body,keywords,source) VALUES(new.id,new.project_id,new.title,new.body,new.keywords_json,new.source); END;`);
+  if(!existed)db.exec('INSERT INTO vault_fts(id,project_id,title,body,keywords,source) SELECT id,project_id,title,body,keywords_json,source FROM vault_lessons');
+  db.exec('COMMIT');
+  } catch(e) {db.exec('ROLLBACK');db.close();throw e;}
   return db;
 }
 function git(path: string, ...args: string[]): string {

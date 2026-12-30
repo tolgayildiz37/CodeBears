@@ -19,7 +19,7 @@ import { checkoutLinkedWorktree } from './linked-checkout.mjs';
 import type { Runtime } from './config.mjs';
 import { GitHubApiReader, verifyGitHubPullRequestEvidence } from './github-review-evidence.mjs';
 import { manualPacket, recordManualStage } from './manual-handoff.mjs';
-import { addLesson, searchLessons } from './vault.mjs';
+import { addLesson, searchLessons, getLesson, recordLessonReview, suggestLessons, exportLessonMarkdown, reindexLessons, candidateFromFixtureFinding } from './vault.mjs';
 import { capabilityRegistry } from './capabilities.mjs';
 import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
 import { inspectWorktree } from './worktree-status.mjs';
@@ -45,6 +45,8 @@ Test akışı: fixture-workflow-start <iş-id> <iş-revision> | fixture-workflow
 Test değerlendirmesi: fixture-eval-start <json> | fixture-eval-round <json> | fixture-eval-finish <json> | fixture-eval-report
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
+Vault işlemleri: vault-show <proje-id> <ders-id> | vault-review <proje-id> <ders-id> <json> | vault-suggest <iş-id> | vault-export <proje-id> <ders-id> | vault-reindex
+Fixture bulgusu: vault-from-fixture <evaluation-id> <round> <fingerprint>
 Token: usage-record <json> | usage-report [iş-id] | otel-sample <id> | usage-price <id> <fiyat.json>
 Yetenekler: capabilities
 Sohbet skill kurulumu: install-host-skill
@@ -68,7 +70,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','usage-record','usage-report','otel-sample','usage-price','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','usage-price','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -100,6 +102,12 @@ try {
    case 'manual-record': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2]||!rest[3]||!rest[4]) throw new Error('İş ID, revision, aşama, platform ve özet dosyası gerekli');result=recordManualStage(db,rest[0],Number(rest[1]),rest[2],rest[3],readFileSync(rest[4],'utf8'));break;
    case 'vault-add': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve ders JSON dosyası gerekli');result=addLesson(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
    case 'vault-search': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve arama gerekli');result=searchLessons(db,rest[0],rest.slice(1).join(' '));break;
+   case 'vault-show': if(!rest[0]||!rest[1])throw new Error('Proje ID ve ders ID gerekli');result=getLesson(db,rest[0],rest[1]);break;
+   case 'vault-review': if(!rest[0]||!rest[1]||!rest[2])throw new Error('Proje ID, ders ID ve review JSON gerekli');result=recordLessonReview(db,rest[0],rest[1],JSON.parse(readFileSync(rest[2],'utf8')));break;
+   case 'vault-suggest': if(!rest[0])throw new Error('İş ID gerekli');result=suggestLessons(db,rest[0]);break;
+   case 'vault-export': if(!rest[0]||!rest[1])throw new Error('Proje ID ve ders ID gerekli');result=exportLessonMarkdown(db,home,rest[0],rest[1]);break;
+   case 'vault-reindex': result=reindexLessons(db);break;
+   case 'vault-from-fixture': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('Fixture evaluation ID, tur ve fingerprint gerekli');result=candidateFromFixtureFinding(db,rest[0],Number(rest[1]),rest[2]);break;
    case 'usage-record': if(!rest[0])throw new Error('Kullanım JSON gerekli');result=saveUsageObservation(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
    case 'usage-report': result=summarizeUsageObservations(db,rest[0]);break;
    case 'otel-sample': if(!rest[0])throw new Error('Kullanım ID gerekli');result=await sampleUsageTelemetry(db,rest[0]);break;
