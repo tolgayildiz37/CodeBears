@@ -79,21 +79,22 @@ export async function runOfflineAdapter(db:DatabaseSync,home:string,jobId:string
   if(Number(count?.n)>=limits.maxOperations)throw new Error('İşlem limiti doldu');
   db.prepare('INSERT INTO offline_adapter_runs(id,job_id,job_revision,stage,runtime,image_id,state,session_id,commit_hash,output_hash,usage_json,created_at,finished_at,artifact_before) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,jobId,revision,stage,runtime,imageId,'RUNNING',sessionId,commit,null,null,new Date().toISOString(),null,before.digest);db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
- let output='',state='UNKNOWN',usage:ReturnType<typeof extractRuntimeUsage>=null,terminal=false,afterHash:string|null=null;
+ let output='',state='UNKNOWN',usage:ReturnType<typeof extractRuntimeUsage>=null,terminal=false,exitCode:number|null=null,terminalVerified=false,afterHash:string|null=null;
  try {
   const observation=await (runner??new NetworklessDockerRunner(imageId,root)).run(runtime,request);output=observation.stdout;
-  terminal=observation.exitCode===0&&parseRuntimeOutput(runtime,output);
+  exitCode=observation.exitCode;terminalVerified=observation.terminalVerified===true;terminal=exitCode===0&&parseRuntimeOutput(runtime,output);
  }catch{/* Unknown result blocks another attempt. */}
  const diagnostics=extractRuntimeDiagnostics(runtime,output);
  if(diagnostics.failureCode==='SESSION_MISMATCH')terminal=false;
  db.exec('BEGIN IMMEDIATE');try {
   if(terminal){try{const after=snapshotWorktree(workspace,commit,false),latest=db.prepare('SELECT state,revision FROM jobs WHERE id=?').get(jobId);if(latest?.state==='READY'&&latest.revision===revision&&(stage==='implementation'||after.digest===before.digest)){state='COMPLETED_UNVERIFIED';afterHash=after.digest;usage=extractRuntimeUsage(runtime,output);}else state='STALE';}catch{state='UNKNOWN';}}
+  else if(terminalVerified&&typeof exitCode==='number'&&exitCode!==0){try{const after=snapshotWorktree(workspace,commit,false),latest=db.prepare('SELECT state,revision FROM jobs WHERE id=?').get(jobId);if(latest?.state==='READY'&&latest.revision===revision&&after.digest===before.digest){state='FAILED_NO_WORKTREE_CHANGE';afterHash=after.digest;}}catch{/* Unobservable effects remain unknown. */}}
   const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,output_hash=?,usage_json=?,finished_at=?,artifact_after=?,platform_session=?,failure_code=?,retry_after_ms=? WHERE id=? AND state='RUNNING'").run(state,state==='COMPLETED_UNVERIFIED'?hash(output):null,usage?JSON.stringify(usage):null,new Date().toISOString(),afterHash,diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,id);
   if(changed.changes!==1)throw new Error('Adaptör işlem kaydı değişti; sonuç belirsiz');db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
  let usageResult:unknown={status:'UNKNOWN'};
  if(state==='COMPLETED_UNVERIFIED'&&usage)try{usageResult=await importOfflineUsage(db,id);}catch{usageResult={status:'PENDING_REPLAY'};}
- if(!runner&&['COMPLETED_UNVERIFIED','STALE'].includes(state))removeFinishedContainer(id);
+ if(!runner&&['COMPLETED_UNVERIFIED','STALE','FAILED_NO_WORKTREE_CHANGE'].includes(state))removeFinishedContainer(id);
  return {...offlineRunStatus(db,id),usageImport:usageResult,output:state==='COMPLETED_UNVERIFIED'?output:null,automaticRetry:false};
 }
 /** Reconcile a retained Docker process only when identity, terminal state and output agree. */
@@ -109,7 +110,18 @@ export async function reconcileOfflineAdapter(db:DatabaseSync,id:string) {
  if(info.Config?.Labels?.['io.codebears.run']!==id||info.Image!==r.image_id||info.Config?.User!=='65532:65532'||info.HostConfig?.Privileged!==false||info.HostConfig?.NetworkMode!=='none'||info.HostConfig?.ReadonlyRootfs!==true||!info.HostConfig?.CapDrop?.includes('ALL')||!info.HostConfig?.SecurityOpt?.includes('no-new-privileges')||mounts.length!==(writable?2:1)||workspaceMount?.Type!=='bind'||workspaceMount?.RW!==writable||!sourceMatches||!metadataMatches||(writable&&(metadataMount?.Type!=='bind'||metadataMount?.RW!==false)))throw new Error('Konteyner kimliği veya ağsız worktree sınırı uyuşmuyor');
  if(info.State?.Status!=='exited')return {id,status:'UNKNOWN',reason:'PROCESS_NOT_TERMINAL',automaticRetry:false} as const;
  let output:string;try {output=execFileSync('docker',['logs',name],{encoding:'utf8',timeout:10000,stdio:['ignore','pipe','pipe'],windowsHide:true,maxBuffer:1024*1024});}catch{return {id,status:'UNKNOWN',reason:'OUTPUT_UNAVAILABLE',automaticRetry:false} as const;}
- if(info.State.ExitCode!==0){const diagnostics=extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output);db.prepare("UPDATE offline_adapter_runs SET platform_session=?,failure_code=?,retry_after_ms=? WHERE id=? AND state IN ('RUNNING','UNKNOWN')").run(diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,id);return {id,status:'UNKNOWN',reason:diagnostics.failureCode??'PROCESS_FAILED',retryAfterMs:diagnostics.retryAfterMs,automaticRetry:false} as const;}
+ if(!Number.isInteger(info.State.ExitCode))return {id,status:'UNKNOWN',reason:'EXIT_CODE_UNAVAILABLE',automaticRetry:false} as const;
+ if(info.State.ExitCode!==0){
+  const diagnostics=extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output);let failed=false;
+  db.exec('BEGIN IMMEDIATE');try{
+   const job=db.prepare('SELECT j.state,j.revision,w.path,w.state AS worktree_state FROM jobs j JOIN worktrees w ON w.job_id=j.id WHERE j.id=?').get(r.job_id);
+   if(job?.state==='READY'&&job.revision===r.job_revision&&job.worktree_state==='CHECKED_OUT_LINKED'&&typeof job.path==='string')try{failed=snapshotWorktree(job.path,r.commit_hash,false).digest===r.artifact_before;}catch{/* Leave ambiguous effects blocked. */}
+   const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,platform_session=?,failure_code=?,retry_after_ms=?,artifact_after=?,finished_at=? WHERE id=? AND state IN ('RUNNING','UNKNOWN')").run(failed?'FAILED_NO_WORKTREE_CHANGE':'UNKNOWN',diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,failed?r.artifact_before:null,new Date().toISOString(),id);
+   if(changed.changes!==1)throw new Error('İşlem durumu değişti');db.exec('COMMIT');
+  }catch(e){db.exec('ROLLBACK');throw e;}
+  if(failed)removeFinishedContainer(id);
+  return {id,status:failed?'FAILED_NO_WORKTREE_CHANGE':'UNKNOWN',reason:diagnostics.failureCode??'PROCESS_FAILED',retryAfterMs:diagnostics.retryAfterMs,automaticRetry:false} as const;
+ }
  if(!parseRuntimeOutput(r.runtime as 'codex'|'opencode',output))return {id,status:'UNKNOWN',reason:'TERMINAL_EVENT_UNVERIFIED',automaticRetry:false} as const;
  if(extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output).failureCode==='SESSION_MISMATCH')return {id,status:'UNKNOWN',reason:'SESSION_MISMATCH',automaticRetry:false} as const;
  let state='STALE',usage:ReturnType<typeof extractRuntimeUsage>=null,afterHash:string|null=null;

@@ -87,9 +87,26 @@ test('actual provider free-limit event shape is sanitized without implying succe
  const parsed=extractRuntimeDiagnostics('opencode',event);assert.deepEqual(parsed,{platformSession:'ses_test_real_shape',failureCode:'FREE_USAGE_LIMIT',retryAfterMs:4294000});
  assert.equal(JSON.stringify(parsed).includes('sensitive'),false);
  const {db,home,job}=setup();try{
-  setRoute(home,'planning','opencode');const r=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',{run:async()=>({exitCode:1,stdout:event})});
-  assert.equal(r.state,'UNKNOWN');assert.equal(r.platformSession,'ses_test_real_shape');assert.equal(r.failureCode,'FREE_USAGE_LIMIT');assert.equal(r.retryAfterMs,4294000);assert.equal(r.output,null);assert.equal(r.usage,'UNKNOWN');
+  setRoute(home,'planning','opencode');const r=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',{run:async()=>({exitCode:1,stdout:event,terminalVerified:true})});
+  assert.equal(r.state,'FAILED_NO_WORKTREE_CHANGE');assert.equal(r.platformSession,'ses_test_real_shape');assert.equal(r.failureCode,'FREE_USAGE_LIMIT');assert.equal(r.retryAfterMs,4294000);assert.equal(r.output,null);assert.equal(r.usage,'UNKNOWN');
   assert.equal(JSON.stringify(offlineRunStatus(db,r.id)).includes('sensitive'),false);
+  const retry=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',runner);assert.equal(retry.state,'COMPLETED_UNVERIFIED');
+ }finally{db.close();}
+});
+test('failed write with changed worktree remains unknown and blocks retry',async()=>{
+ const {db,home,job,wt}=setup();try{
+  authorizeOfflineWrite(db,home,job.id,2,{allowWrite:true});
+  const failing={run:async()=>{writeFileSync(join(wt.path,'partial.txt'),'partial output');return {exitCode:1,stdout:'',terminalVerified:true};}};
+  const result=await runOfflineAdapter(db,home,job.id,2,'implementation',image,'context.txt','fixture',failing);
+  assert.equal(result.state,'UNKNOWN');assert.equal(result.automaticRetry,false);
+  await assert.rejects(()=>runOfflineAdapter(db,home,job.id,2,'review',image,'context.txt','fixture',runner),/belirsiz/);
+ }finally{db.close();}
+});
+test('a failed client without proof of terminal container remains unknown',async()=>{
+ const {db,home,job}=setup();try{
+  const result=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',{run:async()=>({exitCode:125,stdout:''})});
+  assert.equal(result.state,'UNKNOWN');
+  await assert.rejects(()=>runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',runner),/belirsiz/);
  }finally{db.close();}
 });
 test('CLI inspects user-supplied provider output without exposing provider message',()=>{

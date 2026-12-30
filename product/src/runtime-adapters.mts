@@ -7,7 +7,7 @@ import type { Stage } from './config.mjs';
 export interface RuntimeRequest { jobId:string; stage:Stage; principalRef:string; policyVersion:string; workspace:string; contextFile:string; prompt:string; executionId?:string }
 export interface RuntimeAuthority { authorize(request:RuntimeRequest):Promise<boolean> }
 export class DenyRuntimeAuthority implements RuntimeAuthority { async authorize():Promise<boolean>{return false;} }
-export interface ProcessObservation { exitCode:number|null; stdout:string }
+export interface ProcessObservation { exitCode:number|null; stdout:string; terminalVerified?:boolean }
 export interface RuntimeRunner { run(runtime:'codex'|'opencode',request:RuntimeRequest):Promise<ProcessObservation> }
 
 /** Retain only bounded identifiers and recognized error codes, never provider messages or credentials. */
@@ -106,7 +106,11 @@ export class NetworklessDockerRunner implements RuntimeRunner {
    // Stop only a still-existing container carrying this invocation's random label.
    if(!request.executionId)try {const label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',timeout:5000,stdio:['ignore','pipe','ignore'],windowsHide:true}).trim();if(label===runId)execFileSync('docker',['rm','--force',name],{timeout:5000,stdio:'ignore',windowsHide:true});}catch{/* outcome remains unknown */}
    const failure=error as {status?:unknown;signal?:unknown;stdout?:unknown};
-   if(typeof failure.status==='number'&&failure.signal==null&&typeof failure.stdout==='string')return {exitCode:failure.status,stdout:failure.stdout};
+   if(typeof failure.status==='number'&&failure.signal==null&&typeof failure.stdout==='string'){
+    let terminalVerified=false;
+    if(request.executionId)try{const info=JSON.parse(execFileSync('docker',['inspect','--format','{{json .}}',name],{encoding:'utf8',timeout:5000,stdio:['ignore','pipe','ignore'],windowsHide:true,maxBuffer:1024*1024}));terminalVerified=info.Config?.Labels?.['io.codebears.run']===runId&&info.State?.Status==='exited'&&info.State?.ExitCode===failure.status;}catch{/* Docker client failure does not prove container termination. */}
+    return {exitCode:failure.status,stdout:failure.stdout,terminalVerified};
+   }
    return {exitCode:null,stdout:''};
   }
  }
