@@ -1,5 +1,5 @@
 import type {DatabaseSync} from 'node:sqlite';
-import {getJob} from './store.mjs';
+import {getDraftSpec,getJob} from './store.mjs';
 
 // Guard names come from the approved 10 state machine. This is a preview, not authorization.
 export const TRANSITIONS:ReadonlyArray<{id:string;from:string;to:string;guards:readonly string[]}>=[
@@ -24,6 +24,7 @@ export function inspectTransition(db:DatabaseSync,jobId:string,expectedRevision:
  if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new Error('Geçerli revision gerekli');
  const transition=TRANSITIONS.find(t=>t.from===job.state&&t.to===to);
  if(!transition)throw new Error('Mevcut durum için tanımlı geçiş yok');
- const guards=transition.guards.map(guard=>({guard,result:guard==='revision_current'?(job.revision===expectedRevision?'PASS':'FAIL'):'UNKNOWN'}));
+ const spec=getDraftSpec(db,jobId);
+ const guards=transition.guards.map(guard=>({guard,result:guard==='revision_current'?(job.revision===expectedRevision?'PASS':'FAIL'):guard==='scope_defined'?(spec?.scope.trim()&&spec.acceptanceCriteria.length?'PASS':'FAIL'):'UNKNOWN'}));
  return {jobId,from:transition.from,to,transitionId:transition.id,guards,status:'BLOCKED',reason:'Güvenilir guard otoritesi yapılandırılmadı',stateChanged:false} as const;
 }

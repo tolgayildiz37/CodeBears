@@ -34,9 +34,11 @@ test('draft plan uses revision CAS, is included in handoff and invalidated by sp
  const db=openStore(join(root,'home'));
  try {
   const p=registerProject(db,repo),j=createJob(db,p.id,'Plan test');
+  assert.equal(inspectTransition(db,j.id,0,'READY').guards.find(g=>g.guard==='scope_defined').result,'FAIL');
   assert.throws(()=>setDraftPlan(db,j.id,0,{steps:['step']}),/kapsam/);
   setDraftSpec(db,j.id,0,{scope:'Scope',acceptanceCriteria:['Pass']});
   const checked=inspectTransition(db,j.id,1,'READY');assert.equal(checked.status,'BLOCKED');assert.equal(checked.stateChanged,false);assert.ok(checked.guards.some(g=>g.result==='UNKNOWN'));
+  assert.equal(checked.guards.find(g=>g.guard==='scope_defined').result,'PASS');assert.equal(getJob(db,j.id).state,'DRAFT');
   assert.equal(inspectTransition(db,j.id,0,'READY').guards[0].result,'FAIL');assert.throws(()=>inspectTransition(db,j.id,1,'ACCEPTED'));
   assert.throws(()=>setDraftPlan(db,j.id,0,{steps:['stale']}),/revision/);
   assert.throws(()=>setDraftPlan(db,j.id,1,{steps:[]}));

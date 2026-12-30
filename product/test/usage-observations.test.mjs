@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {openStore,registerProject,createJob} from '../dist/store.mjs';
 import {saveUsageObservation,summarizeUsageObservations} from '../dist/usage-observations.mjs';
-import {sampleUsageTelemetry} from '../dist/telemetry.mjs';
+import {sampleUsageTelemetry,captureUsageTelemetry,usageTelemetryHistory} from '../dist/telemetry.mjs';
 import {estimateUsageCost} from '../dist/usage-pricing.mjs';
 
 function setup(){const root=mkdtempSync(join(tmpdir(),'cb-usage-')),repo=join(root,'repo');execFileSync('git',['init','--quiet',repo]);const db=openStore(join(root,'home')),p=registerProject(db,repo),job=createJob(db,p.id,'usage fixture');return {root,db,job};}
@@ -47,6 +47,14 @@ test('OpenTelemetry captures linked local spans and low-cardinality token histog
   assert.equal(JSON.stringify(sample).includes('prompt content'),false);
  }finally{db.close();}
 });
+test('local OTel diagnostics persist by observation revision without duplicate samples',async()=>{
+ const {root,db,job}=setup();try{
+  saveUsageObservation(db,input(job));assert.equal((await captureUsageTelemetry(db,'a')).status,'CAPTURED');assert.equal((await captureUsageTelemetry(db,'a')).status,'EXISTING');
+  saveUsageObservation(db,input(job,{expectedRevision:0,usage:{...openai,input_tokens:1200}}));assert.equal((await captureUsageTelemetry(db,'a')).revision,1);
+  assert.equal(usageTelemetryHistory(db,'a').samples.length,2);
+ }finally{db.close();}
+ const reopened=openStore(join(root,'home'));try{const history=usageTelemetryHistory(reopened,'a');assert.equal(history.exportMode,'LOCAL_SQLITE');assert.equal(history.modelCallVerified,false);assert.deepEqual(history.samples.map(x=>x.revision),[0,1]);assert.equal(history.samples[0].sample.source,'FIXTURE');}finally{reopened.close();}
+});
 test('cost estimate needs complete data, matching versioned prices and remains non-billing',()=>{
  const {db,job}=setup();try{
   saveUsageObservation(db,input(job));const quote={version:'test-1',provider:'openai',model:'model-x',currency:'USD',validFrom:'2020-01-01T00:00:00Z',validUntil:'2100-01-01T00:00:00Z',inputPerMillion:10,cacheReadPerMillion:2,cacheWritePerMillion:10,outputPerMillion:20,billingBasis:'API_TOKEN'};
@@ -60,4 +68,5 @@ test('CLI records usage, reports it, and produces an explicitly local OpenTeleme
  const cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));const run=(...args)=>JSON.parse(execFileSync(process.execPath,[cli,'--home',join(root,'home'),...args],{encoding:'utf8'}));
  assert.equal(run('usage-record',file).status,'RECORDED');assert.equal(run('usage-report',job.id).input.value,1000);
  const sample=run('otel-sample','a');assert.equal(sample.exportMode,'IN_MEMORY_ONLY');assert.equal(sample.spans.length,3);assert.equal(sample.source,'FIXTURE');
+ assert.equal(run('otel-capture','a').status,'CAPTURED');assert.equal(run('otel-history','a').samples.length,1);
 });

@@ -46,6 +46,10 @@ function render(data){
   for(const value of values){const td=document.createElement('td');td.textContent=value;tr.append(td);}body.append(tr);
  }
  el('tableEmpty').hidden=data.rows.length>0;el('tableNote').textContent=`${data.rows.length} kayıt${data.rows.length>100?' · ilk 100 gösteriliyor':''}`;
+ const legacy=el('legacyRows');legacy.replaceChildren();for(const row of data.legacy.rows.slice(0,100)){
+  const tr=document.createElement('tr');for(const value of [`${row.projectName} / ${row.jobTitle}`,row.recordedAt.slice(0,10),row.provider,number(row.input),number(row.output),number(row.cacheRead)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}legacy.append(tr);
+ }
+ el('legacyEmpty').hidden=data.legacy.rows.length>0;el('legacyNote').textContent=`${data.legacy.rows.length} kayıt${data.legacy.rows.length>100?' · ilk 100 gösteriliyor':''}${data.legacy.excludedForUnknownDimensions?` · ${data.legacy.excludedForUnknownDimensions} kayıt model veya aşama bilgisi bulunmadığı ya da kaynak filtresi nedeniyle dışarıda`:''}`;
  el('updated').textContent=data.updatedAt?`Son kayıt: ${data.updatedAt}`:'Son kayıt yok';
  options('project',data.projects,data.filters.project,'Tüm projeler');options('job',data.jobs,data.filters.job,'Tüm işler');options('model',data.models.map(id=>({id,name:id})),data.filters.model,'Tüm modeller');
 }

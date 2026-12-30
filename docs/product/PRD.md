@@ -109,3 +109,7 @@ Proje kapsamlı SQLite ders adayları FTS5 ile aranır; içerik digest'iyle ili�
 ## 23. Pilot ve paket hazırlığı uygulama durumu (12.8)
 
 Birleşik çevrimdışı fixture pilotu ve private npm paket hazırlığı, yerel tarball/SBOM/lisans envanteri/hash raporu sunar. Yerel rapor imzalı provenance veya lisans uygunluk kararı değildir. Gerçek pilot, doğrulanabilir review/insan otoritesi, canlı platform/telemetri ve release doğrulamaları tamamlanmadan MVP ve public release tamamlanmış sayılmaz.
+
+## 24. Yerel tanı ve geçmiş veriler
+
+İş geçişi önizlemesi kapsam ve revision varlığını yerel olarak kontrol eder; yetki gerektiren guardlar bilinmiyorsa gerçek geçiş yapmaz. OpenTelemetry örnekleri açık komutla revision bazında yerel olarak saklanabilir; canlı veya sürekli ölçüm değildir. Eski kullanım kayıtları dashboard ve JSON raporunda yeni kayıtlardan ayrı gösterilir; örtüşme bilinmediğinden token toplamlarına eklenmez.

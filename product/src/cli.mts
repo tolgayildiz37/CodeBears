@@ -28,7 +28,7 @@ import {startFixtureWorkflow,advanceFixtureWorkflow,observeFixtureEffect,cancelF
 import {installHostSkill} from './host-skill.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound,finishFixtureEvaluation,fixtureEvaluationReport} from './fixture-evaluation.mjs';
 import {saveUsageObservation,summarizeUsageObservations} from './usage-observations.mjs';
-import {sampleUsageTelemetry} from './telemetry.mjs';
+import {sampleUsageTelemetry,captureUsageTelemetry,usageTelemetryHistory} from './telemetry.mjs';
 import {estimateUsageCost} from './usage-pricing.mjs';
 
 const args=process.argv.slice(2);
@@ -47,7 +47,7 @@ Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-r
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Vault işlemleri: vault-show <proje-id> <ders-id> | vault-review <proje-id> <ders-id> <json> | vault-suggest <iş-id> | vault-export <proje-id> <ders-id> | vault-reindex
 Fixture bulgusu: vault-from-fixture <evaluation-id> <round> <fingerprint>
-Token: usage-record <json> | usage-report [iş-id] | otel-sample <id> | usage-price <id> <fiyat.json>
+Token: usage-record <json> | usage-report [iş-id] | otel-sample <id> | otel-capture <id> | otel-history <id> | usage-price <id> <fiyat.json>
 Yetenekler: capabilities
 Sohbet skill kurulumu: install-host-skill
 Yapılandırma geçişi: migrate-config
@@ -70,7 +70,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','usage-price','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -111,6 +111,8 @@ try {
    case 'usage-record': if(!rest[0])throw new Error('Kullanım JSON gerekli');result=saveUsageObservation(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
    case 'usage-report': result=summarizeUsageObservations(db,rest[0]);break;
    case 'otel-sample': if(!rest[0])throw new Error('Kullanım ID gerekli');result=await sampleUsageTelemetry(db,rest[0]);break;
+   case 'otel-capture': if(!rest[0])throw new Error('Kullanım ID gerekli');result=await captureUsageTelemetry(db,rest[0]);break;
+   case 'otel-history': if(!rest[0])throw new Error('Kullanım ID gerekli');result=usageTelemetryHistory(db,rest[0]);break;
    case 'usage-price': if(!rest[0]||!rest[1])throw new Error('Kullanım ID ve fiyat JSON gerekli');result=estimateUsageCost(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
    case 'worktree-status': if(!rest[0])throw new Error('İş ID gerekli');result=inspectWorktree(db,home,rest[0]);break;

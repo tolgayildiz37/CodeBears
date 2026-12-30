@@ -29,3 +29,20 @@ export async function sampleUsageTelemetry(db:DatabaseSync,id:string) {
    metrics:exported.flatMap(r=>r.scopeMetrics.flatMap(s=>s.metrics.map(m=>({name:m.descriptor.name,dataPoints:m.dataPoints}))))} as const;
  } finally {await meterProvider.shutdown();await tracerProvider.shutdown();}
 }
+
+/** Persists a local diagnostic once per observation revision; no external export. */
+export async function captureUsageTelemetry(db:DatabaseSync,id:string) {
+ const row=getUsageObservation(db,id);if(!row)throw new Error('Kullanım kaydı bulunamadı');
+ const sample=await sampleUsageTelemetry(db,id);
+ db.exec('BEGIN IMMEDIATE');
+ try {
+  const current=getUsageObservation(db,id);if(!current||current.revision!==row.revision)throw new Error('Kullanım revision değişti; yeniden deneyin');
+  const result=db.prepare('INSERT OR IGNORE INTO telemetry_samples(observation_id,revision,sample_json,captured_at) VALUES(?,?,?,?)').run(id,row.revision,JSON.stringify(sample),new Date().toISOString());
+  db.exec('COMMIT');return {id,revision:row.revision,status:result.changes?'CAPTURED':'EXISTING',exportMode:'LOCAL_SQLITE',modelCallVerified:false} as const;
+ } catch(e) {db.exec('ROLLBACK');throw e;}
+}
+export function usageTelemetryHistory(db:DatabaseSync,id:string) {
+ if(!getUsageObservation(db,id))throw new Error('Kullanım kaydı bulunamadı');
+ const rows=db.prepare('SELECT revision,sample_json,captured_at FROM telemetry_samples WHERE observation_id=? ORDER BY revision').all(id);
+ return {id,exportMode:'LOCAL_SQLITE',modelCallVerified:false,samples:rows.map(row=>({revision:row.revision,capturedAt:row.captured_at,sample:JSON.parse(String(row.sample_json))}))} as const;
+}
