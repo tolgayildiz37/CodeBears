@@ -8,12 +8,13 @@ import {openStore,registerProject,createJob,setDraftSpec,cancelDraft} from '../d
 import {setPlanningReadiness,advanceJobTransition} from '../dist/workflow-check.mjs';
 import {createEmptyWorktree} from '../dist/worktree.mjs';
 import {setRoute} from '../dist/config.mjs';
-import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter} from '../dist/offline-adapter.mjs';
+import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter,authorizeOfflineWrite} from '../dist/offline-adapter.mjs';
 import {summarizeUsageObservations} from '../dist/usage-observations.mjs';
 import {usageTelemetryHistory} from '../dist/telemetry.mjs';
 import {extractRuntimeUsage} from '../dist/runtime-adapters.mjs';
 import {buildDashboardReport,parseDashboardFilters} from '../dist/dashboard-report.mjs';
 import {getLesson} from '../dist/vault.mjs';
+import {runOfflinePipeline} from '../dist/offline-pipeline.mjs';
 function setup(){const root=mkdtempSync(join(tmpdir(),'cb-offline-run-')),repo=join(root,'repo'),home=join(root,'home');execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'context.txt'),'synthetic data');execFileSync('git',['-C',repo,'add','context.txt']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','base']);const db=openStore(home),project=registerProject(db,repo),job=createJob(db,project.id,'Offline run');setDraftSpec(db,job.id,0,{scope:'test',acceptanceCriteria:['review']});setPlanningReadiness(db,job.id,1,{risk:'R2',maxMinutes:30,maxOperations:5});advanceJobTransition(db,job.id,1,'READY');const wt=createEmptyWorktree(db,home,job.id);execFileSync('git',['-C',wt.path,'reset','--hard','--quiet','HEAD']);db.prepare("UPDATE worktrees SET state='CHECKED_OUT_LINKED' WHERE id=?").run(wt.id);setRoute(home,'review','opencode');return {root,db,home,job,wt};}
 const image='sha256:'+'a'.repeat(64);
 const codex=JSON.stringify({type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:30,output_tokens:20}});
@@ -50,9 +51,25 @@ test('review output is tied to two actual local invocations and creates an untru
   assert.throws(()=>recordOfflineReview(db,home,plan.id,review.id,reviewOutput+' '),/eşleşmiyor/);
   const recorded=recordOfflineReview(db,home,plan.id,review.id,reviewOutput);
   assert.equal(recorded.source,'LOCAL_PROCESS_REPORTED');assert.equal(recorded.modelIdentityVerified,false);assert.equal(recorded.reviewVerified,false);
-  assert.equal(recorded.commitBinding,'SHA256_OF_GIT_COMMIT_ID');assert.equal(getLesson(db,job.project_id,recorded.lessonCandidates[0]).reviewStatus,'UNREVIEWED');
+  assert.equal(recorded.commitBinding,'SHA256_WORKTREE_SNAPSHOT_V1');assert.equal(getLesson(db,job.project_id,recorded.lessonCandidates[0]).reviewStatus,'UNREVIEWED');
   assert.throws(()=>recordOfflineReview(db,home,plan.id,review.id,reviewOutput));
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM manual_review_rounds WHERE job_id=?').get(job.id).n,1);
+ }finally{db.close();}
+});
+test('offline implementation requires a bound write grant and review detects later changes',async()=>{
+ const {db,home,job,wt}=setup();try {
+  const response={result:'FAIL',findings:[{fingerprint:'x',severity:'HIGH',adjudication:'confirmed',summary:'Review finding'}]};
+  const reviewOutput=[JSON.stringify({type:'text',part:{text:JSON.stringify(response)}}),opencode].join('\n');
+  const runtime={run:async(_runtime,request)=>{if(request.stage==='implementation')writeFileSync(join(wt.path,'feature.txt'),'new code');return {exitCode:0,stdout:request.stage==='review'?reviewOutput:opencode};}};
+  await assert.rejects(()=>runOfflineAdapter(db,home,job.id,2,'implementation',image,'context.txt','fixture',runtime),/yetkisi/);
+  assert.throws(()=>authorizeOfflineWrite(db,home,job.id,2,{allowWrite:false}));authorizeOfflineWrite(db,home,job.id,2,{allowWrite:true});
+  const implementation=await runOfflineAdapter(db,home,job.id,2,'implementation',image,'context.txt','fixture',runtime);
+  assert.equal(implementation.state,'COMPLETED_UNVERIFIED');assert.notEqual(implementation.artifactBefore,implementation.artifactAfter);
+  await assert.rejects(()=>runOfflineAdapter(db,home,job.id,2,'implementation',image,'context.txt','fixture',runtime),/yetkisi/);
+  const review=await runOfflineAdapter(db,home,job.id,2,'review',image,'context.txt','fixture',runtime);
+  assert.equal(compareOfflineSessions(db,implementation.id,review.id).artifactHash,implementation.artifactAfter);
+  assert.equal(recordOfflineReview(db,home,implementation.id,review.id,reviewOutput).reviewVerified,false);
+  writeFileSync(join(wt.path,'feature.txt'),'changed after review');assert.throws(()=>compareOfflineSessions(db,implementation.id,review.id),/değişti/);
  }finally{db.close();}
 });
 test('cancellation during a running process makes its result stale and prevents usage import',async()=>{
@@ -63,4 +80,34 @@ test('runtime usage extraction rejects missing, invalid or unsupported values',(
  assert.equal(extractRuntimeUsage('opencode',opencode),null);assert.equal(extractRuntimeUsage('codex',JSON.stringify({type:'turn.completed'})),null);
  assert.equal(extractRuntimeUsage('codex',JSON.stringify({type:'turn.completed',usage:{input_tokens:5,cached_input_tokens:6}})),null);
  assert.equal(extractRuntimeUsage('codex','{"type":"turn.failed"}'),null);
+});
+test('OpenCode step usage handles cache, reasoning, missing fields and duplicate event IDs',()=>{
+ const step=(id,reason,tokens)=>JSON.stringify({type:'step_finish',part:{id,reason,tokens}});
+ const a={input:100,output:12,reasoning:3,cache:{read:30,write:5}},b={input:20,output:2,reasoning:1,cache:{read:4,write:1}};
+ const usage=extractRuntimeUsage('opencode',[step('a','tool-calls',a),step('b','stop',b)].join('\n'));
+ assert.deepEqual(usage,{input_tokens:160,output_tokens:18,input_tokens_details:{cached_tokens:34,cache_write_tokens:6},output_tokens_details:{reasoning_tokens:4}});
+ assert.equal(extractRuntimeUsage('opencode',[step('a','tool-calls',a),step('a','stop',b)].join('\n')),null);
+ assert.equal(extractRuntimeUsage('opencode',step('a','stop',{...a,total:999})),null);
+ assert.equal(extractRuntimeUsage('opencode',[step(undefined,'tool-calls',a),step(undefined,'stop',b)].join('\n')),null);
+ const partial=extractRuntimeUsage('opencode',step('a','stop',{input:10,output:2,cache:{read:4}}));assert.equal(partial.input_tokens,null);assert.equal(partial.output_tokens,null);assert.equal(partial.input_tokens_details.cached_tokens,4);
+});
+test('offline pipeline routes planning, write and review, carrying plan data and stopping on failure',async()=>{
+ const {db,home,job,wt}=setup();try {
+  const output=[JSON.stringify({type:'text',part:{text:JSON.stringify({result:'FAIL',findings:[{fingerprint:'pipeline',severity:'HIGH',adjudication:'confirmed',summary:'finding'}]})}}),opencode].join('\n'),calls=[];
+  const pipelineRunner={run:async(runtime,request)=>{calls.push([runtime,request.stage]);if(request.stage==='implementation'){assert.match(request.prompt,/Previous planning output/);writeFileSync(join(wt.path,'pipeline.txt'),'result');}return {exitCode:0,stdout:request.stage==='planning'?codex:request.stage==='review'?output:opencode};}};
+  const input={imageId:image,contextFile:'context.txt',allowWrite:true,prompts:{planning:'plan',implementation:'implement',review:'review'}};
+  const r=await runOfflinePipeline(db,home,job.id,2,input,pipelineRunner);
+  assert.equal(r.status,'REVIEW_RECORDED_UNVERIFIED');assert.equal(r.acceptanceGranted,false);assert.deepEqual(calls,[['codex','planning'],['opencode','implementation'],['opencode','review']]);assert.equal(r.review.lessonCandidates.length,1);
+  assert.equal(getLesson(db,job.project_id,r.review.lessonCandidates[0]).reviewStatus,'UNREVIEWED');
+ }finally{db.close();}
+ const fresh=setup();try {
+  let calls=0;const bad={run:async()=>{calls++;return {exitCode:null,stdout:''};}};
+  const result=await runOfflinePipeline(fresh.db,fresh.home,fresh.job.id,2,{imageId:image,contextFile:'context.txt',allowWrite:true,prompts:{planning:'x',implementation:'x',review:'x'}},bad);
+  assert.equal(result.status,'STOPPED');assert.equal(result.stage,'planning');assert.equal(calls,1);
+ }finally{fresh.db.close();}
+ const next=setup();try {
+  const stages=[],badImpl={run:async(_runtime,request)=>{stages.push(request.stage);return request.stage==='planning'?{exitCode:0,stdout:codex}:{exitCode:null,stdout:''};}};
+  const result=await runOfflinePipeline(next.db,next.home,next.job.id,2,{imageId:image,contextFile:'context.txt',allowWrite:true,prompts:{planning:'x',implementation:'x',review:'x'}},badImpl);
+  assert.equal(result.status,'STOPPED');assert.equal(result.stage,'implementation');assert.deepEqual(stages,['planning','implementation']);
+ }finally{next.db.close();}
 });

@@ -125,3 +125,11 @@ Yerel operatör, sınırlı manuel planlama için sıfır maliyet ve risk/süre/
 ## 27. Ağsız adaptör süreci
 
 Açık kullanıcı komutuyla planlama/review için route üzerinden ağsız salt okunur CLI süreci başlatılır; işlem ve yerel oturum kimliği kaydedilir, belirsiz sonuç otomatik tekrar edilmez. Review JSON'u süreç çıktı hash'i ve gözlenen commit kimliğine bağlanabilir; bu model kimliği, dosya içeriği veya bağımsız kabul doğrulaması değildir. Desteklenen Codex terminal usage alanları süreç beyanı olarak yerel usage/OTel defterine işlenir; eksik veriler UNKNOWN ve gerçek sağlayıcı/model doğrulaması açık kalır.
+
+## 28. Ağsız implementation ve artifact bağı
+
+Kullanıcının iş/revision ve worktree içeriğine bağlı açık beyanı varsa Codex/OpenCode implementation süreci yalnız ayrılmış worktree'ye ağsız yazabilir. Git metadata ayrı salt okunur bağlanır. İçerik, index ve durum özeti producer/reviewer süreçlerine bağlanır; sonraki değişiklik review bağını geçersiz kılar. OpenCode step token verisi eksik veya tutarsızsa UNKNOWN korunur. Bu yerel kontroller imzalı provenance, gerçek model yürütme kanıtı veya bağımsız kimlik doğrulaması değildir.
+
+## 29. Ağsız sıralı pipeline
+
+Explicit worktree yazma beyanı ve mevcut route ayarlarıyla planning → implementation → review süreçleri sırayla çalıştırılır. Önceki plan, sonraki aşamaya güvenilmeyen veri olarak aktarılır; hata/UNKNOWN sonucu devamı engeller. Yapılandırılmış review iş ve artifact'a bağlanır ancak agent kimliği, test/deploy sonucu veya kabul doğrulanmış sayılmaz.

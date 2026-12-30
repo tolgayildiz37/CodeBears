@@ -22,6 +22,7 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS isolated_checkouts(id TEXT PRIMARY KEY, worktree_id TEXT NOT NULL UNIQUE REFERENCES worktrees(id), path TEXT NOT NULL UNIQUE, image_id TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_adapter_runs(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), runtime TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS offline_adapter_runs(id TEXT PRIMARY KEY,job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,stage TEXT NOT NULL,runtime TEXT NOT NULL,image_id TEXT NOT NULL,state TEXT NOT NULL,session_id TEXT NOT NULL,commit_hash TEXT NOT NULL,output_hash TEXT,usage_json TEXT,created_at TEXT NOT NULL,finished_at TEXT);
+    CREATE TABLE IF NOT EXISTS offline_write_grants(job_id TEXT PRIMARY KEY REFERENCES jobs(id),job_revision INTEGER NOT NULL,worktree_id TEXT NOT NULL REFERENCES worktrees(id),base_artifact TEXT NOT NULL,created_at TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS offline_adapter_job ON offline_adapter_runs(job_id,job_revision,state);
     CREATE TABLE IF NOT EXISTS fixture_reviews(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, artifact_hash TEXT NOT NULL, findings_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
     CREATE TABLE IF NOT EXISTS fixture_review_flow(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, job_revision INTEGER NOT NULL, artifact_hash TEXT NOT NULL, policy_hash TEXT NOT NULL, producer TEXT NOT NULL, reviewer TEXT NOT NULL, review_state TEXT NOT NULL, review_evidence TEXT, human_decision TEXT, human_ref TEXT, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
@@ -46,6 +47,9 @@ export function openStore(home: string): DatabaseSync {
   // FTS is a derived index; source rows remain the existing SQLite records.
   db.exec('BEGIN IMMEDIATE');
   try {
+  const runColumns=db.prepare('PRAGMA table_info(offline_adapter_runs)').all().map(r=>r.name);
+  if(!runColumns.includes('artifact_before'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN artifact_before TEXT');
+  if(!runColumns.includes('artifact_after'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN artifact_after TEXT');
   const existed=!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='vault_fts'").get();
   db.exec(`CREATE VIRTUAL TABLE IF NOT EXISTS vault_fts USING fts5(id UNINDEXED,project_id UNINDEXED,title,body,keywords,source,tokenize='unicode61 remove_diacritics 2');
     CREATE TRIGGER IF NOT EXISTS vault_fts_insert AFTER INSERT ON vault_lessons BEGIN INSERT INTO vault_fts(id,project_id,title,body,keywords,source) VALUES(new.id,new.project_id,new.title,new.body,new.keywords_json,new.source); END;

@@ -1,5 +1,14 @@
 #!/usr/bin/env node
 const fs=require('node:fs');
 const fileArgs=process.argv.flatMap((x,i)=>x==='--file'?[process.argv[i+1]]:[]);
-if(fileArgs.length && (fileArgs.length!==2 || !fs.readFileSync(fileArgs[0],'utf8').includes('synthetic data') || fs.readFileSync(fileArgs[1],'utf8')!=='fixture'))process.exit(2);
+if(fileArgs.length) {
+ if(fileArgs.length!==2)process.exit(2);
+ const prompt=fs.readFileSync(fileArgs[1],'utf8');
+ if(!fs.readFileSync(fileArgs[0],'utf8').includes('synthetic data') || !(prompt==='fixture'||prompt==='fixture-review'||prompt.startsWith('fixture-write')))process.exit(2);
+ if(prompt.startsWith('fixture-write')) {
+  try {fs.writeFileSync('/workspace/.git','tampered');process.exit(3);}catch{}
+  fs.writeFileSync('/workspace/generated.txt','synthetic implementation\n');
+ }
+ if(prompt==='fixture-review')process.stdout.write(JSON.stringify({type:'text',part:{text:JSON.stringify({result:'FAIL',findings:[{fingerprint:'fixture-issue',severity:'HIGH',adjudication:'confirmed',summary:'synthetic finding'}]})}})+'\n');
+}
 process.stdout.write(JSON.stringify({type:'step_finish',part:{reason:'stop'},fixture:true})+'\n');

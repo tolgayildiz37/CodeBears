@@ -1,0 +1,8 @@
+# Platform uygulama araştırması — 12. aşama
+
+- [Codex non-interactive](https://developers.openai.com/blog/eval-skills): `codex exec --json`, davranışların olay akışı üzerinden sınanmasını sağlar; örnekte yazmalı görev için `--sandbox workspace-write` kullanılır. CodeBears bu argümanı yalnız yerel worktree yazma beyanından sonra kullanır. Gerçek sağlayıcı çağrısı bu araştırmada yapılmadı.
+- [OpenCode CLI](https://opencode.ai/docs/cli/commands): `opencode run --format json`, `--file`, `--standalone` ve oturum seçenekleri sunar. CodeBears süreç argümanlarını ayrı adaptörde tutar; iki platformun ortak iş state'i yerel çekirdektedir.
+- [OpenCode issue 29997](https://github.com/anomalyco/opencode/issues/29997) ve [issue 26855](https://github.com/anomalyco/opencode/issues/26855): step-finish token alanlarının süreç çıktısında bulunabildiğini, bazı sürümlerde terminal olay eksikliğinin raporlandığını gösterir. [OpenCode kaynak kodu](https://github.com/anomalyco/opencode/blob/dev/packages/core/src/aisdk.ts) sağlayıcı kullanım alanlarının ayrı olarak taşındığını gösterir. CodeBears olay ve ID eksikse, toplamlar uyuşmuyorsa veya yineleniyorsa UNKNOWN tutar; sürüm ve sağlayıcıya bağlı kullanım verisi fatura doğrulaması sayılmaz.
+- [OpenTelemetry GenAI gözlemlenebilirliği](https://opentelemetry.io/blog/2026/genai-observability/): input/output token ölçümleri ve süreç gecikmesinin raporlanmasını açıklar. CodeBears şimdilik yerel süreç-beyanlı token/OTel tanısı kaydeder; canlı provider ve model kimliğinin ispatı ayrı iştir.
+
+Ağsız Docker fixture testleri gerçek modelin kalitesini veya ücretlendirmesini doğrulamaz. Model/API çağrıları için kullanıcının ücretsiz sınırı ve ücretli çağrı öncesi izin tercihi geçerlidir.

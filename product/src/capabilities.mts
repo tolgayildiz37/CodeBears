@@ -14,6 +14,7 @@ export function capabilityRegistry() {
       hostSkill:id==='codex'||id==='opencode'?'INSTALLABLE_NOT_VERIFIED':'NOT_VERIFIED',
       cliVersionProbe:id==='codex'||id==='opencode'?'AVAILABLE':'NOT_IMPLEMENTED',
       offlineReadOnlyProcess:id==='codex'||id==='opencode'?'AVAILABLE_UNVERIFIED':'NOT_AVAILABLE',
+      offlineImplementation:id==='codex'||id==='opencode'?'EXPLICIT_WORKTREE_GRANT_UNVERIFIED':'NOT_AVAILABLE',
       automaticExecution:'NOT_AVAILABLE',
       independentReview:'NOT_VERIFIED',
       installation:'NOT_CHECKED',
