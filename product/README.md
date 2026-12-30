@@ -116,3 +116,9 @@ Kaynak ağacında `npm run build` sonrası boş ve mevcut bir dizin oluşturup `
 Fixture pilot testi manuel devir, fixture review, Vault, usage ve fixture belirsiz işlem uzlaştırmasını birleştirir. Bu gerçek platform işlemi, insan kararı veya kabul değildir. Paket ağsız kurulum testi mevcut yerel bağımlılıkların kopyasına dayanır; boş npm cache ile tüm bağımlılıkların indirilebildiği anlamına gelmez.
 
 Dashboard eski `import-usage` kayıtlarını ayrı tabloda ve JSON çıktısında gösterir; yeni defterle örtüşmesi ve kayıt ölçeği bilinmediği için toplam ve grafiklere eklemez. Model/aşama filtresinde bu kayıtlar hariç tutulur; token CSV yalnız yeni defterdir.
+
+### 12.2 — gerçek durum ve worktree uzlaştırması
+
+`job-transition <iş-id> <revision> BLOCKED`, yalnız gerçek iş `OUTCOME_UNKNOWN` durumundayken CAS ile güvenli engelleme geçişini uygular; belirsiz etkiyi çözülmüş saymaz. Diğer geçişlerin gerekli guard kanıtları yoksa işlem reddedilir. `cancel-job <iş-id> <revision>` herhangi bir sonlanmamış işi iptal eder; worktree ve belirsiz etkiler korunur. İptal daha önce başlamış harici sürecin gerçekten durduğunu kanıtlamaz; yeni bir yetki veya rollback vermez. `cancel-draft` eski komut adı olarak korunur.
+
+Yeni worktree hazırlığında Git başarılı olarak döndüğünde terminal başarı kaydı oluşturulur. `worktree-reconcile <iş-id>` yalnız `CREATING`/`UNKNOWN` kaydını bu kayıt, beklenen commit, kayıtlı Git common-dir, detached worktree, hedef sınırı, index yokluğu ve boş dizin uyuşuyorsa `PREPARED_NO_CHECKOUT` durumuna getirir. Bu salt Git worktree hazırlığıdır; checkout veya tekrar çalıştırma yapmaz. Terminal kaydı olmayan eski işlemler, başarısız/çelişkili gözlemler ve checkout belirsizlikleri UNKNOWN kalır. Yerel SQLite yazma yetkisi olan kullanıcı kayıtları değiştirebilir; bu dış kimlik doğrulaması değildir.

@@ -16,6 +16,8 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS job_artifacts(job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, kind TEXT NOT NULL, content_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(job_id,revision,kind));
     CREATE TABLE IF NOT EXISTS worktrees(id TEXT PRIMARY KEY, job_id TEXT NOT NULL UNIQUE REFERENCES jobs(id), path TEXT NOT NULL UNIQUE, commit_hash TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS worktree_sources(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), branch TEXT, dirty INTEGER NOT NULL, status_hash TEXT NOT NULL, map_hash TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS worktree_operation_receipts(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), operation TEXT NOT NULL, outcome TEXT NOT NULL, commit_hash TEXT NOT NULL, completed_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS worktree_reconciliations(id INTEGER PRIMARY KEY AUTOINCREMENT, worktree_id TEXT NOT NULL REFERENCES worktrees(id), previous_state TEXT NOT NULL, new_state TEXT NOT NULL, commit_hash TEXT NOT NULL, observed_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS isolated_checkouts(id TEXT PRIMARY KEY, worktree_id TEXT NOT NULL UNIQUE REFERENCES worktrees(id), path TEXT NOT NULL UNIQUE, image_id TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_adapter_runs(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), runtime TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS fixture_reviews(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, artifact_hash TEXT NOT NULL, findings_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
@@ -128,9 +130,10 @@ export function getJobHistory(db:DatabaseSync,id:string) {
 // Drafts can be cancelled; transitions requiring actual identity, gates or independent
 // evidence are deliberately unavailable until a trustworthy enforcement path exists.
 export function cancelDraft(db: DatabaseSync,id: string,expectedRevision: number) {
+  if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new Error('Geçerli revision gerekli');
   db.exec('BEGIN IMMEDIATE');
   try {
-    const result=db.prepare("UPDATE jobs SET state='CANCELLED', revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    const result=db.prepare("UPDATE jobs SET state='CANCELLED', revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY','RUNNING','REVIEW_READY','REVIEWING','AWAITING_HUMAN','BLOCKED','OUTCOME_UNKNOWN') AND revision=?").run(id,expectedRevision);
     if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
     db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,expectedRevision+1,'CANCELLED',new Date().toISOString());
     db.exec('COMMIT'); return getJob(db,id);

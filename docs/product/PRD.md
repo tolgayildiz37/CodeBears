@@ -113,3 +113,7 @@ Birleşik çevrimdışı fixture pilotu ve private npm paket hazırlığı, yere
 ## 24. Yerel tanı ve geçmiş veriler
 
 İş geçişi önizlemesi kapsam ve revision varlığını yerel olarak kontrol eder; yetki gerektiren guardlar bilinmiyorsa gerçek geçiş yapmaz. OpenTelemetry örnekleri açık komutla revision bazında yerel olarak saklanabilir; canlı veya sürekli ölçüm değildir. Eski kullanım kayıtları dashboard ve JSON raporunda yeni kayıtlardan ayrı gösterilir; örtüşme bilinmediğinden token toplamlarına eklenmez.
+
+## 25. Gerçek iş ve worktree uzlaştırması
+
+Gerçek işte yalnız doğrulanabilen OUTCOME_UNKNOWN → BLOCKED ve revision kontrollü iptal uygulanır; bu işlemler dış etkinin çözüldüğünü iddia etmez. Yeni Git worktree-add için yerel terminal başarı kaydı ile doğrulanan kayıtlı Git durumu eşleşirse hazırlık durumu uzlaştırılır. Eski kanıtsız veya belirsiz checkout işlemleri ve yetki/review gerektiren geçişler açık kalır.

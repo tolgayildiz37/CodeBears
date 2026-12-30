@@ -23,7 +23,8 @@ import { addLesson, searchLessons, getLesson, recordLessonReview, suggestLessons
 import { capabilityRegistry } from './capabilities.mjs';
 import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
 import { inspectWorktree } from './worktree-status.mjs';
-import { inspectTransition } from './workflow-check.mjs';
+import { reconcileWorktree } from './worktree-reconcile.mjs';
+import { inspectTransition,advanceJobTransition } from './workflow-check.mjs';
 import {startFixtureWorkflow,advanceFixtureWorkflow,observeFixtureEffect,cancelFixtureWorkflow,getFixtureWorkflow} from './fixture-workflow.mjs';
 import {installHostSkill} from './host-skill.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound,finishFixtureEvaluation,fixtureEvaluationReport} from './fixture-evaluation.mjs';
@@ -39,8 +40,8 @@ Seçim: codebears --scope user <komut> | codebears --scope workspace --path DIZI
 İşleri listele: jobs [proje-id]
 Plan: set-plan <iş-id> <revision> <plan.json> | plan <iş-id>
 İş geçmişi: job-history <iş-id>
-Worktree gözlemi: worktree-status <iş-id>
-Durum geçişi inceleme: transition-check <iş-id> <revision> <hedef-durum>
+Worktree gözlemi: worktree-status <iş-id> | worktree-reconcile <iş-id>
+Durum geçişi: transition-check <iş-id> <revision> <hedef-durum> | job-transition <iş-id> <revision> <hedef-durum> | cancel-job <iş-id> <revision>
 Test akışı: fixture-workflow-start <iş-id> <iş-revision> | fixture-workflow-step <json> | fixture-workflow-observe <json> | fixture-workflow-cancel <id> <revision> | fixture-workflow <id>
 Test değerlendirmesi: fixture-eval-start <json> | fixture-eval-round <json> | fixture-eval-finish <json> | fixture-eval-report
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
@@ -70,7 +71,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','transition-check','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -115,6 +116,8 @@ try {
    case 'otel-history': if(!rest[0])throw new Error('Kullanım ID gerekli');result=usageTelemetryHistory(db,rest[0]);break;
    case 'usage-price': if(!rest[0]||!rest[1])throw new Error('Kullanım ID ve fiyat JSON gerekli');result=estimateUsageCost(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
+   case 'worktree-reconcile': if(!rest[0])throw new Error('İş ID gerekli');result=reconcileWorktree(db,home,rest[0]);break;
+   case 'job-transition': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=advanceJobTransition(db,rest[0],Number(rest[1]),rest[2]);break;
    case 'worktree-status': if(!rest[0])throw new Error('İş ID gerekli');result=inspectWorktree(db,home,rest[0]);break;
    case 'transition-check': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=inspectTransition(db,rest[0],Number(rest[1]),rest[2]);break;
    case 'fixture-workflow-start': if(!rest[0]||!/^\d+$/.test(rest[1]??''))throw new Error('İş ID ve iş revision gerekli');result=startFixtureWorkflow(db,rest[0],Number(rest[1]));break;
@@ -134,6 +137,7 @@ try {
    case 'fixture-flow-start': {if(!rest[0])throw new Error('JSON dosyası gerekli');result=startFixtureReviewFlow(db,JSON.parse(readFileSync(rest[0],'utf8')));break;}
    case 'fixture-flow-finish': {if(!rest[0])throw new Error('JSON dosyası gerekli');const x=JSON.parse(readFileSync(rest[0],'utf8'));result=finishFixtureReviewFlow(db,x.jobId,x.round,x.reviewer,x.artifactHash,x.policyHash,x.result,x.evidence);break;}
    case 'fixture-flow-decision': {if(!rest[0])throw new Error('JSON dosyası gerekli');const x=JSON.parse(readFileSync(rest[0],'utf8'));result=decideFixtureReviewFlow(db,x.jobId,x.round,x.humanRef,x.artifactHash,x.policyHash,x.decision);break;}
+   case 'cancel-job':
    case 'cancel-draft': if(!/^\d+$/.test(rest[1]??'')) throw new Error('Sayısal revision gerekli'); result=cancelDraft(db,rest[0],Number(rest[1]));break;
    case 'import-usage': if(!rest[0]) throw new Error('JSON dosyası gerekli'); result=recordImportedUsage(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
    case 'dashboard': { const server=startDashboard(db); server.on('listening',()=>{const a=server.address(); if(a && typeof a!=='string') console.log(`Yerel dashboard: http://127.0.0.1:${a.port}/`);}); server.on('close',()=>db.close()); break; }

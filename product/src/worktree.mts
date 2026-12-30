@@ -34,6 +34,10 @@ export function createEmptyWorktree(db:DatabaseSync, home:string, jobId:string) 
     db.prepare("UPDATE worktrees SET state='UNKNOWN' WHERE id=?").run(id);
     throw new Error(`Worktree sonucu doğrulanamadı; otomatik tekrar yapmayın. Hedefi kontrol edin: ${dest}`);
   }
-  db.prepare("UPDATE worktrees SET state='PREPARED_NO_CHECKOUT' WHERE id=?").run(id);
+  // Store a terminal result before updating the worktree. If interrupted between
+  // these writes, reconciliation can validate both this receipt and Git state.
+  db.prepare("INSERT INTO worktree_operation_receipts VALUES (?,?,?,?,?)").run(id,'GIT_WORKTREE_ADD','SUCCEEDED',commit,new Date().toISOString());
+  const updated=db.prepare("UPDATE worktrees SET state='PREPARED_NO_CHECKOUT' WHERE id=? AND state='CREATING'").run(id);
+  if(updated.changes!==1)throw new Error('Worktree durumu değişti; uzlaştırma gerekli');
   return {id,jobId,path:dest,commit,source:{branch:source.branch,dirty:source.dirty,mapHash:source.mapHash,uncommittedChangesIncluded:false},state:'PREPARED_NO_CHECKOUT',sandboxVerified:false,agentExecution:'DISABLED'} as const;
 }

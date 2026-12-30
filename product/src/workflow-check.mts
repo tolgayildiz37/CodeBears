@@ -25,6 +25,19 @@ export function inspectTransition(db:DatabaseSync,jobId:string,expectedRevision:
  const transition=TRANSITIONS.find(t=>t.from===job.state&&t.to===to);
  if(!transition)throw new Error('Mevcut durum için tanımlı geçiş yok');
  const spec=getDraftSpec(db,jobId);
- const guards=transition.guards.map(guard=>({guard,result:guard==='revision_current'?(job.revision===expectedRevision?'PASS':'FAIL'):guard==='scope_defined'?(spec?.scope.trim()&&spec.acceptanceCriteria.length?'PASS':'FAIL'):'UNKNOWN'}));
- return {jobId,from:transition.from,to,transitionId:transition.id,guards,status:'BLOCKED',reason:'Güvenilir guard otoritesi yapılandırılmadı',stateChanged:false} as const;
+ const guards=transition.guards.map(guard=>({guard,result:guard==='revision_current'?(job.revision===expectedRevision?'PASS':'FAIL'):guard==='scope_defined'?(spec?.scope.trim()&&spec.acceptanceCriteria.length?'PASS':'FAIL'):guard==='still_unknown_or_escalated'&&job.state==='OUTCOME_UNKNOWN'?'PASS':'UNKNOWN'}));
+ const allowed=guards.every(g=>g.result==='PASS');
+ return {jobId,from:transition.from,to,transitionId:transition.id,guards,status:allowed?'ALLOWED':'BLOCKED',reason:allowed?'Yerel güvenli beklemeye alma':'Gerekli guard kanıtı eksik veya geçersiz',stateChanged:false} as const;
+}
+
+/** No caller-supplied guard values. Unknown and failed guards always block. */
+export function advanceJobTransition(db:DatabaseSync,jobId:string,revision:number,to:string) {
+ db.exec('BEGIN IMMEDIATE');try {
+  const check=inspectTransition(db,jobId,revision,to);
+  if(check.status!=='ALLOWED')throw new Error('Geçiş engellendi: gerekli guard kanıtı eksik veya geçersiz');
+  const result=db.prepare('UPDATE jobs SET state=?,revision=revision+1 WHERE id=? AND state=? AND revision=?').run(to,jobId,check.from,revision);
+  if(result.changes!==1)throw new Error('İş state veya revision değişti');
+  db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES(?,?,?,?)').run(jobId,revision+1,check.transitionId,new Date().toISOString());
+  db.exec('COMMIT');return {jobId,from:check.from,to,revision:revision+1,transitionId:check.transitionId,effectReconciled:false,automaticRetry:false,acceptanceGranted:false} as const;
+ }catch(e){db.exec('ROLLBACK');throw e;}
 }
