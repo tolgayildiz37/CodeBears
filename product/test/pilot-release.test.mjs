@@ -14,6 +14,8 @@ import {defaultConfig} from '../dist/config.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound} from '../dist/fixture-evaluation.mjs';
 import {getLesson} from '../dist/vault.mjs';
 import {saveUsageObservation,summarizeUsageObservations} from '../dist/usage-observations.mjs';
+import {setPlanningReadiness,advanceJobTransition} from '../dist/workflow-check.mjs';
+import {recordManualReview} from '../dist/manual-review.mjs';
 
 test('offline pilot joins handoff, recovery, review, vault and usage without accepting a real job',()=>{
  const root=mkdtempSync(join(tmpdir(),'cb-pilot-')),repo=join(root,'repo');execFileSync('git',['init','--quiet',repo]);
@@ -34,6 +36,19 @@ test('offline pilot joins handoff, recovery, review, vault and usage without acc
   flow=observeFixtureEffect(db,flow.id,flow.revision,{result:'ABSENT',terminal:true,consistent:true,evidence:'fixture:absent'});step('READY');
   saveUsageObservation(db,{id:'pilot-usage',jobId:job.id,granularity:'per_model_call',sessionId:'fixture',turnId:'fixture',requestId:'fixture',provider:'openai',model:'fixture',stage:'implementation',source:'FIXTURE',usage:{input_tokens:100,output_tokens:10,input_tokens_details:{cached_tokens:40}}});
   assert.equal(summarizeUsageObservations(db,job.id).cacheReadRatio,.4);assert.equal(getJob(db,job.id).state,'DRAFT');assert.equal(flow.acceptanceGranted,false);
+ }finally{db.close();}
+});
+test('READY job can be handed across configured hosts, recorded and linked to a lesson',()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-manual-pilot-')),repo=join(root,'repo');execFileSync('git',['init','--quiet',repo]);
+ const db=openStore(join(root,'home'));try{
+  const project=registerProject(db,repo),job=createJob(db,project.id,'manual pilot');setDraftSpec(db,job.id,0,{scope:'user-controlled planning',acceptanceCriteria:['review report']});
+  setPlanningReadiness(db,job.id,1,{risk:'R2',maxMinutes:20,maxOperations:5});advanceJobTransition(db,job.id,1,'READY');
+  for(const [stage,runtime] of [['planning','codex'],['implementation','opencode'],['review','codex']]){
+   assert.equal(manualPacket(db,job.id,stage,defaultConfig()).runtime,runtime);recordManualStage(db,job.id,2,stage,runtime,`User reported ${stage}`);
+  }
+  const report=recordManualReview(db,job.id,2,{round:1,artifactHash:'a'.repeat(64),producer:'opencode-session',reviewer:'codex-session',result:'FAIL',findings:[{fingerprint:'reported-1',severity:'HIGH',adjudication:'confirmed',summary:'reported issue'}]},5);
+  assert.equal(report.source,'USER_REPORTED');assert.equal(report.acceptanceGranted,false);assert.equal(getLesson(db,project.id,report.lessonCandidates[0]).reviewStatus,'UNREVIEWED');
+  assert.equal(getJob(db,job.id).state,'READY');
  }finally{db.close();}
 });
 

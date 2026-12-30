@@ -66,7 +66,7 @@ test('cost estimate needs complete data, matching versioned prices and remains n
 test('CLI records usage, reports it, and produces an explicitly local OpenTelemetry sample',()=>{
  const {root,db,job}=setup();db.close();const file=join(root,'usage.json');writeFileSync(file,JSON.stringify(input(job)));
  const cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));const run=(...args)=>JSON.parse(execFileSync(process.execPath,[cli,'--home',join(root,'home'),...args],{encoding:'utf8'}));
- assert.equal(run('usage-record',file).status,'RECORDED');assert.equal(run('usage-report',job.id).input.value,1000);
+ const saved=run('usage-record',file);assert.equal(saved.status,'RECORDED');assert.equal(saved.telemetry.status,'CAPTURED');assert.equal(run('usage-report',job.id).input.value,1000);
  const sample=run('otel-sample','a');assert.equal(sample.exportMode,'IN_MEMORY_ONLY');assert.equal(sample.spans.length,3);assert.equal(sample.source,'FIXTURE');
- assert.equal(run('otel-capture','a').status,'CAPTURED');assert.equal(run('otel-history','a').samples.length,1);
+ assert.equal(run('otel-capture','a').status,'EXISTING');assert.equal(run('otel-history','a').samples.length,1);
 });

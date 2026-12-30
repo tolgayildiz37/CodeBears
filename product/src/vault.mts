@@ -51,7 +51,7 @@ export function recordLessonReview(db:DatabaseSync,projectId:string,id:string,in
 }
 export function suggestLessons(db:DatabaseSync,jobId:string) {
  const job=getJob(db,jobId),spec=getDraftSpec(db,jobId);
- if(!job||job.state!=='DRAFT'||typeof job.project_id!=='string'||typeof job.title!=='string'||!spec)throw new Error('Spec içeren DRAFT iş gerekli');
+ if(!job||!['DRAFT','READY'].includes(String(job.state))||typeof job.project_id!=='string'||typeof job.title!=='string'||!spec)throw new Error('Spec içeren DRAFT veya READY iş gerekli');
  const terms=[...new Set((`${job.title} ${spec.scope}`.match(/[\p{L}\p{N}_]+/gu)??[]).map(x=>x.toLocaleLowerCase('tr')).filter(x=>x.length>=3&&x.length<=64))].slice(0,16);
  if(!terms.length)return {source:'VAULT',trust:'UNTRUSTED_REFERENCE',lessons:[]} as const;
  const lessons=find(db,job.project_id,terms,'OR').map(x=>display(db,x.row)).filter(x=>x.reviewStatus==='LOCALLY_REVIEWED').slice(0,5).map(x=>({id:x.id,title:x.title,source:x.source,digest:x.digest,reviewStatus:x.reviewStatus,content:x.body.slice(0,2000),humanIdentityVerified:false,trustedPolicy:false}));

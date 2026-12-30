@@ -19,12 +19,13 @@ import { checkoutLinkedWorktree } from './linked-checkout.mjs';
 import type { Runtime } from './config.mjs';
 import { GitHubApiReader, verifyGitHubPullRequestEvidence } from './github-review-evidence.mjs';
 import { manualPacket, recordManualStage } from './manual-handoff.mjs';
+import {recordManualReview,manualReviewReport} from './manual-review.mjs';
 import { addLesson, searchLessons, getLesson, recordLessonReview, suggestLessons, exportLessonMarkdown, reindexLessons, candidateFromFixtureFinding } from './vault.mjs';
 import { capabilityRegistry } from './capabilities.mjs';
 import { initializeProfile, profileRoot, requireProfile, type ProfileScope } from './profile.mjs';
 import { inspectWorktree } from './worktree-status.mjs';
 import { reconcileWorktree } from './worktree-reconcile.mjs';
-import { inspectTransition,advanceJobTransition } from './workflow-check.mjs';
+import { inspectTransition,advanceJobTransition,setPlanningReadiness } from './workflow-check.mjs';
 import {startFixtureWorkflow,advanceFixtureWorkflow,observeFixtureEffect,cancelFixtureWorkflow,getFixtureWorkflow} from './fixture-workflow.mjs';
 import {installHostSkill} from './host-skill.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound,finishFixtureEvaluation,fixtureEvaluationReport} from './fixture-evaluation.mjs';
@@ -41,9 +42,11 @@ Seçim: codebears --scope user <komut> | codebears --scope workspace --path DIZI
 Plan: set-plan <iş-id> <revision> <plan.json> | plan <iş-id>
 İş geçmişi: job-history <iş-id>
 Worktree gözlemi: worktree-status <iş-id> | worktree-reconcile <iş-id>
+Planlama sınırları: job-plan-ready <iş-id> <revision> <json>
 Durum geçişi: transition-check <iş-id> <revision> <hedef-durum> | job-transition <iş-id> <revision> <hedef-durum> | cancel-job <iş-id> <revision>
 Test akışı: fixture-workflow-start <iş-id> <iş-revision> | fixture-workflow-step <json> | fixture-workflow-observe <json> | fixture-workflow-cancel <id> <revision> | fixture-workflow <id>
 Test değerlendirmesi: fixture-eval-start <json> | fixture-eval-round <json> | fixture-eval-finish <json> | fixture-eval-report
+Manuel review: manual-review-record <iş-id> <revision> <json> | manual-review-report <iş-id>
 Manuel devir: manual-packet <iş-id> <planning|implementation|review> | manual-record <iş-id> <revision> <aşama> <platform> <özet-dosyası>
 Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Vault işlemleri: vault-show <proje-id> <ders-id> | vault-review <proje-id> <ders-id> <json> | vault-suggest <iş-id> | vault-export <proje-id> <ders-id> | vault-reindex
@@ -71,7 +74,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -99,6 +102,8 @@ try {
    case 'set-plan': if(!rest[0] || !/^\d+$/.test(rest[1]??'') || !rest[2]) throw new Error('İş ID, revision ve plan JSON gerekli');result=setDraftPlan(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'plan': if(!rest[0])throw new Error('İş ID gerekli');result=getDraftPlan(db,rest[0]);if(!result)throw new Error('Plan bulunamadı');break;
    case 'handoff': if(!rest[0]) throw new Error('İş ID gerekli'); result=draftHandoff(db,rest[0],readConfig(home));break;
+   case 'manual-review-record': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve JSON dosyası gerekli');result=recordManualReview(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')),readConfig(home).findingWarningThreshold);break;
+   case 'manual-review-report': if(!rest[0])throw new Error('İş ID gerekli');result=manualReviewReport(db,rest[0],readConfig(home).findingWarningThreshold);break;
    case 'manual-packet': if(!rest[0]||!rest[1]) throw new Error('İş ID ve aşama gerekli');result=manualPacket(db,rest[0],rest[1],readConfig(home));break;
    case 'manual-record': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2]||!rest[3]||!rest[4]) throw new Error('İş ID, revision, aşama, platform ve özet dosyası gerekli');result=recordManualStage(db,rest[0],Number(rest[1]),rest[2],rest[3],readFileSync(rest[4],'utf8'));break;
    case 'vault-add': if(!rest[0]||!rest[1]) throw new Error('Proje ID ve ders JSON dosyası gerekli');result=addLesson(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
@@ -109,7 +114,14 @@ try {
    case 'vault-export': if(!rest[0]||!rest[1])throw new Error('Proje ID ve ders ID gerekli');result=exportLessonMarkdown(db,home,rest[0],rest[1]);break;
    case 'vault-reindex': result=reindexLessons(db);break;
    case 'vault-from-fixture': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('Fixture evaluation ID, tur ve fingerprint gerekli');result=candidateFromFixtureFinding(db,rest[0],Number(rest[1]),rest[2]);break;
-   case 'usage-record': if(!rest[0])throw new Error('Kullanım JSON gerekli');result=saveUsageObservation(db,JSON.parse(readFileSync(rest[0],'utf8')));break;
+   case 'usage-record': {
+    if(!rest[0])throw new Error('Kullanım JSON gerekli');
+    const saved=saveUsageObservation(db,JSON.parse(readFileSync(rest[0],'utf8')));
+    // A diagnostic failure must not disguise a successfully committed usage row.
+    try {result={...saved,telemetry:await captureUsageTelemetry(db,saved.id)};}
+    catch {result={...saved,telemetry:{status:'UNAVAILABLE',exportMode:'LOCAL_SQLITE',modelCallVerified:false}};}
+    break;
+   }
    case 'usage-report': result=summarizeUsageObservations(db,rest[0]);break;
    case 'otel-sample': if(!rest[0])throw new Error('Kullanım ID gerekli');result=await sampleUsageTelemetry(db,rest[0]);break;
    case 'otel-capture': if(!rest[0])throw new Error('Kullanım ID gerekli');result=await captureUsageTelemetry(db,rest[0]);break;
@@ -117,6 +129,7 @@ try {
    case 'usage-price': if(!rest[0]||!rest[1])throw new Error('Kullanım ID ve fiyat JSON gerekli');result=estimateUsageCost(db,rest[0],JSON.parse(readFileSync(rest[1],'utf8')));break;
    case 'prepare-worktree': if(!rest[0]) throw new Error('İş ID gerekli'); result=createEmptyWorktree(db,home,rest[0]);break;
    case 'worktree-reconcile': if(!rest[0])throw new Error('İş ID gerekli');result=reconcileWorktree(db,home,rest[0]);break;
+   case 'job-plan-ready': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve JSON dosyası gerekli');result=setPlanningReadiness(db,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'job-transition': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=advanceJobTransition(db,rest[0],Number(rest[1]),rest[2]);break;
    case 'worktree-status': if(!rest[0])throw new Error('İş ID gerekli');result=inspectWorktree(db,home,rest[0]);break;
    case 'transition-check': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve hedef durum gerekli');result=inspectTransition(db,rest[0],Number(rest[1]),rest[2]);break;

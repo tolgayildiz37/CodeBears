@@ -8,7 +8,7 @@ import { inspectProject } from './project-map.mjs';
 /** Explicit user-triggered Git metadata operation; this is NOT an agent sandbox. */
 export function createEmptyWorktree(db:DatabaseSync, home:string, jobId:string) {
   const row=db.prepare('SELECT jobs.id, jobs.state, jobs.project_id, projects.path FROM jobs JOIN projects ON projects.id=jobs.project_id WHERE jobs.id=?').get(jobId);
-  if (!row || row.state!=='DRAFT' || typeof row.path!=='string' || typeof row.project_id!=='string') throw new Error('DRAFT iş ve kayıtlı Git proje gerekli');
+  if (!row || !['DRAFT','READY'].includes(String(row.state)) || typeof row.path!=='string' || typeof row.project_id!=='string') throw new Error('DRAFT/READY iş ve kayıtlı Git proje gerekli');
   const repo=realpathSync(row.path), base=realpathSync(resolve(home)), root=join(base,'worktrees');
   mkdirSync(root,{recursive:true});
   if (lstatSync(root).isSymbolicLink()) throw new Error('Worktree kökü sembolik bağlantı olamaz');

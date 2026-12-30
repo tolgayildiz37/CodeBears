@@ -117,3 +117,7 @@ Birleşik çevrimdışı fixture pilotu ve private npm paket hazırlığı, yere
 ## 25. Gerçek iş ve worktree uzlaştırması
 
 Gerçek işte yalnız doğrulanabilen OUTCOME_UNKNOWN → BLOCKED ve revision kontrollü iptal uygulanır; bu işlemler dış etkinin çözüldüğünü iddia etmez. Yeni Git worktree-add için yerel terminal başarı kaydı ile doğrulanan kayıtlı Git durumu eşleşirse hazırlık durumu uzlaştırılır. Eski kanıtsız veya belirsiz checkout işlemleri ve yetki/review gerektiren geçişler açık kalır.
+
+## 26. Manuel planlama ve kullanıcı kaynaklı agent review
+
+Yerel operatör, sınırlı manuel planlama için sıfır maliyet ve risk/süre/işlem limiti beyan eder; gerçek iş READY olabilir ancak bu otomatik model/araç yürütme izni değildir. Gerçek işte agent review'ları en fazla iki tur kullanıcı beyanı olarak saklanabilir, farklı fingerprint üzerinden beş High/Critical uyarısı üretilir; kimlik ve artifact doğrulanmış sayılmaz. High/Critical aday dersler gerçek yetkili review olana kadar güvenilmeyen kayıt olarak kalır.

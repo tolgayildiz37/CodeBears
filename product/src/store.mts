@@ -13,6 +13,7 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, state TEXT NOT NULL, revision INTEGER NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_specs(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, scope TEXT NOT NULL, acceptance_json TEXT NOT NULL, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_plans(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, steps_json TEXT NOT NULL, revision INTEGER NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS job_readiness(job_id TEXT PRIMARY KEY REFERENCES jobs(id), job_revision INTEGER NOT NULL, spec_hash TEXT NOT NULL, policy TEXT NOT NULL, risk TEXT NOT NULL, limits_json TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_artifacts(job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, kind TEXT NOT NULL, content_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(job_id,revision,kind));
     CREATE TABLE IF NOT EXISTS worktrees(id TEXT PRIMARY KEY, job_id TEXT NOT NULL UNIQUE REFERENCES jobs(id), path TEXT NOT NULL UNIQUE, commit_hash TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS worktree_sources(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), branch TEXT, dirty INTEGER NOT NULL, status_hash TEXT NOT NULL, map_hash TEXT NOT NULL);
@@ -33,9 +34,11 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS usage_observation_history(observation_id TEXT NOT NULL REFERENCES usage_observations(id), revision INTEGER NOT NULL, normalized_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(observation_id,revision));
     CREATE TABLE IF NOT EXISTS telemetry_samples(observation_id TEXT NOT NULL REFERENCES usage_observations(id), revision INTEGER NOT NULL, sample_json TEXT NOT NULL, captured_at TEXT NOT NULL, PRIMARY KEY(observation_id,revision));
     CREATE TABLE IF NOT EXISTS manual_handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), job_revision INTEGER NOT NULL, stage TEXT NOT NULL, runtime TEXT NOT NULL, summary TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(job_id,job_revision,stage));
+    CREATE TABLE IF NOT EXISTS manual_review_rounds(job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,round INTEGER NOT NULL,artifact_hash TEXT NOT NULL,producer TEXT NOT NULL,reviewer TEXT NOT NULL,result TEXT NOT NULL,findings_json TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(job_id,job_revision,round));
     CREATE TABLE IF NOT EXISTS vault_lessons(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, body TEXT NOT NULL, keywords_json TEXT NOT NULL, source TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS vault_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, lesson_id TEXT NOT NULL REFERENCES vault_lessons(id), digest TEXT NOT NULL, decision TEXT NOT NULL, reviewer TEXT NOT NULL, evidence TEXT NOT NULL, valid_until TEXT, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS vault_fixture_origins(project_id TEXT NOT NULL REFERENCES projects(id), origin TEXT NOT NULL, lesson_id TEXT NOT NULL REFERENCES vault_lessons(id), PRIMARY KEY(project_id,origin));
+    CREATE TABLE IF NOT EXISTS vault_manual_origins(job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,fingerprint TEXT NOT NULL,lesson_id TEXT NOT NULL REFERENCES vault_lessons(id),PRIMARY KEY(job_id,job_revision,fingerprint));
   `);
   // FTS is a derived index; source rows remain the existing SQLite records.
   db.exec('BEGIN IMMEDIATE');
@@ -87,7 +90,7 @@ export function setDraftSpec(db: DatabaseSync, id: string, expectedRevision: num
   db.exec('BEGIN IMMEDIATE');
   try {
     const priorSpec=getDraftSpec(db,id), priorPlan=getDraftPlan(db,id);
-    const result=db.prepare("UPDATE jobs SET revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    const result=db.prepare("UPDATE jobs SET state='DRAFT',revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY') AND revision=?").run(id,expectedRevision);
     if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
     const now=new Date().toISOString();
     if(priorSpec)db.prepare('INSERT OR IGNORE INTO job_artifacts VALUES(?,?,?,?,?)').run(id,expectedRevision,'SPEC',JSON.stringify(priorSpec),now);
@@ -110,7 +113,7 @@ export function setDraftPlan(db:DatabaseSync,id:string,expectedRevision:number,p
   db.exec('BEGIN IMMEDIATE');
   try {
     if(!getDraftSpec(db,id))throw new Error('Önce iş kapsamı ve kabul kriterleri gerekli');
-    const r=db.prepare("UPDATE jobs SET revision=revision+1 WHERE id=? AND state='DRAFT' AND revision=?").run(id,expectedRevision);
+    const r=db.prepare("UPDATE jobs SET state='DRAFT',revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY') AND revision=?").run(id,expectedRevision);
     if(r.changes!==1)throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
     const now=new Date().toISOString();
     db.prepare('INSERT INTO job_plans(job_id,schema_version,steps_json,revision,updated_at) VALUES(?,1,?,?,?) ON CONFLICT(job_id) DO UPDATE SET schema_version=1,steps_json=excluded.steps_json,revision=excluded.revision,updated_at=excluded.updated_at').run(id,JSON.stringify(plan.steps.map(s=>s.trim())),expectedRevision+1,now);
