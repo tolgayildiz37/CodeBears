@@ -14,6 +14,7 @@ import { recordFixtureReview } from './fixture-review.mjs';
 import { isolatedCheckout } from './isolated-checkout.mjs';
 import { runFixtureAdapter } from './fixture-adapter-runner.mjs';
 import { probePlatform } from './platform-probe.mjs';
+import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter} from './offline-adapter.mjs';
 import { startFixtureReviewFlow, finishFixtureReviewFlow, decideFixtureReviewFlow } from './fixture-review-flow.mjs';
 import { checkoutLinkedWorktree } from './linked-checkout.mjs';
 import type { Runtime } from './config.mjs';
@@ -52,6 +53,7 @@ Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Vault işlemleri: vault-show <proje-id> <ders-id> | vault-review <proje-id> <ders-id> <json> | vault-suggest <iş-id> | vault-export <proje-id> <ders-id> | vault-reindex
 Fixture bulgusu: vault-from-fixture <evaluation-id> <round> <fingerprint>
 Token: usage-record <json> | usage-report [iş-id] | otel-sample <id> | otel-capture <id> | otel-history <id> | usage-price <id> <fiyat.json>
+Ağsız adaptör: adapter-offline-run <iş-id> <revision> <planning|review> <image-id> <context-yolu> <prompt-dosyası> | adapter-offline-status <işlem-id> | adapter-offline-reconcile <işlem-id> | adapter-offline-usage <işlem-id> | adapter-offline-compare <planlama-id> <review-id> | adapter-offline-review <planlama-id> <review-id> <çıktı.jsonl>
 Yetenekler: capabilities
 Sohbet skill kurulumu: install-host-skill
 Yapılandırma geçişi: migrate-config
@@ -74,7 +76,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','adapter-offline-run','adapter-offline-status','adapter-offline-reconcile','adapter-offline-usage','adapter-offline-compare','adapter-offline-review','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -89,6 +91,12 @@ try {
    case 'install-host-skill': result=installHostSkill();break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
    case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
+   case 'adapter-offline-run': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2]||!rest[3]||!rest[4]||!rest[5])throw new Error('İş, revision, aşama, image, context ve prompt gerekli');result=await runOfflineAdapter(db,home,rest[0],Number(rest[1]),rest[2],rest[3],rest[4],readFileSync(rest[5],'utf8'));break;
+   case 'adapter-offline-reconcile': if(!rest[0])throw new Error('İşlem ID gerekli');result=await reconcileOfflineAdapter(db,rest[0]);break;
+   case 'adapter-offline-status': if(!rest[0])throw new Error('İşlem ID gerekli');result=offlineRunStatus(db,rest[0]);break;
+   case 'adapter-offline-usage': if(!rest[0])throw new Error('İşlem ID gerekli');result=await importOfflineUsage(db,rest[0]);break;
+   case 'adapter-offline-review': if(!rest[0]||!rest[1]||!rest[2])throw new Error('İki işlem ID ve JSONL çıktısı gerekli');result=recordOfflineReview(db,home,rest[0],rest[1],readFileSync(rest[2],'utf8'));break;
+   case 'adapter-offline-compare': if(!rest[0]||!rest[1])throw new Error('İki işlem ID gerekli');result=compareOfflineSessions(db,rest[0],rest[1]);break;
    case 'adapter-probe': if(!rest[0]||!rest[1]) throw new Error('Runtime ve image ID gerekli'); result=probePlatform(rest[0],rest[1]);break;
    case 'projects': result=getProjects(db);break;
    case 'add-project': if(!rest[0]) throw new Error('Git kökü gerekli'); result=registerProject(db,rest[0],rest[1]);break;

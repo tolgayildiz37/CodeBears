@@ -2,12 +2,12 @@ import type {DatabaseSync,SQLInputValue} from 'node:sqlite';
 import {normalizeUsage} from './usage.mjs';
 
 type Grain='job_total'|'session_total'|'turn_total'|'per_model_call'|'unknown';
-export interface UsageObservationInput {id:string;jobId:string;granularity:Grain;sessionId?:string;turnId?:string;requestId?:string;provider:'openai'|'anthropic';model:string;stage:'planning'|'implementation'|'review'|'unknown';source:'USER_IMPORTED'|'FIXTURE';usage:Parameters<typeof normalizeUsage>[1];expectedRevision?:number}
+export interface UsageObservationInput {id:string;jobId:string;granularity:Grain;sessionId?:string;turnId?:string;requestId?:string;provider:'openai'|'anthropic'|'runtime_unknown';model:string;stage:'planning'|'implementation'|'review'|'unknown';source:'USER_IMPORTED'|'FIXTURE'|'RUNTIME_REPORTED';usage:Parameters<typeof normalizeUsage>[1];expectedRevision?:number}
 export type UsageRow={id:string;job_id:string;granularity:Grain;session_id:string;turn_id:string;request_id:string;provider:string;model:string;stage:string;source:string;revision:number;input_tokens:number|null;output_tokens:number|null;cache_read:number|null;cache_write:number|null;reasoning:number|null;recorded_at:string};
 type Row=UsageRow;
 const identifier=(x:unknown):x is string=>typeof x==='string' && /^[a-zA-Z0-9._:@/-]{1,128}$/.test(x);
 function sanitize(input:UsageObservationInput) {
- if(!input||!identifier(input.id)||!identifier(input.jobId)||!['job_total','session_total','turn_total','per_model_call','unknown'].includes(input.granularity)||!['openai','anthropic'].includes(input.provider)||!identifier(input.model)||!['planning','implementation','review','unknown'].includes(input.stage)||!['USER_IMPORTED','FIXTURE'].includes(input.source))throw new Error('Geçersiz kullanım kaydı');
+ if(!input||!identifier(input.id)||!identifier(input.jobId)||!['job_total','session_total','turn_total','per_model_call','unknown'].includes(input.granularity)||!['openai','anthropic','runtime_unknown'].includes(input.provider)||!identifier(input.model)||!['planning','implementation','review','unknown'].includes(input.stage)||!['USER_IMPORTED','FIXTURE','RUNTIME_REPORTED'].includes(input.source))throw new Error('Geçersiz kullanım kaydı');
  const session=input.sessionId??'',turn=input.turnId??'',request=input.requestId??'';
  if([session,turn,request].some(x=>x!==''&&!identifier(x)))throw new Error('Geçersiz ilişki kimliği');
  if(input.granularity==='job_total'&&(session||turn||request) || input.granularity==='session_total'&&(!session||turn||request) || input.granularity==='turn_total'&&(!session||!turn||request) || input.granularity==='per_model_call'&&(!session||!turn||!request)) throw new Error('Granularity ve ilişki kimlikleri uyuşmuyor');
@@ -68,7 +68,7 @@ export function summarizeSelectedUsage(chosen:Row[],observations:number,ignored:
  };
  const eligible=chosen.filter(r=>r.input_tokens!==null&&r.input_tokens>0&&r.cache_read!==null);
  const input=eligible.reduce((a,r)=>a+(r.input_tokens??0),0),cached=eligible.reduce((a,r)=>a+(r.cache_read??0),0);
- return {source:'USER_IMPORTED_OR_FIXTURE',observations,selected:chosen.length,excludedOverlappingOrUnknown:ignored,selection:'BROADEST_REPORTED_TOTAL',input:sum('input_tokens'),output:sum('output_tokens'),cacheRead:sum('cache_read'),cacheWrite:sum('cache_write'),reasoning:sum('reasoning'),cacheReadRatio:input?cached/input:null,cacheRatioCoverage:{eligible:eligible.length,total:chosen.length},estimatedCost:null,costReason:'Fiyat veya fatura koşulları doğrulanmadı'} as const;
+ return {source:'LOCAL_USAGE_RECORDS',observations,selected:chosen.length,excludedOverlappingOrUnknown:ignored,selection:'BROADEST_REPORTED_TOTAL',input:sum('input_tokens'),output:sum('output_tokens'),cacheRead:sum('cache_read'),cacheWrite:sum('cache_write'),reasoning:sum('reasoning'),cacheReadRatio:input?cached/input:null,cacheRatioCoverage:{eligible:eligible.length,total:chosen.length},estimatedCost:null,costReason:'Fiyat veya fatura koşulları doğrulanmadı'} as const;
 }
 export function summarizeUsageObservations(db:DatabaseSync,jobId?:string) {
  const rows=(jobId?db.prepare('SELECT * FROM usage_observations WHERE job_id=? ORDER BY id').all(jobId):db.prepare('SELECT * FROM usage_observations ORDER BY id').all()) as Row[];

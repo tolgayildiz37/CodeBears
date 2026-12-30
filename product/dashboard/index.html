@@ -2,14 +2,14 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeBears · Kullanım raporu</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
 <body><main>
  <header class="masthead"><div><p class="eyebrow">CODEBEARS / YEREL ÇALIŞMA ALANI</p><h1>Kullanım raporu</h1><p class="lead">Token ve cache kayıtlarını, kapsamlarıyla birlikte inceleyin.</p></div><div class="header-actions"><button type="button" id="motion" aria-pressed="false">Hareketi azalt</button><a class="button secondary" id="exportJson" href="/api/export?format=json">JSON indir</a><a class="button" id="exportCsv" href="/api/export?format=csv">Token CSV indir</a></div></header>
- <div class="source-note"><strong>Veri kaynağı:</strong> İçe aktarılan ve test kayıtları. Eski defter aşağıda ayrı gösterilir; toplamlarla birleştirilmez. Sağlayıcı tarafından doğrulanmış kullanım veya fatura değildir.</div>
+ <div class="source-note"><strong>Veri kaynağı:</strong> İçe aktarılan, test ve süreç tarafından bildirilen kayıtlar. Eski defter aşağıda ayrı gösterilir; toplamlarla birleştirilmez. Sağlayıcı tarafından doğrulanmış kullanım veya fatura değildir.</div>
  <form id="filters" class="filters" aria-label="Rapor filtreleri">
   <label>Proje<select name="project" id="project"><option value="">Tüm projeler</option></select></label>
   <label>İş<select name="job" id="job"><option value="">Tüm işler</option></select></label>
   <label>Sağlayıcı<select name="provider" id="provider"><option value="">Tümü</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option></select></label>
   <label>Model<select name="model" id="model"><option value="">Tüm modeller</option></select></label>
   <label>Aşama<select name="stage" id="stage"><option value="">Tümü</option><option value="planning">Planlama</option><option value="implementation">Geliştirme</option><option value="review">Review</option><option value="unknown">Bilinmiyor</option></select></label>
-  <label>Kaynak<select name="source" id="source"><option value="">Tümü</option><option value="USER_IMPORTED">İçe aktarılan</option><option value="FIXTURE">Test verisi</option></select></label>
+  <label>Kaynak<select name="source" id="source"><option value="">Tümü</option><option value="USER_IMPORTED">İçe aktarılan</option><option value="FIXTURE">Test verisi</option><option value="RUNTIME_REPORTED">Süreç bildirimi</option></select></label>
   <label>Başlangıç <span class="muted">UTC</span><input type="date" name="from" id="from"></label><label>Bitiş <span class="muted">UTC</span><input type="date" name="to" id="to"></label>
   <div class="filter-actions"><button type="submit">Uygula</button><button type="button" class="quiet" id="reset">Temizle</button></div>
  </form>

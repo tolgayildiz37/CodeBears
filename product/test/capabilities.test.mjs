@@ -15,5 +15,8 @@ test('CLI capability registry distinguishes routes and probes from actual platfo
  assert.deepEqual(data.runtimes.map(x=>x.id),RUNTIMES);
  assert.ok(data.runtimes.every(x=>x.automaticExecution==='NOT_AVAILABLE'&&x.installation==='NOT_CHECKED'&&x.independentReview==='NOT_VERIFIED'));
  assert.equal(data.runtimes.find(x=>x.id==='codex').cliVersionProbe,'AVAILABLE');
+ assert.equal(data.runtimes.find(x=>x.id==='codex').offlineReadOnlyProcess,'AVAILABLE_UNVERIFIED');
+ assert.equal(data.runtimes.find(x=>x.id==='opencode').offlineReadOnlyProcess,'AVAILABLE_UNVERIFIED');
+ assert.equal(data.runtimes.find(x=>x.id==='gemini_cli').offlineReadOnlyProcess,'NOT_AVAILABLE');
  assert.equal(data.runtimes.find(x=>x.id==='gemini_cli').cliVersionProbe,'NOT_IMPLEMENTED');
 });

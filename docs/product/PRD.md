@@ -121,3 +121,7 @@ Gerçek işte yalnız doğrulanabilen OUTCOME_UNKNOWN → BLOCKED ve revision ko
 ## 26. Manuel planlama ve kullanıcı kaynaklı agent review
 
 Yerel operatör, sınırlı manuel planlama için sıfır maliyet ve risk/süre/işlem limiti beyan eder; gerçek iş READY olabilir ancak bu otomatik model/araç yürütme izni değildir. Gerçek işte agent review'ları en fazla iki tur kullanıcı beyanı olarak saklanabilir, farklı fingerprint üzerinden beş High/Critical uyarısı üretilir; kimlik ve artifact doğrulanmış sayılmaz. High/Critical aday dersler gerçek yetkili review olana kadar güvenilmeyen kayıt olarak kalır.
+
+## 27. Ağsız adaptör süreci
+
+Açık kullanıcı komutuyla planlama/review için route üzerinden ağsız salt okunur CLI süreci başlatılır; işlem ve yerel oturum kimliği kaydedilir, belirsiz sonuç otomatik tekrar edilmez. Review JSON'u süreç çıktı hash'i ve gözlenen commit kimliğine bağlanabilir; bu model kimliği, dosya içeriği veya bağımsız kabul doğrulaması değildir. Desteklenen Codex terminal usage alanları süreç beyanı olarak yerel usage/OTel defterine işlenir; eksik veriler UNKNOWN ve gerçek sağlayıcı/model doğrulaması açık kalır.

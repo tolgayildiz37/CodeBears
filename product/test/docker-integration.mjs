@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { openStore,registerProject,createJob } from '../dist/store.mjs';
+import { openStore,registerProject,createJob,setDraftSpec } from '../dist/store.mjs';
 import { createEmptyWorktree } from '../dist/worktree.mjs';
 import { isolatedCheckout } from '../dist/isolated-checkout.mjs';
 import { runFixtureAdapter } from '../dist/fixture-adapter-runner.mjs';
@@ -14,10 +14,31 @@ import { existsSync } from 'node:fs';
 import { CliRuntimeAdapter, NetworklessDockerRunner } from '../dist/runtime-adapters.mjs';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import {setPlanningReadiness,advanceJobTransition} from '../dist/workflow-check.mjs';
+import {setRoute} from '../dist/config.mjs';
+import {runOfflineAdapter,compareOfflineSessions,reconcileOfflineAdapter} from '../dist/offline-adapter.mjs';
 
 const checkoutImage=process.env.CODEBEARS_CHECKOUT_IMAGE;
 const fixtureImage=process.env.CODEBEARS_FIXTURE_IMAGE;
 const platformImage=process.env.CODEBEARS_PLATFORM_IMAGE;
+test('offline adapter orchestrator runs isolated fixture CLIs and records separate sessions', {skip:!checkoutImage || !fixtureImage}, async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-offline-adapter-docker-')),repo=join(root,'repo'),home=join(root,'home');execFileSync('git',['init','--quiet',repo]);
+ writeFileSync(join(repo,'fixture.txt'),'synthetic data\n');execFileSync('git',['-C',repo,'add','fixture.txt']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home);try{
+  const p=registerProject(db,repo),job=createJob(db,p.id,'Offline');setDraftSpec(db,job.id,0,{scope:'plan and review',acceptanceCriteria:['fixture']});setPlanningReadiness(db,job.id,1,{risk:'R2',maxMinutes:20,maxOperations:5});advanceJobTransition(db,job.id,1,'READY');
+  const tree=createEmptyWorktree(db,home,job.id);checkoutLinkedWorktree(db,home,job.id,checkoutImage);setRoute(home,'review','opencode');
+  const plan=await runOfflineAdapter(db,home,job.id,2,'planning',fixtureImage,'fixture.txt','fixture');
+  const review=await runOfflineAdapter(db,home,job.id,2,'review',fixtureImage,'fixture.txt','fixture');
+  assert.equal(plan.state,'COMPLETED_UNVERIFIED');assert.equal(review.state,'COMPLETED_UNVERIFIED');assert.equal(compareOfflineSessions(db,plan.id,review.id).modelIdentityVerified,false);
+  const promptFile=join(root,'prompt.txt'),cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));writeFileSync(promptFile,'fixture');
+  const cliRun=JSON.parse(execFileSync(process.execPath,[cli,'--home',home,'adapter-offline-run',job.id,'2','planning',fixtureImage,'fixture.txt',promptFile],{encoding:'utf8',timeout:90000}));assert.equal(cliRun.state,'COMPLETED_UNVERIFIED');
+  const interrupted=randomUUID(),session=randomUUID(),runner=new NetworklessDockerRunner(fixtureImage,join(home,'worktrees'));
+  db.prepare('INSERT INTO offline_adapter_runs VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(interrupted,job.id,2,'planning','codex',fixtureImage,'RUNNING',session,tree.commit,null,null,new Date().toISOString(),null);
+  const processResult=await runner.run('codex',{jobId:job.id,stage:'planning',principalRef:'fixture',policyVersion:'fixture',workspace:tree.path,contextFile:'fixture.txt',prompt:'fixture',executionId:interrupted});assert.equal(processResult.exitCode,0);
+  const recovered=await reconcileOfflineAdapter(db,interrupted);assert.equal(recovered.state,'COMPLETED_UNVERIFIED');assert.equal(recovered.reconciled,true);
+  if(platformImage){const realJob=createJob(db,p.id,'Real CLI offline');setDraftSpec(db,realJob.id,0,{scope:'offline',acceptanceCriteria:['no network']});setPlanningReadiness(db,realJob.id,1,{risk:'R2',maxMinutes:20,maxOperations:5});advanceJobTransition(db,realJob.id,1,'READY');createEmptyWorktree(db,home,realJob.id);checkoutLinkedWorktree(db,home,realJob.id,checkoutImage);const actual=await runOfflineAdapter(db,home,realJob.id,2,'planning',platformImage,'fixture.txt','fixture');try{assert.equal(actual.state,'UNKNOWN');assert.equal(actual.network,'NONE');}finally{try{const name=`codebears-run-${actual.id}`,label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',timeout:5000}).trim();if(label===actual.id)execFileSync('docker',['rm','--force',name],{timeout:5000,stdio:'ignore'});}catch{/* fixture cleanup */}}}
+ }finally{db.close();}
+});
 test('networkless checkout and both fixture adapter processes', {skip:!checkoutImage || !fixtureImage}, async()=>{
  const root=mkdtempSync(join(tmpdir(),'codebears-docker-')), repo=join(root,'repo'), home=join(root,'home');
  execFileSync('git',['init','--quiet',repo]);

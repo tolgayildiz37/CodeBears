@@ -2,16 +2,17 @@ import type {DatabaseSync} from 'node:sqlite';
 import {getJob} from './store.mjs';
 import {addLesson} from './vault.mjs';
 
-interface Finding {fingerprint:string;severity:'LOW'|'MEDIUM'|'HIGH'|'CRITICAL';adjudication:'confirmed'|'disputed'|'false_positive'|'unverified';summary:string}
+export interface Finding {fingerprint:string;severity:'LOW'|'MEDIUM'|'HIGH'|'CRITICAL';adjudication:'confirmed'|'disputed'|'false_positive'|'unverified';summary:string}
 interface Review {round:number;artifactHash:string;producer:string;reviewer:string;result:'PASS'|'FAIL';findings:Finding[]}
 const label=(x:unknown):x is string=>typeof x==='string'&&!!x.trim()&&x.length<=128&&!/[\r\n\0]/.test(x);
-export function recordManualReview(db:DatabaseSync,jobId:string,revision:number,input:Review,threshold:number) {
+export function recordManualReview(db:DatabaseSync,jobId:string,revision:number,input:Review,threshold:number,processBinding?:{producerRunId:string;reviewerRunId:string}) {
  if(!Number.isSafeInteger(revision)||revision<0||!input||![1,2].includes(input.round)||! /^[a-f0-9]{64}$/.test(input.artifactHash??'')||!label(input.producer)||!label(input.reviewer)||input.producer.trim()===input.reviewer.trim()||!['PASS','FAIL'].includes(input.result)||!Number.isSafeInteger(threshold)||threshold<1||!Array.isArray(input.findings)||input.findings.length>1000||input.findings.some(f=>!f||typeof f.fingerprint!=='string'||! /^[a-zA-Z0-9._:-]{1,128}$/.test(f.fingerprint)||!['LOW','MEDIUM','HIGH','CRITICAL'].includes(f.severity)||!['confirmed','disputed','false_positive','unverified'].includes(f.adjudication)||typeof f.summary!=='string'||!f.summary.trim()||f.summary.length>4000)||new Set(input.findings.map(f=>f.fingerprint)).size!==input.findings.length)throw new Error('Geçersiz manuel review veya bulgular');
  db.exec('BEGIN IMMEDIATE');try {
   const job=getJob(db,jobId);if(!job||!['DRAFT','READY'].includes(String(job.state))||job.revision!==revision)throw new Error('Güncel DRAFT veya READY iş gerekli');
   const previous=db.prepare('SELECT round FROM manual_review_rounds WHERE job_id=? AND job_revision=? ORDER BY round').all(jobId,revision);
   if(input.round!==previous.length+1)throw new Error('Review sırası yanlış veya tur zaten kayıtlı');
   db.prepare('INSERT INTO manual_review_rounds VALUES(?,?,?,?,?,?,?,?,?)').run(jobId,revision,input.round,input.artifactHash,input.producer.trim(),input.reviewer.trim(),input.result,JSON.stringify(input.findings),new Date().toISOString());
+  if(processBinding)db.prepare('INSERT INTO offline_review_bindings VALUES(?,?,?,?,?)').run(processBinding.reviewerRunId,processBinding.producerRunId,jobId,revision,input.round);
   const candidates:string[]=[];
   for(const f of input.findings) {
    const existing=db.prepare('SELECT lesson_id FROM vault_manual_origins WHERE job_id=? AND job_revision=? AND fingerprint=?').get(jobId,revision,f.fingerprint);

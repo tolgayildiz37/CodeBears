@@ -6,7 +6,7 @@ type UsageImport = {id:string; jobId:string; provider:string; usage:UsagePayload
 function count(value: unknown): number | null { return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null; }
 export function normalizeUsage(provider: string, usage: UsagePayload | null): NormalizedUsage {
   if (!usage || typeof usage !== 'object') return { source:provider, input:null, output:null, cacheRead:null, cacheWrite:null, total:null };
-  if (provider === 'openai') {
+  if (provider === 'openai' || provider === 'runtime_unknown') {
     const input=count(usage.input_tokens), output=count(usage.output_tokens), cacheRead=count(usage.input_tokens_details?.cached_tokens),cacheWrite=count(usage.input_tokens_details?.cache_write_tokens);
     if (input !== null && cacheRead !== null && cacheRead > input) throw new Error('Cache input toplamını aşamaz');
     if(input!==null&&cacheRead!==null&&cacheWrite!==null&&cacheRead+cacheWrite>input)throw new Error('Cache bileşenleri input toplamını aşamaz');
