@@ -150,3 +150,5 @@ Codex terminal ve OpenCode step olaylarında desteklenen input/output/cache alan
 `FREE_USAGE_LIMIT` bir sağlayıcı yanıtıdır; işlem UNKNOWN kalır, token kullanımı yoksa UNKNOWN gösterilir ve otomatik tekrar yapılmaz. `retryAfterMs` sağlayıcının bildirdiği bekleme süresidir; kotanın kesin açılacağına dair garanti değildir.
 
 Ağsız adaptör terminal süreç hatasını ve değişmemiş worktree snapshotını doğrularsa `FAILED_NO_WORKTREE_CHANGE` kaydeder. Bu sonuç yeni bir açık çalıştırmayı engellemez; otomatik tekrar yoktur ve işlem limitleri geçerlidir. Terminal süreç veya worktree değişikliği belirsizse `UNKNOWN` engeli korunur.
+
+İsteğe bağlı düzeltme döngüsü için pipeline JSON’una `"fixOnReviewFailure":true` ve `prompts.fix` eklenir. İlk review FAIL ise bulgular güvenilmeyen veri olarak düzeltme promptuna aktarılır, bağlı worktree için izin yeniden doğrulanır ve en fazla ikinci review yapılır. Beş çalıştırma limiti gerekir; aşama hatası veya UNKNOWN sonraki aşamayı durdurur. Bu ağsız süreç çıktısıdır; gerçek model veya bağımsız reviewer doğrulaması değildir.

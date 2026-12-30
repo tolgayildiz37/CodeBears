@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -158,4 +158,28 @@ test('offline pipeline routes planning, write and review, carrying plan data and
   const result=await runOfflinePipeline(next.db,next.home,next.job.id,2,{imageId:image,contextFile:'context.txt',allowWrite:true,prompts:{planning:'x',implementation:'x',review:'x'}},badImpl);
   assert.equal(result.status,'STOPPED');assert.equal(result.stage,'implementation');assert.deepEqual(stages,['planning','implementation']);
  }finally{next.db.close();}
+});
+test('optional review fix loop stops after two reviews and binds the fixed artifact',async()=>{
+ const {db,home,job,wt}=setup();try{
+  const calls=[];let writes=0,reviews=0;
+  const runtime={run:async(_runtime,request)=>{
+   calls.push(request.stage);
+   if(request.stage==='implementation'){writes++;if(writes===2)assert.match(request.prompt,/first finding/);writeFileSync(join(wt.path,'feature.txt'),`version ${writes}`);}
+   if(request.stage==='review'){reviews++;const findings=reviews===1?[{fingerprint:'first',severity:'HIGH',adjudication:'confirmed',summary:'first finding'}]:[];return {exitCode:0,stdout:[JSON.stringify({type:'text',part:{text:JSON.stringify({result:reviews===1?'FAIL':'PASS',findings})}}),opencode].join('\n')};}
+   return {exitCode:0,stdout:request.stage==='planning'?codex:opencode};
+  }};
+  const result=await runOfflinePipeline(db,home,job.id,2,{imageId:image,contextFile:'context.txt',allowWrite:true,fixOnReviewFailure:true,prompts:{planning:'plan',implementation:'implement',review:'review',fix:'fix findings'}},runtime);
+  assert.equal(result.status,'REVIEW_RECORDED_UNVERIFIED');assert.deepEqual(calls,['planning','implementation','review','implementation','review']);
+  assert.deepEqual(result.review.rounds.map(r=>r.result),['FAIL','PASS']);assert.equal(result.acceptanceGranted,false);
+  assert.equal(readFileSync(join(wt.path,'feature.txt'),'utf8'),'version 2');
+ }finally{db.close();}
+});
+test('fix is not started without budget for the second review',async()=>{
+ const {db,home,job}=setup();try{
+  const row=db.prepare('SELECT limits_json FROM job_readiness WHERE job_id=?').get(job.id),limits=JSON.parse(row.limits_json);limits.maxOperations=3;db.prepare('UPDATE job_readiness SET limits_json=? WHERE job_id=?').run(JSON.stringify(limits),job.id);
+  const calls=[],review=[JSON.stringify({type:'text',part:{text:JSON.stringify({result:'FAIL',findings:[]})}}),opencode].join('\n');
+  const runtime={run:async(_runtime,request)=>{calls.push(request.stage);return {exitCode:0,stdout:request.stage==='review'?review:request.stage==='planning'?codex:opencode};}};
+  const result=await runOfflinePipeline(db,home,job.id,2,{imageId:image,contextFile:'context.txt',allowWrite:true,fixOnReviewFailure:true,prompts:{planning:'plan',implementation:'implement',review:'review',fix:'fix'}},runtime);
+  assert.equal(result.status,'BLOCKED');assert.equal(result.stage,'fix');assert.deepEqual(calls,['planning','implementation','review']);
+ }finally{db.close();}
 });

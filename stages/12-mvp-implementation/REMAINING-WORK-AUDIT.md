@@ -18,3 +18,5 @@ Bağımlılık sırası: önce 12.2'nin gerçek guard/işlem kimlikleri ve 12.3'
 2026-12-30 18:25 UTC kota kontrolü: OpenCode DeepSeek V4.1 Flash Free ile yalnız sentetik görev yeniden denendi. Sağlayıcı FREE_USAGE_LIMIT döndürdü ve 3.702.000 ms yeniden deneme süresi bildirdi; bu bir tahmindir. Terminal model yanıtı ve token usage alınmadı; gerçek görev, bağımsız agent review ve canlı usage doğrulaması açık kalır. Ücretli çağrı yapılmadı.
 
 12.2/12.3 güncellemesi: Ağsız adaptör işleminin terminal hatası ve değişmemiş worktree kanıtlandığında kilit güvenle kaldırılır; değişmiş veya gözlemlenemeyen sonuç UNKNOWN kalır. Bu yalnız ağsız işlem uzlaştırmasıdır; canlı işlem ve gerçek platform açıkları devam eder.
+
+12.3–12.4 güncellemesi: Ağsız seçilebilir pipeline, ilk başarısız review sonrasında düzeltme ve en fazla ikinci review çalıştırır; her adım mevcut işlem limitine tabidir. Gerçek platform ve agent bağımsızlığı bu değişiklikle doğrulanmış değildir.
