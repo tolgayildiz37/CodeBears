@@ -2,7 +2,7 @@
 
 **Durum:** Kullanıcı token/cache ölçümü, OpenTelemetry ve filtrelenebilir animasyonlu grafik raporlarını istedi. Aşağıdaki formül, teknoloji ve etap ayrıntıları ürün tasarımı önerisidir. Canlı veri, çalışan sistem, kesin fatura veya platform desteği iddia edilmez.
 
-**12.5 uygulama durumu:** Yerel sürümlü kullanım defteri, üst/alt toplam çakışmasını önleyen seçim, kapsama alanları, kullanıcı fiyatı üzerinden sınırlı tahmin ve bellekte OpenTelemetry span/histogram örneği eklendi. Bu örnek gerçek çağrı yürütmez; canlı adapter enstrümantasyonu, kalıcı/dış telemetri ve eski dashboard ile veri birleşimi henüz yoktur. Üst toplamın çocukları kapsaması kullanıcının sağladığı verinin varsayımıdır.
+**12.5–12.6 uygulama durumu:** Yerel sürümlü kullanım defteri, üst/alt toplam çakışmasını önleyen seçim, kapsama alanları, kullanıcı fiyatı üzerinden sınırlı tahmin ve bellekte OpenTelemetry span/histogram örneği eklendi. Yeni dashboard bu defteri, fixture kalite sonuçlarını, filtreli grafik/tablo ve JSON/token CSV indirmesini gösterir. Canlı adapter enstrümantasyonu, kalıcı/dış telemetri, eski import defteriyle birleşim ve gerçek fiyat/latency raporu henüz yoktur. Üst toplamın çocukları kapsaması kullanıcının sağladığı verinin varsayımıdır.
 
 ## 1. Amaç ve ilham alınan örnekler
 
