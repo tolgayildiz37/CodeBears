@@ -10,6 +10,22 @@ export class DenyRuntimeAuthority implements RuntimeAuthority { async authorize(
 export interface ProcessObservation { exitCode:number|null; stdout:string }
 export interface RuntimeRunner { run(runtime:'codex'|'opencode',request:RuntimeRequest):Promise<ProcessObservation> }
 
+/** Retain only bounded identifiers and recognized error codes, never provider messages or credentials. */
+export function extractRuntimeDiagnostics(runtime:'codex'|'opencode',stdout:string) {
+ const empty={platformSession:null,failureCode:null,retryAfterMs:null} as {platformSession:string|null;failureCode:string|null;retryAfterMs:number|null};
+ if(typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)return empty;
+ try {
+  const lines=stdout.split(/\r?\n/).filter(x=>x.trim());if(!lines.length||lines.length>10000)return empty;
+  const events=lines.map(x=>JSON.parse(x) as {type?:unknown;sessionID?:unknown;thread_id?:unknown;error?:{type?:unknown;retryAfterMs?:unknown}});
+  const candidates=events.map(e=>runtime==='opencode'?e.sessionID:e.type==='thread.started'?e.thread_id:null).filter((x):x is string=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,128}$/.test(x));
+  const unique=[...new Set(candidates)],platformSession=unique.length===1?unique[0]:null;
+  const errors=events.filter(e=>e.type==='error'),last=errors.at(-1)?.error;
+  const failureCode=unique.length>1?'SESSION_MISMATCH':last?.type==='provider.free-limit'?'FREE_USAGE_LIMIT':last?.type==='provider.rate-limit'?'RATE_LIMIT':errors.length?'PROVIDER_ERROR':null;
+  const value=last?.retryAfterMs,retryAfterMs=typeof value==='number'&&Number.isSafeInteger(value)&&value>=0&&value<=604800000?value:null;
+  return {platformSession,failureCode,retryAfterMs};
+ }catch{return empty;}
+}
+
 export function parseRuntimeOutput(runtime:'codex'|'opencode',stdout:string) {
  try {
   const lines=stdout.split(/\r?\n/).filter(line=>line.trim());
@@ -51,6 +67,13 @@ export function extractRuntimeUsage(runtime:'codex'|'opencode',stdout:string) {
  }catch{return null;}
 }
 
+/** Inspect user-provided JSONL without trusting or retaining the content. */
+export function inspectRuntimeOutput(runtime:string,stdout:string) {
+ if(!['codex','opencode'].includes(runtime)||typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)throw new Error('Geçerli runtime ve en fazla 1 MiB JSONL gerekli');
+ const kind=runtime as 'codex'|'opencode';
+ return {runtime:kind,source:'USER_SUPPLIED',terminalSuccess:parseRuntimeOutput(kind,stdout),...extractRuntimeDiagnostics(kind,stdout),usage:extractRuntimeUsage(kind,stdout)??'UNKNOWN',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
+}
+
 /** Docker runner never exposes network, credentials, host root, or Docker socket to the agent. */
 export class NetworklessDockerRunner implements RuntimeRunner {
  constructor(private readonly imageId:string,private readonly allowedRoot:string,private readonly timeoutMs=60000) {
@@ -79,9 +102,11 @@ export class NetworklessDockerRunner implements RuntimeRunner {
   try {
    const stdout=execFileSync('docker',args,{encoding:'utf8',input:stdin,timeout:this.timeoutMs,maxBuffer:1024*1024,windowsHide:true,stdio:['pipe','pipe','pipe']});
    return {exitCode:0,stdout};
-  }catch{
+  }catch(error){
    // Stop only a still-existing container carrying this invocation's random label.
    if(!request.executionId)try {const label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',timeout:5000,stdio:['ignore','pipe','ignore'],windowsHide:true}).trim();if(label===runId)execFileSync('docker',['rm','--force',name],{timeout:5000,stdio:'ignore',windowsHide:true});}catch{/* outcome remains unknown */}
+   const failure=error as {status?:unknown;signal?:unknown;stdout?:unknown};
+   if(typeof failure.status==='number'&&failure.signal==null&&typeof failure.stdout==='string')return {exitCode:failure.status,stdout:failure.stdout};
    return {exitCode:null,stdout:''};
   }
  }

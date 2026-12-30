@@ -50,6 +50,9 @@ export function openStore(home: string): DatabaseSync {
   const runColumns=db.prepare('PRAGMA table_info(offline_adapter_runs)').all().map(r=>r.name);
   if(!runColumns.includes('artifact_before'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN artifact_before TEXT');
   if(!runColumns.includes('artifact_after'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN artifact_after TEXT');
+  if(!runColumns.includes('platform_session'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN platform_session TEXT');
+  if(!runColumns.includes('failure_code'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN failure_code TEXT');
+  if(!runColumns.includes('retry_after_ms'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN retry_after_ms INTEGER');
   const existed=!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='vault_fts'").get();
   db.exec(`CREATE VIRTUAL TABLE IF NOT EXISTS vault_fts USING fts5(id UNINDEXED,project_id UNINDEXED,title,body,keywords,source,tokenize='unicode61 remove_diacritics 2');
     CREATE TRIGGER IF NOT EXISTS vault_fts_insert AFTER INSERT ON vault_lessons BEGIN INSERT INTO vault_fts(id,project_id,title,body,keywords,source) VALUES(new.id,new.project_id,new.title,new.body,new.keywords_json,new.source); END;

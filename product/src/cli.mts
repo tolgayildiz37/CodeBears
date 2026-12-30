@@ -16,6 +16,7 @@ import { runFixtureAdapter } from './fixture-adapter-runner.mjs';
 import { probePlatform } from './platform-probe.mjs';
 import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter,authorizeOfflineWrite} from './offline-adapter.mjs';
 import {runOfflinePipeline} from './offline-pipeline.mjs';
+import {inspectRuntimeOutput} from './runtime-adapters.mjs';
 import { startFixtureReviewFlow, finishFixtureReviewFlow, decideFixtureReviewFlow } from './fixture-review-flow.mjs';
 import { checkoutLinkedWorktree } from './linked-checkout.mjs';
 import type { Runtime } from './config.mjs';
@@ -54,6 +55,7 @@ Vault: vault-add <proje-id> <ders.json> | vault-search <proje-id> <arama>
 Vault işlemleri: vault-show <proje-id> <ders-id> | vault-review <proje-id> <ders-id> <json> | vault-suggest <iş-id> | vault-export <proje-id> <ders-id> | vault-reindex
 Fixture bulgusu: vault-from-fixture <evaluation-id> <round> <fingerprint>
 Token: usage-record <json> | usage-report [iş-id] | otel-sample <id> | otel-capture <id> | otel-history <id> | usage-price <id> <fiyat.json>
+Süreç çıktısı: adapter-inspect-output <codex|opencode> <jsonl>
 Ağsız pipeline: adapter-offline-pipeline <iş-id> <revision> <json>
 Ağsız yazma: adapter-offline-authorize-write <iş-id> <revision> <json>
 Ağsız adaptör: adapter-offline-run <iş-id> <revision> <planning|implementation|review> <image-id> <context-yolu> <prompt-dosyası> | adapter-offline-status <işlem-id> | adapter-offline-reconcile <işlem-id> | adapter-offline-usage <işlem-id> | adapter-offline-compare <üretici-id> <review-id> | adapter-offline-review <üretici-id> <review-id> <çıktı.jsonl>
@@ -79,7 +81,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','adapter-offline-run','adapter-offline-pipeline','adapter-offline-authorize-write','adapter-offline-status','adapter-offline-reconcile','adapter-offline-usage','adapter-offline-compare','adapter-offline-review','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','adapter-inspect-output','adapter-offline-run','adapter-offline-pipeline','adapter-offline-authorize-write','adapter-offline-status','adapter-offline-reconcile','adapter-offline-usage','adapter-offline-compare','adapter-offline-review','projects','add-project','map-project','new-job','jobs','job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -94,6 +96,7 @@ try {
    case 'install-host-skill': result=installHostSkill();break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
    case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
+   case 'adapter-inspect-output': if(!rest[0]||!rest[1])throw new Error('Runtime ve JSONL dosyası gerekli');result=inspectRuntimeOutput(rest[0],readFileSync(rest[1],'utf8'));break;
    case 'adapter-offline-pipeline': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve JSON dosyası gerekli');result=await runOfflinePipeline(db,home,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'adapter-offline-authorize-write': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş ID, revision ve JSON dosyası gerekli');result=authorizeOfflineWrite(db,home,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'adapter-offline-run': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2]||!rest[3]||!rest[4]||!rest[5])throw new Error('İş, revision, aşama, image, context ve prompt gerekli');result=await runOfflineAdapter(db,home,rest[0],Number(rest[1]),rest[2],rest[3],rest[4],readFileSync(rest[5],'utf8'));break;

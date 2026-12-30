@@ -11,10 +11,11 @@ import {setRoute} from '../dist/config.mjs';
 import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter,authorizeOfflineWrite} from '../dist/offline-adapter.mjs';
 import {summarizeUsageObservations} from '../dist/usage-observations.mjs';
 import {usageTelemetryHistory} from '../dist/telemetry.mjs';
-import {extractRuntimeUsage} from '../dist/runtime-adapters.mjs';
+import {extractRuntimeUsage,extractRuntimeDiagnostics} from '../dist/runtime-adapters.mjs';
 import {buildDashboardReport,parseDashboardFilters} from '../dist/dashboard-report.mjs';
 import {getLesson} from '../dist/vault.mjs';
 import {runOfflinePipeline} from '../dist/offline-pipeline.mjs';
+import {fileURLToPath} from 'node:url';
 function setup(){const root=mkdtempSync(join(tmpdir(),'cb-offline-run-')),repo=join(root,'repo'),home=join(root,'home');execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'context.txt'),'synthetic data');execFileSync('git',['-C',repo,'add','context.txt']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','base']);const db=openStore(home),project=registerProject(db,repo),job=createJob(db,project.id,'Offline run');setDraftSpec(db,job.id,0,{scope:'test',acceptanceCriteria:['review']});setPlanningReadiness(db,job.id,1,{risk:'R2',maxMinutes:30,maxOperations:5});advanceJobTransition(db,job.id,1,'READY');const wt=createEmptyWorktree(db,home,job.id);execFileSync('git',['-C',wt.path,'reset','--hard','--quiet','HEAD']);db.prepare("UPDATE worktrees SET state='CHECKED_OUT_LINKED' WHERE id=?").run(wt.id);setRoute(home,'review','opencode');return {root,db,home,job,wt};}
 const image='sha256:'+'a'.repeat(64);
 const codex=JSON.stringify({type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:30,output_tokens:20}});
@@ -80,6 +81,36 @@ test('runtime usage extraction rejects missing, invalid or unsupported values',(
  assert.equal(extractRuntimeUsage('opencode',opencode),null);assert.equal(extractRuntimeUsage('codex',JSON.stringify({type:'turn.completed'})),null);
  assert.equal(extractRuntimeUsage('codex',JSON.stringify({type:'turn.completed',usage:{input_tokens:5,cached_input_tokens:6}})),null);
  assert.equal(extractRuntimeUsage('codex','{"type":"turn.failed"}'),null);
+});
+test('actual provider free-limit event shape is sanitized without implying success or retry',async()=>{
+ const event=[{type:'step_start',sessionID:'ses_test_real_shape',part:{type:'step-start'}},{type:'error',sessionID:'ses_test_real_shape',error:{type:'provider.free-limit',message:'sensitive text must not persist',retryAfterMs:4294000}}].map(JSON.stringify).join('\n');
+ const parsed=extractRuntimeDiagnostics('opencode',event);assert.deepEqual(parsed,{platformSession:'ses_test_real_shape',failureCode:'FREE_USAGE_LIMIT',retryAfterMs:4294000});
+ assert.equal(JSON.stringify(parsed).includes('sensitive'),false);
+ const {db,home,job}=setup();try{
+  setRoute(home,'planning','opencode');const r=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',{run:async()=>({exitCode:1,stdout:event})});
+  assert.equal(r.state,'UNKNOWN');assert.equal(r.platformSession,'ses_test_real_shape');assert.equal(r.failureCode,'FREE_USAGE_LIMIT');assert.equal(r.retryAfterMs,4294000);assert.equal(r.output,null);assert.equal(r.usage,'UNKNOWN');
+  assert.equal(JSON.stringify(offlineRunStatus(db,r.id)).includes('sensitive'),false);
+ }finally{db.close();}
+});
+test('CLI inspects user-supplied provider output without exposing provider message',()=>{
+ const {root,db,home}=setup();db.close();const file=join(root,'events.jsonl'),cli=fileURLToPath(new URL('../dist/cli.mjs',import.meta.url));
+ writeFileSync(file,[{type:'step_start',sessionID:'ses_test'},{type:'error',sessionID:'ses_test',error:{type:'provider.free-limit',message:'do not expose',retryAfterMs:1200}}].map(JSON.stringify).join('\n'));
+ const raw=execFileSync(process.execPath,[cli,'--home',home,'adapter-inspect-output','opencode',file],{encoding:'utf8',stdio:['ignore','pipe','pipe']}),result=JSON.parse(raw);
+ assert.equal(result.source,'USER_SUPPLIED');assert.equal(result.failureCode,'FREE_USAGE_LIMIT');assert.equal(result.retryAfterMs,1200);assert.equal(result.usage,'UNKNOWN');assert.equal(raw.includes('do not expose'),false);
+});
+test('same reported platform session cannot be treated as independent reviewer',async()=>{
+ const {db,home,job}=setup();try{
+  const output=JSON.stringify({type:'turn.completed'}),r={run:async()=>({exitCode:0,stdout:output})};setRoute(home,'review','codex');
+  const a=await runOfflineAdapter(db,home,job.id,2,'planning',image,'context.txt','fixture',r),b=await runOfflineAdapter(db,home,job.id,2,'review',image,'context.txt','fixture',r);
+  db.prepare('UPDATE offline_adapter_runs SET platform_session=? WHERE id IN (?,?)').run('same-session',a.id,b.id);
+  assert.throws(()=>compareOfflineSessions(db,a.id,b.id),/aynı platform/);
+ }finally{db.close();}
+});
+test('session diagnostics reject inconsistent IDs and bound retry delays',()=>{
+ const conflicting=[{type:'step_start',sessionID:'ses_one'},{type:'error',sessionID:'ses_two',error:{type:'provider.free-limit',retryAfterMs:999999999}}].map(JSON.stringify).join('\n');
+ assert.deepEqual(extractRuntimeDiagnostics('opencode',conflicting),{platformSession:null,failureCode:'SESSION_MISMATCH',retryAfterMs:null});
+ assert.equal(extractRuntimeDiagnostics('codex',JSON.stringify({type:'thread.started',thread_id:'thread-1'})).platformSession,'thread-1');
+ assert.equal(extractRuntimeDiagnostics('opencode','not-json').failureCode,null);
 });
 test('OpenCode step usage handles cache, reasoning, missing fields and duplicate event IDs',()=>{
  const step=(id,reason,tokens)=>JSON.stringify({type:'step_finish',part:{id,reason,tokens}});

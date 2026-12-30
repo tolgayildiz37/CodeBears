@@ -4,7 +4,7 @@ import {realpathSync,statSync,readFileSync} from 'node:fs';
 import {isAbsolute,join,relative,resolve,sep} from 'node:path';
 import type {DatabaseSync} from 'node:sqlite';
 import {readConfig} from './config.mjs';
-import {NetworklessDockerRunner,parseRuntimeOutput,extractRuntimeUsage,type RuntimeRunner,type RuntimeRequest} from './runtime-adapters.mjs';
+import {NetworklessDockerRunner,parseRuntimeOutput,extractRuntimeUsage,extractRuntimeDiagnostics,type RuntimeRunner,type RuntimeRequest} from './runtime-adapters.mjs';
 import {saveUsageObservation} from './usage-observations.mjs';
 import {captureUsageTelemetry} from './telemetry.mjs';
 import {recordManualReview} from './manual-review.mjs';
@@ -38,7 +38,7 @@ function removeFinishedContainer(id:string) {
  }catch{/* Missing container or daemon; no destructive retry. */}
 }
 export function offlineRunStatus(db:DatabaseSync,id:string) {
- const r=lookup(db,id);return {id:r.id,jobId:r.job_id,revision:r.job_revision,stage:r.stage,runtime:r.runtime,state:r.state,sessionId:r.session_id,commit:r.commit_hash,artifactBefore:r.artifact_before,artifactAfter:r.artifact_after,outputHash:r.output_hash,usage:r.usage_json?JSON.parse(String(r.usage_json)):'UNKNOWN',createdAt:r.created_at,finishedAt:r.finished_at,network:'NONE',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
+ const r=lookup(db,id);return {id:r.id,jobId:r.job_id,revision:r.job_revision,stage:r.stage,runtime:r.runtime,state:r.state,sessionId:r.session_id,platformSession:r.platform_session,failureCode:r.failure_code,retryAfterMs:r.retry_after_ms,commit:r.commit_hash,artifactBefore:r.artifact_before,artifactAfter:r.artifact_after,outputHash:r.output_hash,usage:r.usage_json?JSON.parse(String(r.usage_json)):'UNKNOWN',createdAt:r.created_at,finishedAt:r.finished_at,network:'NONE',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
 }
 /** Import replay is idempotent, including after a process crash between journal and import. */
 export async function importOfflineUsage(db:DatabaseSync,id:string) {
@@ -84,9 +84,11 @@ export async function runOfflineAdapter(db:DatabaseSync,home:string,jobId:string
   const observation=await (runner??new NetworklessDockerRunner(imageId,root)).run(runtime,request);output=observation.stdout;
   terminal=observation.exitCode===0&&parseRuntimeOutput(runtime,output);
  }catch{/* Unknown result blocks another attempt. */}
+ const diagnostics=extractRuntimeDiagnostics(runtime,output);
+ if(diagnostics.failureCode==='SESSION_MISMATCH')terminal=false;
  db.exec('BEGIN IMMEDIATE');try {
   if(terminal){try{const after=snapshotWorktree(workspace,commit,false),latest=db.prepare('SELECT state,revision FROM jobs WHERE id=?').get(jobId);if(latest?.state==='READY'&&latest.revision===revision&&(stage==='implementation'||after.digest===before.digest)){state='COMPLETED_UNVERIFIED';afterHash=after.digest;usage=extractRuntimeUsage(runtime,output);}else state='STALE';}catch{state='UNKNOWN';}}
-  const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,output_hash=?,usage_json=?,finished_at=?,artifact_after=? WHERE id=? AND state='RUNNING'").run(state,state==='COMPLETED_UNVERIFIED'?hash(output):null,usage?JSON.stringify(usage):null,new Date().toISOString(),afterHash,id);
+  const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,output_hash=?,usage_json=?,finished_at=?,artifact_after=?,platform_session=?,failure_code=?,retry_after_ms=? WHERE id=? AND state='RUNNING'").run(state,state==='COMPLETED_UNVERIFIED'?hash(output):null,usage?JSON.stringify(usage):null,new Date().toISOString(),afterHash,diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,id);
   if(changed.changes!==1)throw new Error('Adaptör işlem kaydı değişti; sonuç belirsiz');db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
  let usageResult:unknown={status:'UNKNOWN'};
@@ -106,15 +108,17 @@ export async function reconcileOfflineAdapter(db:DatabaseSync,id:string) {
  try {if(typeof binding?.path==='string'&&typeof workspaceMount?.Source==='string'){const same=(a:string,b:string)=>process.platform==='win32'?a.toLowerCase()===b.toLowerCase():a===b;sourceMatches=same(realpathSync(binding.path),realpathSync(workspaceMount.Source));if(writable&&typeof metadataMount?.Source==='string')metadataMatches=same(realpathSync(join(binding.path,'.git')),realpathSync(metadataMount.Source));}}catch{/* Missing or changed path does not establish identity. */}
  if(info.Config?.Labels?.['io.codebears.run']!==id||info.Image!==r.image_id||info.Config?.User!=='65532:65532'||info.HostConfig?.Privileged!==false||info.HostConfig?.NetworkMode!=='none'||info.HostConfig?.ReadonlyRootfs!==true||!info.HostConfig?.CapDrop?.includes('ALL')||!info.HostConfig?.SecurityOpt?.includes('no-new-privileges')||mounts.length!==(writable?2:1)||workspaceMount?.Type!=='bind'||workspaceMount?.RW!==writable||!sourceMatches||!metadataMatches||(writable&&(metadataMount?.Type!=='bind'||metadataMount?.RW!==false)))throw new Error('Konteyner kimliği veya ağsız worktree sınırı uyuşmuyor');
  if(info.State?.Status!=='exited')return {id,status:'UNKNOWN',reason:'PROCESS_NOT_TERMINAL',automaticRetry:false} as const;
- if(info.State.ExitCode!==0)return {id,status:'UNKNOWN',reason:'PROCESS_FAILED',automaticRetry:false} as const;
  let output:string;try {output=execFileSync('docker',['logs',name],{encoding:'utf8',timeout:10000,stdio:['ignore','pipe','pipe'],windowsHide:true,maxBuffer:1024*1024});}catch{return {id,status:'UNKNOWN',reason:'OUTPUT_UNAVAILABLE',automaticRetry:false} as const;}
+ if(info.State.ExitCode!==0){const diagnostics=extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output);db.prepare("UPDATE offline_adapter_runs SET platform_session=?,failure_code=?,retry_after_ms=? WHERE id=? AND state IN ('RUNNING','UNKNOWN')").run(diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,id);return {id,status:'UNKNOWN',reason:diagnostics.failureCode??'PROCESS_FAILED',retryAfterMs:diagnostics.retryAfterMs,automaticRetry:false} as const;}
  if(!parseRuntimeOutput(r.runtime as 'codex'|'opencode',output))return {id,status:'UNKNOWN',reason:'TERMINAL_EVENT_UNVERIFIED',automaticRetry:false} as const;
+ if(extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output).failureCode==='SESSION_MISMATCH')return {id,status:'UNKNOWN',reason:'SESSION_MISMATCH',automaticRetry:false} as const;
  let state='STALE',usage:ReturnType<typeof extractRuntimeUsage>=null,afterHash:string|null=null;
  db.exec('BEGIN IMMEDIATE');try{
   const job=db.prepare('SELECT j.state,j.revision,w.path,w.state AS worktree_state FROM jobs j JOIN worktrees w ON w.job_id=j.id WHERE j.id=?').get(r.job_id);
   if(job&&job.state==='READY'&&job.revision===r.job_revision&&job.worktree_state==='CHECKED_OUT_LINKED'&&typeof job.path==='string')try{const after=snapshotWorktree(job.path,r.commit_hash,false);if(writable||after.digest===r.artifact_before){state='COMPLETED_UNVERIFIED';afterHash=after.digest;}}catch{state='UNKNOWN';}
   usage=state==='COMPLETED_UNVERIFIED'?extractRuntimeUsage(r.runtime as 'codex'|'opencode',output):null;
-  const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,output_hash=?,usage_json=?,finished_at=?,artifact_after=? WHERE id=? AND state IN ('RUNNING','UNKNOWN')").run(state,state==='COMPLETED_UNVERIFIED'?hash(output):null,usage?JSON.stringify(usage):null,new Date().toISOString(),afterHash,id);
+  const diagnostics=extractRuntimeDiagnostics(r.runtime as 'codex'|'opencode',output);
+  const changed=db.prepare("UPDATE offline_adapter_runs SET state=?,output_hash=?,usage_json=?,finished_at=?,artifact_after=?,platform_session=?,failure_code=?,retry_after_ms=? WHERE id=? AND state IN ('RUNNING','UNKNOWN')").run(state,state==='COMPLETED_UNVERIFIED'?hash(output):null,usage?JSON.stringify(usage):null,new Date().toISOString(),afterHash,diagnostics.platformSession,diagnostics.failureCode,diagnostics.retryAfterMs,id);
   if(changed.changes!==1)throw new Error('İşlem durumu değişti');db.exec('COMMIT');
  }catch(e){db.exec('ROLLBACK');throw e;}
  let usageResult:unknown={status:'UNKNOWN'};if(usage)try{usageResult=await importOfflineUsage(db,id);}catch{usageResult={status:'PENDING_REPLAY'};}
@@ -125,8 +129,9 @@ export function compareOfflineSessions(db:DatabaseSync,producerId:string,reviewe
  const a=lookup(db,producerId),b=lookup(db,reviewerId);
  const job=typeof a.job_id==='string'?db.prepare('SELECT j.revision,j.state,w.path,w.state AS worktree_state FROM jobs j JOIN worktrees w ON w.job_id=j.id WHERE j.id=?').get(a.job_id):null;
  if(producerId===reviewerId||a.session_id===b.session_id||a.job_id!==b.job_id||a.job_revision!==b.job_revision||a.commit_hash!==b.commit_hash||a.state!=='COMPLETED_UNVERIFIED'||b.state!=='COMPLETED_UNVERIFIED'||!['planning','implementation'].includes(String(a.stage))||b.stage!=='review'||typeof a.artifact_after!=='string'||a.artifact_after!==b.artifact_before||a.artifact_after!==b.artifact_after||!job||job.state!=='READY'||job.revision!==a.job_revision||job.worktree_state!=='CHECKED_OUT_LINKED'||typeof job.path!=='string'||typeof a.commit_hash!=='string')throw new Error('Güncel, aynı artifact üzerinde farklı üretici ve review işlemleri gerekli');
+ if(a.runtime===b.runtime&&typeof a.platform_session==='string'&&a.platform_session===b.platform_session)throw new Error('Üretici ve reviewer aynı platform oturumu');
  if(snapshotWorktree(job.path,a.commit_hash,false).digest!==a.artifact_after)throw new Error('Review artifact değişti');
- return {jobId:a.job_id,revision:a.job_revision,commit:a.commit_hash,artifactHash:a.artifact_after,producerSession:a.session_id,reviewerSession:b.session_id,producerRuntime:a.runtime,reviewerRuntime:b.runtime,sessionSeparation:'DISTINCT_LOCAL_PROCESS_INVOCATIONS',modelIdentityVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
+ return {jobId:a.job_id,revision:a.job_revision,commit:a.commit_hash,artifactHash:a.artifact_after,producerSession:a.session_id,reviewerSession:b.session_id,producerPlatformSession:a.platform_session,reviewerPlatformSession:b.platform_session,platformSessionSeparation:typeof a.platform_session==='string'&&typeof b.platform_session==='string'?(a.runtime===b.runtime?'DISTINCT_REPORTED':'DIFFERENT_RUNTIME_REPORTED'):'UNKNOWN',producerRuntime:a.runtime,reviewerRuntime:b.runtime,sessionSeparation:'DISTINCT_LOCAL_PROCESS_INVOCATIONS',modelIdentityVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
 }
 
 /** Bind structured review text to the exact locally observed process output. */

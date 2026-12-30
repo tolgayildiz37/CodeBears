@@ -142,3 +142,9 @@ Codex terminal ve OpenCode step olaylarında desteklenen input/output/cache alan
 ### Ağsız sıralı pipeline
 
 `adapter-offline-pipeline <iş-id> <revision> <pipeline.json>` seçili route'larla planning → implementation → review sırasını çalıştırır. Örnek JSON biçimi: `{"imageId":"sha256:<64-hex>","contextFile":"task-context.md","allowWrite":true,"prompts":{"planning":"Planla","implementation":"Uygula","review":"Review sonucunu belirtilen JSON şemasında döndür"}}`. İş READY, bağlı checkout ve en az üç işlem limiti gerekir. `allowWrite:true` yalnız bu worktree için açık yerel beyandır; süreçler ağsızdır. Plan çıktısı geliştirmeye güvenilmeyen referans verisi olarak verilir. Her aşama durumu işlem defterine yazılır; UNKNOWN veya hata varsa sonraki aşama başlamaz. Review başarıyla ayrıştırılırsa `REVIEW_RECORDED_UNVERIFIED` döner; bağımsız agent kimliği, testlerin geçmesi, deployment veya işin kabulü anlamına gelmez. Gerçek model çağrısı ve ücretli erişim bu ağsız senaryoda yapılmaz.
+
+### Sağlayıcı limiti ve platform oturumları
+
+`adapter-inspect-output <codex|opencode> <dosya.jsonl>` kullanıcı sağladığı süreç çıktısından yalnız tanınan hata kodu, sağlayıcı bekleme süresi, bildirilen oturum ID'si ve bilinen kullanım alanlarını gösterir; ham hata mesajını döndürmez. Bu dosya kullanıcı kaynağıdır ve model çalışmasının ispatı değildir. Ağsız adaptör işlem kaydı da OpenCode'un `sessionID` veya Codex'in `thread_id` bilgisini yalnız süreç beyanı olarak saklar. Aynı platform oturumu üretici ve reviewer olarak eşleştirilemez; farklı bildirilen ID'ler tek başına bağımsız agent kimliği veya review onayı değildir.
+
+`FREE_USAGE_LIMIT` bir sağlayıcı yanıtıdır; işlem UNKNOWN kalır, token kullanımı yoksa UNKNOWN gösterilir ve otomatik tekrar yapılmaz. `retryAfterMs` sağlayıcının bildirdiği bekleme süresidir; kotanın kesin açılacağına dair garanti değildir.

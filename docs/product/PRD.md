@@ -133,3 +133,7 @@ Kullanıcının iş/revision ve worktree içeriğine bağlı açık beyanı vars
 ## 29. Ağsız sıralı pipeline
 
 Explicit worktree yazma beyanı ve mevcut route ayarlarıyla planning → implementation → review süreçleri sırayla çalıştırılır. Önceki plan, sonraki aşamaya güvenilmeyen veri olarak aktarılır; hata/UNKNOWN sonucu devamı engeller. Yapılandırılmış review iş ve artifact'a bağlanır ancak agent kimliği, test/deploy sonucu veya kabul doğrulanmış sayılmaz.
+
+## 30. Gerçek ücretsiz pilot ve kota hata işleme
+
+OpenCode ücretsiz modelleriyle sentetik gerçek görev denenmiş, sağlayıcı free-limit/429 döndürdüğünden model tamamlanması ve kullanım verisi elde edilmemiştir. Adaptör tanıları bildirilen platform oturum kimliği ve tanınmış kota kodunu ham sağlayıcı hata içeriği saklamadan tutar; aynı platform oturumu bağımsız reviewer sayılmaz. Farklı bildirilen ID'ler tek başına model/kimlik veya review doğrulaması değildir.
