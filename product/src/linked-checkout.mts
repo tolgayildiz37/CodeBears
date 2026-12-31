@@ -2,9 +2,27 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, realpathSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
+import {snapshotWorktree} from './workspace-artifact.mjs';
 
 function within(root:string,path:string):boolean {
  const r=relative(root,path);return !!r && r!=='..' && !r.startsWith('..'+sep) && !isAbsolute(r);
+}
+
+/** Explicit local checkout of an operator-selected trusted repository. */
+export function checkoutLocalWorktree(db:DatabaseSync,home:string,jobId:string){
+ const row=db.prepare('SELECT w.id,w.path,w.commit_hash,w.state,p.git_common_dir FROM worktrees w JOIN jobs j ON j.id=w.job_id JOIN projects p ON p.id=j.project_id WHERE w.job_id=?').get(jobId);
+ if(!row||row.state!=='PREPARED_NO_CHECKOUT'||typeof row.path!=='string'||typeof row.commit_hash!=='string'||typeof row.git_common_dir!=='string')throw new Error('Hazırlanmış worktree gerekli');
+ const path=realpathSync(row.path),root=realpathSync(join(resolve(home),'worktrees')),common=realpathSync(row.git_common_dir);
+ if(!within(root,path)||readdirSync(path).some(name=>name!=='.git'))throw new Error('Worktree sınır dışında veya boş değil');
+ const git=(...args:string[])=>execFileSync('git',['-C',path,'-c','core.hooksPath=','-c','core.fsmonitor=false',...args],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:30000,windowsHide:true,maxBuffer:8*1024*1024}).trim();
+ if(!within(join(common,'worktrees'),realpathSync(git('rev-parse','--absolute-git-dir')))||git('rev-parse','HEAD')!==row.commit_hash)throw new Error('Git worktree metadata uyuşmuyor');
+ if(db.prepare("UPDATE worktrees SET state='CHECKOUT_CREATING' WHERE id=? AND state='PREPARED_NO_CHECKOUT'").run(row.id).changes!==1)throw new Error('Worktree durumu değişti');
+ try{
+  git('read-tree','--reset','-u',row.commit_hash);
+  snapshotWorktree(path,row.commit_hash,true,true);
+  db.prepare("UPDATE worktrees SET state='CHECKED_OUT_LINKED' WHERE id=? AND state='CHECKOUT_CREATING'").run(row.id);
+  return {jobId,path,commit:row.commit_hash,state:'CHECKED_OUT_LINKED',source:'LOCAL_OPERATOR_TRUSTED_REPOSITORY'} as const;
+ }catch(e){db.prepare("UPDATE worktrees SET state='CHECKOUT_UNKNOWN' WHERE id=?").run(row.id);throw e;}
 }
 /** Checkout a prepared linked worktree in a constrained container. No agent is started. */
 export function checkoutLinkedWorktree(db:DatabaseSync,home:string,jobId:string,imageId:string) {

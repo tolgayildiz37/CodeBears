@@ -2,7 +2,7 @@ import type {DatabaseSync} from 'node:sqlite';
 import {selectUsageRows,summarizeSelectedUsage,type UsageRow} from './usage-observations.mjs';
 import {fixtureEvaluationReport} from './fixture-evaluation.mjs';
 
-type ReportRow=UsageRow & {project_id:string;project_name:string;job_title:string};
+type ReportRow=UsageRow & {project_id:string;project_name:string;job_title:string;live_stage:string|null;started_at:string|null;finished_at:string|null};
 type Filters={project:string;job:string;provider:string;model:string;stage:string;source:string;from:string;to:string};
 const allowed=new Set(['project','job','provider','model','stage','source','from','to']);
 export function parseDashboardFilters(search:URLSearchParams):Filters {
@@ -14,7 +14,7 @@ export function parseDashboardFilters(search:URLSearchParams):Filters {
  return f;
 }
 export function buildDashboardReport(db:DatabaseSync,filters:Filters) {
- const all=db.prepare('SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name FROM usage_observations u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id ORDER BY u.recorded_at DESC,u.id LIMIT 10001').all() as ReportRow[];
+ const all=db.prepare("SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name,r.stage AS live_stage,r.started_at,r.finished_at FROM usage_observations u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id LEFT JOIN (SELECT id,job_id,platform_session,stage,created_at AS started_at,finished_at FROM live_codex_runs WHERE state='COMPLETED_UNVERIFIED') r ON u.id='live:'||r.id AND u.job_id=r.job_id AND u.session_id=r.platform_session AND u.stage=r.stage AND u.source='RUNTIME_REPORTED' ORDER BY u.recorded_at DESC,u.id LIMIT 10001").all() as ReportRow[];
  if(all.length>10000)throw new Error('Çok fazla kayıt; rapor oluşturulamadı');
  const old=db.prepare('SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name FROM usage_events u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id ORDER BY u.created_at DESC,u.id LIMIT 10001').all();
  if(old.length>10000)throw new Error('Çok fazla eski kayıt; rapor oluşturulamadı');
@@ -28,26 +28,28 @@ export function buildDashboardReport(db:DatabaseSync,filters:Filters) {
  const coarse=Boolean(filters.provider||filters.model||filters.stage);
  const within=(r:ReportRow)=> (!filters.project||r.project_id===filters.project)&&(!filters.job||r.job_id===filters.job)&&(!filters.from||r.recorded_at.slice(0,10)>=filters.from)&&(!filters.to||r.recorded_at.slice(0,10)<=filters.to);
  const base=chosen.filter(r=>within(r as ReportRow)) as ReportRow[];
- const unattributable=coarse?base.filter(r=>r.granularity!=='per_model_call').length:0;
- const selected=base.filter(r=>(!coarse||r.granularity==='per_model_call')&&(!filters.provider||r.provider===filters.provider)&&(!filters.model||r.model===filters.model)&&(!filters.stage||r.stage===filters.stage)&&(!filters.source||r.source===filters.source));
+ const attributable=(row:ReportRow)=>row.granularity==='per_model_call'||(row.granularity==='turn_total'&&!!row.live_stage);
+ const unattributable=coarse?base.filter(r=>!attributable(r)).length:0;
+ const selected=base.filter(r=>(!coarse||attributable(r))&&(!filters.provider||r.provider===filters.provider)&&(!filters.model||r.model===filters.model)&&(!filters.stage||r.stage===filters.stage)&&(!filters.source||r.source===filters.source));
  const scopedIgnored=ignored.filter(r=>within(r as ReportRow));
  const summary=summarizeSelectedUsage(selected,selected.length+scopedIgnored.length,scopedIgnored.length);
  const group=(key:'recorded_at'|'stage')=>{
-  const map=new Map<string,ReportRow[]>();for(const row of selected){const label=key==='recorded_at'?row.recorded_at.slice(0,10):row.granularity==='per_model_call'?row.stage:'unknown';map.set(label,[...(map.get(label)??[]),row]);}
+  const map=new Map<string,ReportRow[]>();for(const row of selected){const label=key==='recorded_at'?row.recorded_at.slice(0,10):attributable(row)?row.stage:'unknown';map.set(label,[...(map.get(label)??[]),row]);}
   return [...map].sort(([a],[b])=>a.localeCompare(b)).map(([label,rows])=>({label,...summarizeSelectedUsage(rows,rows.length,0)}));
  };
  const projects=db.prepare('SELECT id,name FROM projects ORDER BY name').all();
  const jobs=db.prepare('SELECT id,title AS name FROM jobs ORDER BY title').all();
  const evaluationModels=db.prepare('SELECT DISTINCT model FROM fixture_evaluations').all().map(r=>String(r.model));
- const models=[...new Set([...all.filter(r=>r.granularity==='per_model_call').map(r=>r.model),...evaluationModels])].sort();
+ const models=[...new Set([...all.filter(attributable).map(r=>r.model),...evaluationModels])].sort();
  const quality=(filters.source&&filters.source!=='FIXTURE')||(filters.stage&&filters.stage!=='review')?[]:fixtureEvaluationReport(db,filters).groups;
+ const liveReviews=(filters.source&&filters.source!=='RUNTIME_REPORTED')||(filters.stage&&filters.stage!=='review')||(filters.provider&&filters.provider!=='runtime_unknown')||(filters.model&&filters.model!=='UNKNOWN')?[]:db.prepare('SELECT r.job_id,j.title AS job_title,j.state AS job_state,p.id AS project_id,p.name AS project_name,r.result,r.findings_json,r.recorded_at FROM live_review_observations r JOIN jobs j ON j.id=r.job_id JOIN projects p ON p.id=j.project_id ORDER BY r.recorded_at DESC LIMIT 10000').all().filter(r=>(!filters.project||r.project_id===filters.project)&&(!filters.job||r.job_id===filters.job)&&(!filters.from||String(r.recorded_at).slice(0,10)>=filters.from)&&(!filters.to||String(r.recorded_at).slice(0,10)<=filters.to)).map(r=>({jobId:r.job_id,jobTitle:r.job_title,projectName:r.project_name,jobState:r.job_state,result:r.result,findings:JSON.parse(String(r.findings_json)).length,recordedAt:r.recorded_at}));
  const calls=selected.filter(r=>r.granularity==='per_model_call'),eligible=calls.filter(r=>r.cache_read!==null),hits=eligible.filter(r=>(r.cache_read??0)>0).length;
  const cacheRequests={hits,eligible:eligible.length,total:calls.length,ratio:eligible.length?hits/eligible.length:null};
  const heatmap=[...new Set(calls.map(r=>r.recorded_at.slice(0,10)))].sort().slice(-14).map(date=>({date,stages:['planning','implementation','review','unknown'].map(stage=>{const rows=calls.filter(r=>r.recorded_at.slice(0,10)===date&&r.stage===stage);return {stage,count:rows.length,input:summarizeSelectedUsage(rows,rows.length,0).input.value};})}));
- return {version:1,filters,summary,legacy,unattributable,cacheRequests,heatmap,updatedAt:selected.reduce<string|null>((a,r)=>!a||r.recorded_at>a?r.recorded_at:a,null),daily:group('recorded_at'),stages:group('stage'),projects,jobs,models,quality,rows:selected.map(r=>({id:r.id,jobId:r.job_id,jobTitle:r.job_title,projectId:r.project_id,projectName:r.project_name,granularity:r.granularity,provider:r.granularity==='per_model_call'?r.provider:null,model:r.granularity==='per_model_call'?r.model:null,stage:r.granularity==='per_model_call'?r.stage:null,source:r.source,input:r.input_tokens,output:r.output_tokens,cacheRead:r.cache_read,cacheWrite:r.cache_write,reasoning:r.reasoning,recordedAt:r.recorded_at})),notice:'İçe aktarılan, fixture ve süreç bildirimidir; gerçek sağlayıcı/fatura kanıtı değildir. Eski defter toplamdan ayrıdır; tarih kayıt zamanıdır.'} as const;
+ return {version:1,filters,summary,legacy,unattributable,cacheRequests,heatmap,updatedAt:selected.reduce<string|null>((a,r)=>!a||r.recorded_at>a?r.recorded_at:a,null),daily:group('recorded_at'),stages:group('stage'),projects,jobs,models,quality,liveReviews,rows:selected.map(r=>({id:r.id,jobId:r.job_id,jobTitle:r.job_title,projectId:r.project_id,projectName:r.project_name,granularity:r.granularity,provider:attributable(r)?r.provider:null,model:attributable(r)?r.model:null,stage:attributable(r)?r.stage:null,source:r.source,input:r.input_tokens,output:r.output_tokens,cacheRead:r.cache_read,cacheWrite:r.cache_write,reasoning:r.reasoning,durationMs:r.started_at&&r.finished_at?Date.parse(r.finished_at)-Date.parse(r.started_at):null,recordedAt:r.recorded_at})),notice:'İçe aktarılan, fixture ve süreç bildirimidir; gerçek sağlayıcı/fatura kanıtı değildir. Eski defter toplamdan ayrıdır; tarih kayıt zamanıdır.'} as const;
 }
 export function reportCsv(report:ReturnType<typeof buildDashboardReport>) {
- const columns=['projectName','jobTitle','jobId','recordedAt','granularity','provider','model','stage','source','input','output','cacheRead','cacheWrite','reasoning'] as const;
+ const columns=['projectName','jobTitle','jobId','recordedAt','granularity','provider','model','stage','source','input','output','cacheRead','cacheWrite','reasoning','durationMs'] as const;
  const cell=(value:unknown)=>{let text=value===null||value===undefined?'':String(value);if(/^[\t\r\n]/.test(text)||/^[\t\r\n ]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
  return '\uFEFF'+columns.map(cell).join(',')+'\r\n'+report.rows.map(row=>columns.map(c=>cell(row[c])).join(',')).join('\r\n')+'\r\n';
 }

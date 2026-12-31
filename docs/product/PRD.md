@@ -1,5 +1,7 @@
 # CodeBears — Ürün Gereksinimleri
 
+**Güncel karar (2026-12-31):** Kullanıcı yerel MVP sadeleştirme planındaki üç kararı onayladı: Codex ilk canlı platform; bağımsız review için ayrı oturum, güncel kod, gerçek test ve insan onayı; ilk dağıtım özel yerel npm paketi. Bu kapsam için [güncel roadmap](CODEBEARS-IMPLEMENTATION-ROADMAP.md) ve bölüm 31 geçerlidir. Aşağıdaki eski aşama kayıtları tarihsel tasarım ve uygulama geçmişidir.
+
 Durum: Taslak; onaylı 02–04 paketleri edinildi, 05–11 tasarımları kabul edildi; 12 öncesi karar önerileri incelemede, ürün kararları devam ediyor. Kaynaklar: [01](https://chatgpt.com/c/6b1d3925-f734-83eb-8e91-4111fa27c390), [02](https://chatgpt.com/c/6b1e81c0-7364-83eb-8450-005bbab5a784), [03](https://chatgpt.com/c/6b1ee0c1-9f24-83ed-8478-ad0b00a1cec6), [04](https://chatgpt.com/c/6b1f3638-20bc-83eb-bed6-b09f1b742033), [05](https://chatgpt.com/c/6b1f4645-8288-83ed-93df-6a3cf50cbdc6). 05 proje dışında bulunmuştur.
 
 ## 1. Vizyon
@@ -137,3 +139,35 @@ Explicit worktree yazma beyanı ve mevcut route ayarlarıyla planning → implem
 ## 30. Gerçek ücretsiz pilot ve kota hata işleme
 
 OpenCode ücretsiz modelleriyle sentetik gerçek görev denenmiş, sağlayıcı free-limit/429 döndürdüğünden model tamamlanması ve kullanım verisi elde edilmemiştir. Adaptör tanıları bildirilen platform oturum kimliği ve tanınmış kota kodunu ham sağlayıcı hata içeriği saklamadan tutar; aynı platform oturumu bağımsız reviewer sayılmaz. Farklı bildirilen ID'ler tek başına model/kimlik veya review doğrulaması değildir.
+
+## 31. Onaylı yerel MVP kapsamı
+
+Vizyon: model ve harness bağımsız, yetkinlik temelli sanal yazılım şirketi. İlk sürümde Planner, Developer ve Reviewer işlevsel rolleri, mevcut TypeScript CLI, SQLite, Git worktree ve platform adaptörleriyle gerçek iş yürütür. 01–11 katalogları nihai örgütlenmenin referansıdır; MVP'nin çalışması tüm yetkinliklerin sertifikasyonuna bağlı değildir.
+
+| ID | Güncel MVP gereksinimi | Kabul ölçütü |
+|---|---|---|
+| MVP-01 | Proje, iş, spec ve plan | Kayıtlı Git projesinde kapsam ve kabul kriterleri sürümlü saklanır. |
+| MVP-02 | Canlı görev yürütme | Açık izinlerle Codex planlama, geliştirme, review; iş için ayrılmış worktree, salt okunur planning/review, sınırlı çalışma süresi. |
+| MVP-03 | Ayrı yerel review | CodeBears'ın gözlediği farklı çalıştırma ve bildirilen oturumlar, geçerli yapılandırılmış review ve aynı güncel artifact; gerçek test çıkış kodu ve logu. |
+| MVP-04 | İki turlu düzeltme | İlk başarısız review sonrası en fazla bir düzeltme ve ikinci review; beş farklı doğrulanmış High/Critical bulguda uyarı. Başarısız/UNKNOWN sonucu kabul edilmez. |
+| MVP-05 | İnsan kabulü | Güncel başarılı test ve review kanıtına bağlı açık kullanıcı kararı. Kabul merge/push/deploy yetkisi vermez. |
+| MVP-06 | Gözlemlenebilirlik ve öğrenme | Mevcut usage/dashboard ve Vault; gerçek kaynakta bulunan token/cache, süre ve görev sonucu, bilinmeyen alanlar UNKNOWN; kullanıcı onaylı dersler. |
+| MVP-07 | Dağıtım | Temiz yerel profilde özel npm paketi kurulumu. Public yayın sonraki aşamadır. |
+
+Yerel MVP güven modeli, tek yerel operatör ve kurulu platformun sandbox kontrollerine dayanır. Ayrı hesap/principal broker, yürütülebilir imza zorunluluğu ve otomatik genel kesinti kurtarma MVP kapısı olmaktan çıkarılmıştır. Kurumsal kimlik doğrulaması sonraki olgunluk aşamasıdır. Artifact güncelliği, açık izinler, başarısız/belirsiz çalışmada durma ve insan kararı korunur. OpenCode canlı ve karma route pilotu MVP sonrası ilk platform kilometre taşıdır; platform bağımsız adapter tasarımı sürer. Kullanıcı izni olmadan ücretli fallback yapılmaz.
+
+### 31.1. İşlerin PRD, teknik tasarım ve story yaşam döngüsü — onaylı MVP kapsamı
+
+Kullanıcı 2026-12-31 tarihinde hafif SDD kapsamını MVP için onayladı: proje/özellik düzeyinde iş hedefi, iş kuralları ve gereksinimleri içeren kısa PRD; teknik tasarım ve uygulama/test planı; küçük, doğrulanabilir dikey story'ler. Mevcut spec ve plan modeli bu girdileri taşır. Bir bug fix mevcut PRD'ye referans verebilir; her görev için yeni PRD, sprint veya ayrı belge zorunluluğu bulunmaz. Kullanıcı tarafından onaylanmış iş kuralları ve teknik seçimler story kabul kriterlerine izlenebilmelidir. Agile/Scrum yönetim otomasyonu (sprint planı, backlog önceliklendirme, capacity, velocity, raporlama) MVP sonrası iş paketidir.
+
+| Çıktı | İçerik | Kullanımı |
+|---|---|---|
+| Proje/özellik PRD | Amaç ve kullanıcı değeri, kapsam, iş kuralları, ölçülebilir gereksinimler, ilgili kalite kısıtları | Planner ve kullanıcı tarafından gözden geçirilir; Developer ve Reviewer ilgili kurallara referans alır. |
+| Teknik tasarım / spec | PRD referansları, veri/API/arayüz etkileri, kararlar ve test gereksinimleri | Planner, gerektiği kadar detaylandırır; mevcut plan ve spec akışı kullanılır. |
+| Story | Kullanıcı değeri, küçük kapsam, kabul kriterleri, referans alınan iş/teknik kurallar ve bağımlılıklar | Mevcut Job bir yürütülebilir story olabilir. Developer ve Reviewer aynı kriterlerle çalışır. |
+
+Örneğin bir şifre sıfırlama özelliğinin PRD'si bağlantının tek kullanımlık olması ve belirli sürede geçersizleşmesi gibi iş kuralları tarif eder. Teknik tasarım API, token saklama ve test yaklaşımını belirler. İlk dikey story kullanıcının sıfırlama istemesi, bağlantıyı kullanarak yeni şifre belirlemesi ve gerekli doğrulamaları içerir. Bu story'nin kabul kriterleri hem PRD'ye hem teknik testlere bağlanır. PRD değişiklikleri gerektiğinde ilgili açık story'lerin spec'i yeniden değerlendirilir. Sprint takviminin veya Scrum ritüellerinin simülasyonu bu akışın ön koşulu değildir.
+
+MVP-08 kabulü: Kullanıcı isteğinden PRD, teknik tasarım ve story hazırlama paketleri alınabilir; kullanıcı gözden geçirdikten sonra kayıtlar sürümlü kaydedilir. Story'ler gereksinim kimliklerine bağlanarak mevcut Job/Spec akışında oluşturulur. Güncel bağlar planner/developer/reviewer'a taşınır; PRD veya tasarım değişikliğinde eski story yeni yürütme ve kabul için kullanılamaz. Bu akış host skill tarafından yürütülebilir, ayrıca model veya belge servisi gerektirmez.
+
+Yerel MVP'nin ilk kabulü 2026-12-31 tarihinde [gerçek pilot ve kurulum raporuyla](../../stages/12-mvp-implementation/MVP-ACCEPTANCE.md) kaydedildi. Kullanıcının seçtiği ayrı uygulama repository'sinde sonraki rollout henüz yapılmadı; yalnız izin verilen bir gerçek Codex pilotu çalıştırıldı.

@@ -4,13 +4,13 @@ import {lstatSync,readFileSync,realpathSync} from 'node:fs';
 import {dirname,isAbsolute,join,relative,sep} from 'node:path';
 
 /** Hash a bounded, non-symlink working tree including index and untracked content. */
-export function snapshotWorktree(workspace:string,expectedCommit:string,requireClean:boolean) {
+export function snapshotWorktree(workspace:string,expectedCommit:string,requireClean:boolean,allowIgnored=false) {
  const root=realpathSync(workspace),opts={encoding:'utf8' as const,stdio:['ignore','pipe','pipe'] as ['ignore','pipe','pipe'],timeout:15000,windowsHide:true,maxBuffer:8*1024*1024};
  const git=(...args:string[])=>execFileSync('git',['-C',root,'-c','core.fsmonitor=false',...args],opts);
  const commit=git('rev-parse','--verify','HEAD^{commit}').trim();if(commit!==expectedCommit)throw new Error('Worktree commit değişti');
  const status=git('status','--porcelain=v1','-z','--untracked-files=all');if(requireClean&&status)throw new Error('Worktree temiz değil');
  // Ignored data cannot be reliably included in a bounded review artifact.
- if(git('ls-files','--others','--ignored','--exclude-standard','-z'))throw new Error('İhmal edilmiş dosyalar var; worktree kapsamı belirsiz');
+ if(!allowIgnored&&git('ls-files','--others','--ignored','--exclude-standard','-z'))throw new Error('İhmal edilmiş dosyalar var; worktree kapsamı belirsiz');
  const index=git('ls-files','--stage','-z'),names=[...new Set(git('ls-files','--cached','--others','--exclude-standard','-z').split('\0').filter(Boolean))].sort();
  if(names.length>10000)throw new Error('Worktree dosya limiti aşıldı');
  const h=createHash('sha256'),feed=(s:string|Buffer)=>{const b=typeof s==='string'?Buffer.from(s):s;h.update(String(b.length)+':');h.update(b);};feed('CODEBEARS_WORKTREE_V1');feed(commit);feed(index);feed(status);

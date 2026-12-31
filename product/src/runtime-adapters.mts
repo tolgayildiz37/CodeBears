@@ -28,6 +28,9 @@ export function extractRuntimeDiagnostics(runtime:'codex'|'opencode',stdout:stri
 
 export function parseRuntimeOutput(runtime:'codex'|'opencode',stdout:string) {
  try {
+  if(typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)return false;
+  // Conflicting session identities cannot establish a single completed run.
+  if(extractRuntimeDiagnostics(runtime,stdout).failureCode==='SESSION_MISMATCH')return false;
   const lines=stdout.split(/\r?\n/).filter(line=>line.trim());
   if(!lines.length||lines.length>10000)return false;
   const events=lines.map(line=>JSON.parse(line) as unknown);
@@ -71,7 +74,17 @@ export function extractRuntimeUsage(runtime:'codex'|'opencode',stdout:string) {
 export function inspectRuntimeOutput(runtime:string,stdout:string) {
  if(!['codex','opencode'].includes(runtime)||typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)throw new Error('Geçerli runtime ve en fazla 1 MiB JSONL gerekli');
  const kind=runtime as 'codex'|'opencode';
- return {runtime:kind,source:'USER_SUPPLIED',terminalSuccess:parseRuntimeOutput(kind,stdout),...extractRuntimeDiagnostics(kind,stdout),usage:extractRuntimeUsage(kind,stdout)??'UNKNOWN',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
+ // A completed model turn may still contain failed tool calls. These counts are
+ // diagnostic only: the model may have recovered, and task success is unknown.
+ let failedToolCalls:number|null=null;
+ if(kind==='codex')try {
+  const lines=stdout.split(/\r?\n/).filter(x=>x.trim());
+  if(lines.length&&lines.length<=10000){
+   const events=lines.map(x=>JSON.parse(x) as {type?:unknown;item?:{type?:unknown;status?:unknown;exit_code?:unknown}});
+   failedToolCalls=events.filter(e=>e.type==='item.completed'&&((e.item?.type==='command_execution'&&typeof e.item.exit_code==='number'&&e.item.exit_code!==0)||(e.item?.type==='mcp_tool_call'&&e.item.status==='failed'))).length;
+  }
+ }catch{/* malformed output remains unknown */}
+ return {runtime:kind,source:'USER_SUPPLIED',terminalSuccess:parseRuntimeOutput(kind,stdout),failedToolCalls,...extractRuntimeDiagnostics(kind,stdout),usage:extractRuntimeUsage(kind,stdout)??'UNKNOWN',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
 }
 
 /** Docker runner never exposes network, credentials, host root, or Docker socket to the agent. */

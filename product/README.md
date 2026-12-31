@@ -1,5 +1,32 @@
 # CodeBears — 12.1 başlangıç dilimi
 
+### Güncel yerel MVP akışı
+
+İlk yapılandırma için bir profil seçin (`--scope workspace --path <profil>` veya `--scope user`), `init` ile başlatın ve Git projesini `add-project` ile kaydedin. İlk canlı Codex yürütümü için `set-route planning codex`, `set-route implementation codex`, `set-route review codex` komutlarını seçili profilde bir kez çalıştırın. Var olan OpenCode veya manuel route'lar kendiliğinden değiştirilmez.
+
+#### PRD, teknik tasarım ve dikey story
+
+Mevcut CodeBears host skill'i veya bir AI sohbeti `feature-packet` çıktısına göre belgeleri hazırlar; iş kuralları ve teknik seçimler kullanıcı tarafından gözden geçirildikten sonra açık kayıt komutuyla sürümlenir.
+
+```powershell
+codebears --home ./workspace feature-packet <project-id> favorites prd "Kullanıcı favori ürünlerini yönetebilsin"
+codebears --home ./workspace prd-save <project-id> favorites 0 prd.json
+codebears --home ./workspace feature-packet <project-id> favorites design
+codebears --home ./workspace design-save <project-id> favorites 1 design.json
+codebears --home ./workspace feature-packet <project-id> favorites stories
+codebears --home ./workspace stories-create <project-id> favorites 2 stories.json
+```
+
+PRD formatı `title`, `goal`, `businessRules` ve `requirements` (son ikisi benzersiz `id` ve `text` nesneleri) içerir. Teknik tasarım `summary`, `implementationNotes`, `testStrategy` alanlarını içerir. Story dosyası `id`, `title`, `userValue`, `scope`, `requirementIds` ve `acceptanceCriteria` içeren bir dizidir. `feature-packet` her aşama için örnek çıktı biçimini verir. `feature-show` ve `features` kayıtları, `story <iş-id>` işin dayandığı PRD ve teknik tasarımı gösterir. PRD/tasarım değiştiğinde eski story geçmişte okunabilir; yeni yürütme/kabul için yeni güncel story oluşturulur. Bağımsız eski iş kayıtları çalışmaya devam eder.
+
+#### Bir story'yi yürütme
+
+`prepare-worktree <iş-id>` ardından güvenilir yerel repository için açık `checkout-local <iş-id>` komutu kullanılabilir. Yerel Git checkout sandbox değildir; mevcut Docker checkout komutu ayrıca kullanılabilir. Geliştirme için `run-job <iş-id> <revision> <ayar.json>` ayarlı Codex route'larını ve Planner/Developer/Reviewer prompt'larını kullanır. Ayar dosyasında `executable`, `allowNetwork:true`, `allowPaid:true`, `allowWrite:true`, `allowLocalTests:true`, `maxOperations:5`, `timeoutSeconds:180` ve mutlak executable ile `testCommand` dizisi bulunmalıdır. Gerçek ücret/ağ/yazma/test izni verilmeden bu ayarlar kullanılmaz. Kullanıcı onayladıktan sonra `job-accept` veya `job-reject` ve dönen güncel revision kullanılır. İş `NEEDS_ATTENTION` durumunda durursa worktree ve süreç durumu kullanıcı denetiminde incelenir; otomatik tekrar, merge veya push yapılmaz.
+
+Onaylı kapsam için [PRD bölüm 31](../docs/product/PRD.md) ve [roadmap](../docs/product/CODEBEARS-IMPLEMENTATION-ROADMAP.md) geçerlidir. `codex-live-pipeline <iş-id> <revision> <ayar.json>` yapılandırılmış review sonucunu doğrudan kaydeder. İsteğe bağlı `allowLocalTests: true` ve `testCommand: ["C:/Program Files/nodejs/node.exe", "--test"]` alanları, kullanıcı tarafından seçilen gerçek test komutunu worktree'de yerel işletim sistemi hesabıyla, shell kullanmadan çalıştırır. Test komutu ve proje kodu yerel operatör tarafından güvenilir seçilmelidir; bu çalışma Codex sandbox'ı içinde değildir. Test çıkış kodu ve çıktı güncel artifact ile kaydedilir. Test veya artifact belirsizse akış durur; test komutu verilmezse yalnız review sonucu kaydedilir.
+
+İlk review başarısızlığında `maxOperations: 5` ve `prompts.fix` ile bir düzeltme ve ikinci review çalıştırılabilir. Her development/fix sonrası test tekrar çalışır. Başarılı test ile güncel ayrı oturum review'ı birlikte bulunduğunda iş `AWAITING_HUMAN` olur. `job-accept <iş-id> <yeni-revision>` yerel operatörün açık kabul komutudur; değişmiş artifact, başarısız test/review veya eski revision reddedilir. Kurumsal principal doğrulaması iddia edilmez. Bu komut merge, push veya deploy yapmaz.
+
 Yerel, private npm paket adayı. Node.js 24+ ve Git gerektirir. TypeScript kaynakları `npm run build` ile derlenir ve `node:sqlite` kullanır. Proje kaydı, DRAFT işi ve spec, revision kontrollü değişiklikler, manuel aşama devri, yönlendirme, bağlı worktree checkout, kullanım verisi kaydı ve yerel dashboard sunar. Yönlendirme gerçek agent yetkisi veya çalıştırma sağlamaz. Gerçek bağımsız review, ajan yürütümü, gerçek policy enforcement ve sürekli OpenTelemetry henüz tamamlanmadı.
 
 ```powershell
@@ -37,6 +64,18 @@ CodeBears yazma işlemleri `config.lock` ile birbirini dışlar. İşlem beklenm
 İsteğe bağlı usage import biçimi: `{ "id":"benzersiz-olay", "jobId":"iş-id", "provider":"openai", "usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}} }`. Kullanıcıdan gelen veri doğrulanmış fatura veya sağlayıcı kanıtı değildir. CLI `import-usage dosya.json` ile okur; kayıt kimliği tekrar kullanılamaz.
 
 ### 12.5 kullanım kaydı ve OpenTelemetry
+
+`adapter-import-usage <iş-id> <planning|implementation|review> <codex|opencode> <çıktı.jsonl>` kullanıcı tarafından sağlanan terminal süreç çıktısındaki usage alanlarını yerel deftere ve yerel OTel tanısına aktarır. Tek platform oturumu, geçerli terminal olay ve bilinen kullanım alanı gerekir. Aynı dosya içeriğinin SHA-256 kimliği tekrar kaydı engeller; içerik değişirse aynı çağrının yeniden sayılmadığı garanti edilmez. Kaynak `USER_IMPORTED`, model ve sağlayıcı `UNKNOWN` olarak tutulur; dosya işlem kökenini, faturayı, inceleme kimliğini veya kabulü kanıtlamaz. Prompt ve süreç çıktısı usage kaydına yazılmaz. Bu komut model çalıştırmaz.
+
+### Deneysel canlı Codex pilotu
+
+Windows'ta `codex-live-pipeline <iş-id> <revision> <ayar.json>`, kayıtlı ve checkout edilmiş worktree üzerinde Codex'i MXC ile planning, implementation ve review için sırasıyla başlatır. JSON alanları: `executable` (yerel Codex exe'nin mutlak yolu), `allowNetwork:true`, `allowPaid:true`, `allowWrite:true`, `maxOperations:3`, `timeoutSeconds` (10–180) ve `prompts` içinde `planning`, `implementation`, `review`. Bu açık çağrı ağ erişimine ve ücret oluşmasına izin verir; harcama tutarı sınırlanmaz veya doğrulanmaz. İlk çağrıda temiz worktree gerekir. Implementation yazabilir; diğer iki aşama salt okunur sandbox ister. Plan sonraki aşamaya güvenilmeyen veri olarak aktarılır. Süreç belirsizse iş defteri sonraki çağrıları engeller; otomatik tekrar veya belirsizlik kurtarması yoktur.
+
+`codex-live-run <iş-id> <revision> <ayar.json>` tek aşamayı çalıştırır; aynı yetki alanları yanında `stage` ve `prompt` ister. `codex-live-compare` farklı yerel işlemleri, platformun bildirdiği farklı oturumları ve güncel worktree snapshot'ını karşılaştırır. `codex-live-review <iş-id> <revision> <çıktı.jsonl>` review sürecinin aynen kaydedilen hash'i ile eşleşen yapılandırılmış son yanıtı (`{"result":"PASS","findings":[]}`) kaydeder; bulguların her biri `severity` ve `summary` içerir. Kimlik otoritesi yapılandırılmadığından kapı BLOCKED kalır. Sağlanan exe'nin kökeni veya süreç çıktısının kimliği doğrulanmaz; farklı oturumlar bağımsız yetkili principal kanıtı değildir. İş durumu ACCEPTED yapılmaz. `COMPLETED_UNVERIFIED` yalnız terminal süreç çıktısıdır; görev veya test başarısı demek değildir.
+
+Windows'ta `codex-live-executable-audit <mutlak-exe-yolu>` dosyanın Authenticode durumunu, imzalayan sertifika parmak izini ve SHA-256 değerini gözlemler. İsteğe bağlı olarak canlı çağrı JSON'una birlikte `expectedExecutableSha256` ve `expectedSignerThumbprint` verilirse süreç öncesinde ve sonrasında geçerli imza ve aynı değerler aranır, gözlem deftere yazılır. Bu değerler güvenilir bir kaynaktan ayrıca seçilmelidir; yalnız mevcut dosyadan okumak yayıncının yetkilendirildiğini kanıtlamaz. İki dosya gözlemi, aradaki zamanda çalışan süreç görüntüsünün kimliğini, oturum kökenini veya bağımsız agent principal'ını doğrulamaz; imza kontrolü olmayan önceki davranış varsayılan olarak korunur.
+
+`codex-live-reconcile <işlem-id>` yalnız planning/review için ebeveynin başarılı terminal sonucu gözlemleyip yerel makbuzu yazdığı fakat işlem kaydını henüz tamamlamadığı dar kesinti aralığını uzlaştırır. Makbuz, iş revision'ı ve güncel worktree digest'i eşleşmelidir. Tam çıktı saklanmadığından bu komut çıktıyı geri getirmez. Yerel veritabanı güvenilir kabul edilir; bu kayıt aynı kullanıcı veya veritabanını değiştirebilen bir saldırgana karşı korumalı kanıt değildir. Makbuzsuz eski işlemler, yazmalı implementation, süreç ağacı sonlanması kanıtlanamayan timeout ve değişmiş artifact UNKNOWN kalır; otomatik tekrar yoktur. Bu deneysel yol güvenilir kimlik broker'ı, tam kesinti kurtarma, insan kararı veya MVP kabulünün yerini almaz.
 
 `usage-record <dosya.json>` yeni ayrıntılı yerel deftere kullanıcı verisi veya fixture yazar. Örnek: `{"id":"event-1","jobId":"iş-id","granularity":"per_model_call","sessionId":"session-1","turnId":"turn-1","requestId":"request-1","provider":"openai","model":"model-name","stage":"review","source":"FIXTURE","usage":{"input_tokens":1000,"output_tokens":100,"input_tokens_details":{"cached_tokens":400}}}`. `source` yalnız `USER_IMPORTED` veya `FIXTURE` olabilir. Ölçekler `job_total`, `session_total`, `turn_total`, `per_model_call`, `unknown`; oturum/tur/çağrı kimlikleri ilgili ölçekte gereklidir. Aynı kimlikte aynı veri tekrarı kaydedilmez; düzeltme için `expectedRevision` gerekir ve geçmiş korunur.
 

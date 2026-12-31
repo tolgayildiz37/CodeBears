@@ -33,5 +33,5 @@ export function initializeProfile(home:string,scope:ProfileScope) {
     catch(e) {if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e;requireProfile(home,scope);}
   }
   initializeConfig(home);
-  return {scope,home:resolve(home),status:existing?'EXISTING':'INITIALIZED',agent_execution:'DISABLED',review:'NOT_IMPLEMENTED'} as const;
+  return {scope,home:resolve(home),status:existing?'EXISTING':'INITIALIZED',agent_execution:'DISABLED',review:'LOCAL_SESSION_REVIEW_AVAILABLE'} as const;
 }

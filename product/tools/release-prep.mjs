@@ -21,13 +21,14 @@ const sbom=JSON.parse(run('sbom','--offline','--package-lock-only','--sbom-forma
 const lock=JSON.parse(readFileSync(join(product,'package-lock.json'),'utf8'));
 const manifest=JSON.parse(readFileSync(join(product,'package.json'),'utf8'));
 if(manifest.private!==true) throw new Error('Release preparation requires private package');
-if(packed.files.some(x=>!/^(?:package\.json|README\.md|dist\/|dashboard\/|skills\/)/.test(x.path))) throw new Error('Unexpected file in package');
+const bundledPaths=Object.entries(lock.packages).filter(([path,p])=>path.startsWith('node_modules/')&&p.inBundle===true).map(([path])=>path+'/');
+if(packed.files.some(x=>!/^(?:package\.json|README\.md|dist\/|dashboard\/|skills\/)/.test(x.path)&&!bundledPaths.some(prefix=>x.path.startsWith(prefix)))) throw new Error('Unexpected file in package');
 const licenses=Object.entries(lock.packages).filter(([path])=>path).map(([path,p])=>({path,version:p.version??null,license:p.license??'UNKNOWN',integrity:p.integrity??null}));
 const inventory={source:'PACKAGE_LOCK_METADATA',projectLicense:lock.packages['']?.license??'UNDECIDED',dependencies:licenses,licenseCompatibilityVerified:false};
 const files=[{file:packed.filename,sha256:sum(readFileSync(tar))}];
 for(const [name,data] of [['sbom.cyclonedx.json',sbom],['licenses.json',inventory]]) {
  const bytes=Buffer.from(JSON.stringify(data,null,2)+'\n');writeFileSync(join(output,name),bytes,{flag:'wx'});files.push({file:name,sha256:sum(bytes)});
 }
-const report={schemaVersion:1,status:'BLOCKED_FOR_PUBLIC_RELEASE',source:'LOCAL_OFFLINE_SELF_REPORTED',package:{name:packed.name,version:packed.version,private:manifest.private,files:packed.files.map(x=>x.path)},artifacts:files,lockfileSha256:sum(readFileSync(join(product,'package-lock.json'))),provenanceAttested:false,signatureVerified:false,buildFreshnessVerified:false,published:false,blockers:['PROJECT_LICENSE_UNDECIDED','DEPENDENCY_LICENSE_REVIEW_PENDING','SIGNED_PROVENANCE_MISSING','BUILD_FRESHNESS_UNVERIFIED','LIVE_PILOT_AND_AUTHORITY_MISSING','PUBLICATION_REQUIRES_USER_AUTHORIZATION']};
+const report={schemaVersion:1,status:'BLOCKED_FOR_PUBLIC_RELEASE',source:'LOCAL_OFFLINE_SELF_REPORTED',package:{name:packed.name,version:packed.version,private:manifest.private,files:packed.files.map(x=>x.path)},artifacts:files,lockfileSha256:sum(readFileSync(join(product,'package-lock.json'))),provenanceAttested:false,signatureVerified:false,buildFreshnessVerified:false,published:false,blockers:['PROJECT_LICENSE_UNDECIDED','DEPENDENCY_LICENSE_REVIEW_PENDING','SIGNED_PROVENANCE_MISSING','BUILD_FRESHNESS_UNVERIFIED','PUBLIC_RELEASE_AUTHORITY_NOT_VERIFIED','PUBLICATION_REQUIRES_USER_AUTHORIZATION']};
 writeFileSync(join(output,'release-report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(report,null,2));

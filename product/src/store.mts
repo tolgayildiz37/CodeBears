@@ -15,6 +15,8 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS job_plans(job_id TEXT PRIMARY KEY REFERENCES jobs(id), schema_version INTEGER NOT NULL, steps_json TEXT NOT NULL, revision INTEGER NOT NULL, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_readiness(job_id TEXT PRIMARY KEY REFERENCES jobs(id), job_revision INTEGER NOT NULL, spec_hash TEXT NOT NULL, policy TEXT NOT NULL, risk TEXT NOT NULL, limits_json TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS job_artifacts(job_id TEXT NOT NULL REFERENCES jobs(id), revision INTEGER NOT NULL, kind TEXT NOT NULL, content_json TEXT NOT NULL, recorded_at TEXT NOT NULL, PRIMARY KEY(job_id,revision,kind));
+    CREATE TABLE IF NOT EXISTS feature_plan_revisions(project_id TEXT NOT NULL REFERENCES projects(id),feature_id TEXT NOT NULL,revision INTEGER NOT NULL,prd_json TEXT NOT NULL,design_json TEXT,created_at TEXT NOT NULL,PRIMARY KEY(project_id,feature_id,revision));
+    CREATE TABLE IF NOT EXISTS feature_story_jobs(job_id TEXT PRIMARY KEY REFERENCES jobs(id),project_id TEXT NOT NULL,feature_id TEXT NOT NULL,feature_revision INTEGER NOT NULL,story_id TEXT NOT NULL,story_json TEXT NOT NULL,UNIQUE(project_id,feature_id,feature_revision,story_id),FOREIGN KEY(project_id,feature_id,feature_revision) REFERENCES feature_plan_revisions(project_id,feature_id,revision));
     CREATE TABLE IF NOT EXISTS worktrees(id TEXT PRIMARY KEY, job_id TEXT NOT NULL UNIQUE REFERENCES jobs(id), path TEXT NOT NULL UNIQUE, commit_hash TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS worktree_sources(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), branch TEXT, dirty INTEGER NOT NULL, status_hash TEXT NOT NULL, map_hash TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS worktree_operation_receipts(worktree_id TEXT PRIMARY KEY REFERENCES worktrees(id), operation TEXT NOT NULL, outcome TEXT NOT NULL, commit_hash TEXT NOT NULL, completed_at TEXT NOT NULL);
@@ -23,6 +25,12 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS fixture_adapter_runs(id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), runtime TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS offline_adapter_runs(id TEXT PRIMARY KEY,job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,stage TEXT NOT NULL,runtime TEXT NOT NULL,image_id TEXT NOT NULL,state TEXT NOT NULL,session_id TEXT NOT NULL,commit_hash TEXT NOT NULL,output_hash TEXT,usage_json TEXT,created_at TEXT NOT NULL,finished_at TEXT);
     CREATE TABLE IF NOT EXISTS offline_write_grants(job_id TEXT PRIMARY KEY REFERENCES jobs(id),job_revision INTEGER NOT NULL,worktree_id TEXT NOT NULL REFERENCES worktrees(id),base_artifact TEXT NOT NULL,created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS live_codex_runs(id TEXT PRIMARY KEY,job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,stage TEXT NOT NULL,state TEXT NOT NULL,worktree_id TEXT NOT NULL,commit_hash TEXT NOT NULL,artifact_before TEXT NOT NULL,artifact_after TEXT,platform_session TEXT,output_hash TEXT,created_at TEXT NOT NULL,finished_at TEXT);
+    CREATE INDEX IF NOT EXISTS live_codex_job ON live_codex_runs(job_id,job_revision,state);
+    CREATE TABLE IF NOT EXISTS live_codex_receipts(run_id TEXT PRIMARY KEY REFERENCES live_codex_runs(id),job_id TEXT NOT NULL,job_revision INTEGER NOT NULL,stage TEXT NOT NULL,worktree_id TEXT NOT NULL,commit_hash TEXT NOT NULL,artifact_before TEXT NOT NULL,artifact_after TEXT NOT NULL,platform_session TEXT NOT NULL,output_hash TEXT NOT NULL,usage_json TEXT,exit_code INTEGER NOT NULL,observed_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS live_codex_executable_evidence(run_id TEXT PRIMARY KEY REFERENCES live_codex_runs(id),executable_path TEXT NOT NULL,sha256 TEXT NOT NULL,signer_thumbprint TEXT NOT NULL,observed_before TEXT NOT NULL,observed_after TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS live_review_observations(reviewer_run_id TEXT PRIMARY KEY REFERENCES live_codex_runs(id),producer_run_id TEXT NOT NULL REFERENCES live_codex_runs(id),job_id TEXT NOT NULL,job_revision INTEGER NOT NULL,artifact_hash TEXT NOT NULL,output_hash TEXT NOT NULL,result TEXT NOT NULL,findings_json TEXT NOT NULL,recorded_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS live_test_results(job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,producer_run_id TEXT NOT NULL REFERENCES live_codex_runs(id),artifact_hash TEXT NOT NULL,command_json TEXT NOT NULL,exit_code INTEGER NOT NULL,output TEXT NOT NULL,recorded_at TEXT NOT NULL,PRIMARY KEY(job_id,job_revision,producer_run_id));
     CREATE INDEX IF NOT EXISTS offline_adapter_job ON offline_adapter_runs(job_id,job_revision,state);
     CREATE TABLE IF NOT EXISTS fixture_reviews(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, artifact_hash TEXT NOT NULL, findings_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
     CREATE TABLE IF NOT EXISTS fixture_review_flow(job_id TEXT NOT NULL REFERENCES jobs(id), round INTEGER NOT NULL, job_revision INTEGER NOT NULL, artifact_hash TEXT NOT NULL, policy_hash TEXT NOT NULL, producer TEXT NOT NULL, reviewer TEXT NOT NULL, review_state TEXT NOT NULL, review_evidence TEXT, human_decision TEXT, human_ref TEXT, created_at TEXT NOT NULL, PRIMARY KEY(job_id,round));
@@ -79,15 +87,24 @@ export function registerProject(db: DatabaseSync, path: string, name?: string) {
   return db.prepare('SELECT * FROM projects WHERE id=?').get(id);
 }
 export function createJob(db: DatabaseSync, projectId: string, title: string) {
-  if (!title?.trim()) throw new Error('İş adı gerekli');
-  const id=randomUUID(), now=new Date().toISOString();
   db.exec('BEGIN IMMEDIATE');
   try {
-    db.prepare('INSERT INTO jobs VALUES (?, ?, ?, ?, ?, ?)').run(id,projectId,title.trim(),'DRAFT',0,now);
-    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,0,'CREATED',now);
-    db.exec('COMMIT');
+    const job=insertDraftJob(db,projectId,title);
+    db.exec('COMMIT');return job;
   } catch (e) { db.exec('ROLLBACK'); throw e; }
-  return getJob(db,id);
+}
+/** Insert within the caller's transaction, optionally with the initial story spec. */
+export function insertDraftJob(db:DatabaseSync,projectId:string,title:string,spec?:JobSpec){
+  if(!title?.trim())throw new Error('İş adı gerekli');
+  const id=randomUUID(),now=new Date().toISOString();
+  db.prepare('INSERT INTO jobs VALUES (?, ?, ?, ?, ?, ?)').run(id,projectId,title.trim(),'DRAFT',spec?1:0,now);
+  db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,0,'CREATED',now);
+  if(spec){
+    db.prepare('INSERT INTO job_specs VALUES (?,?,?,?,?)').run(id,1,spec.scope,JSON.stringify(spec.acceptanceCriteria),now);
+    db.prepare('INSERT INTO job_artifacts VALUES(?,?,?,?,?)').run(id,1,'SPEC',JSON.stringify(spec),now);
+    db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,1,'SPEC_UPDATED',now);
+  }
+  return getJob(db,id)!;
 }
 export function getJob(db: DatabaseSync,id: string) { return db.prepare('SELECT * FROM jobs WHERE id=?').get(id) ?? null; }
 export function getProjects(db: DatabaseSync) { return db.prepare('SELECT * FROM projects ORDER BY registered_at').all(); }
@@ -99,6 +116,7 @@ export function setDraftSpec(db: DatabaseSync, id: string, expectedRevision: num
   if (!spec || typeof spec.scope!=='string' || !spec.scope.trim() || !Array.isArray(spec.acceptanceCriteria) || !spec.acceptanceCriteria.length || spec.acceptanceCriteria.some(x=>typeof x!=='string'||!x.trim())) throw new Error('Kapsam ve en az bir kabul kriteri gerekli');
   db.exec('BEGIN IMMEDIATE');
   try {
+    if(db.prepare('SELECT 1 FROM feature_story_jobs WHERE job_id=?').get(id))throw new Error('Story kapsamı ve kabul kriterleri özellik planından gelir; yeni story oluşturun.');
     const priorSpec=getDraftSpec(db,id), priorPlan=getDraftPlan(db,id);
     const result=db.prepare("UPDATE jobs SET state='DRAFT',revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY') AND revision=?").run(id,expectedRevision);
     if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
@@ -146,7 +164,7 @@ export function cancelDraft(db: DatabaseSync,id: string,expectedRevision: number
   if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new Error('Geçerli revision gerekli');
   db.exec('BEGIN IMMEDIATE');
   try {
-    const result=db.prepare("UPDATE jobs SET state='CANCELLED', revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY','RUNNING','REVIEW_READY','REVIEWING','AWAITING_HUMAN','BLOCKED','OUTCOME_UNKNOWN') AND revision=?").run(id,expectedRevision);
+    const result=db.prepare("UPDATE jobs SET state='CANCELLED', revision=revision+1 WHERE id=? AND state IN ('DRAFT','READY','RUNNING','REVIEW_READY','REVIEWING','AWAITING_HUMAN','NEEDS_ATTENTION','BLOCKED','OUTCOME_UNKNOWN') AND revision=?").run(id,expectedRevision);
     if (result.changes !== 1) throw new Error('İş bulunamadı, durum uygun değil veya revision eski');
     db.prepare('INSERT INTO events(job_id,revision,event,at) VALUES (?,?,?,?)').run(id,expectedRevision+1,'CANCELLED',new Date().toISOString());
     db.exec('COMMIT'); return getJob(db,id);

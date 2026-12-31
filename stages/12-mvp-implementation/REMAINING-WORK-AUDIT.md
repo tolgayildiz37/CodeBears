@@ -1,5 +1,9 @@
 # 12.1–12.8: uygulama ve kalan iş envanteri
 
+2026-12-31 güncellemesi: [Yerel MVP kabul raporu](MVP-ACCEPTANCE.md) gerçek sentetik pilotun kullanıcı onayıyla ACCEPTED durumu, PRD/teknik tasarım/story uygulaması, 99 ürün testi, gerçek usage/dashboard, Vault adayı ve temiz özel paket kurulumunu kaydeder. Eski tablo tarihsel olup güncel MVP durumu için yeni roadmap esas alınır. Başka kullanıcı repository'sindeki rollout ve OpenCode karma route bu pilot kapsamında çalıştırılmamıştır.
+
+**Güncel kapsam notu (2026-12-31):** Bu tablo önceki hedeflerin tarihsel envanteridir. Onaylı sadeleştirme sonrası [PRD](../../docs/product/PRD.md) bölüm 31 ve [güncel roadmap](../../docs/product/CODEBEARS-IMPLEMENTATION-ROADMAP.md) geçerlidir. Yerel test + ayrı oturum review + açık operatör kabulü canlı Codex pipeline ve `job-accept` yoluna eklendi; iki tur fixture testinde doğrulandı. Yeni canlı pilot, route/config entegrasyonu, gerçek kullanım/Vault ve temiz özel paket kabulü açık. Kurumsal principal otoritesi ve public yayın ilk MVP'ye bağlı değildir.
+
 Bu liste onaylı roadmap'in yerine geçmez. “Yerel” çalışan kaynak, “fixture” sentetik test, “canlı” gerçek platform ile yapılan işlem anlamındadır. Kullanıcı ücretsiz/ağsız çalışma istemiştir; ücretli çağrı öncesi ayrıca sorulacaktır.
 
 | Adım | Bugün çalışan | Hâlâ yapılacak uygulama ve doğrulama |

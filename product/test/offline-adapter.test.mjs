@@ -11,7 +11,8 @@ import {setRoute} from '../dist/config.mjs';
 import {runOfflineAdapter,offlineRunStatus,importOfflineUsage,compareOfflineSessions,recordOfflineReview,reconcileOfflineAdapter,authorizeOfflineWrite} from '../dist/offline-adapter.mjs';
 import {summarizeUsageObservations} from '../dist/usage-observations.mjs';
 import {usageTelemetryHistory} from '../dist/telemetry.mjs';
-import {extractRuntimeUsage,extractRuntimeDiagnostics} from '../dist/runtime-adapters.mjs';
+import {extractRuntimeUsage,extractRuntimeDiagnostics,parseRuntimeOutput,inspectRuntimeOutput} from '../dist/runtime-adapters.mjs';
+import {importRuntimeUsage} from '../dist/import-runtime-usage.mjs';
 import {buildDashboardReport,parseDashboardFilters} from '../dist/dashboard-report.mjs';
 import {getLesson} from '../dist/vault.mjs';
 import {runOfflinePipeline} from '../dist/offline-pipeline.mjs';
@@ -128,6 +129,32 @@ test('session diagnostics reject inconsistent IDs and bound retry delays',()=>{
  assert.deepEqual(extractRuntimeDiagnostics('opencode',conflicting),{platformSession:null,failureCode:'SESSION_MISMATCH',retryAfterMs:null});
  assert.equal(extractRuntimeDiagnostics('codex',JSON.stringify({type:'thread.started',thread_id:'thread-1'})).platformSession,'thread-1');
  assert.equal(extractRuntimeDiagnostics('opencode','not-json').failureCode,null);
+});
+test('terminal events from conflicting platform sessions cannot be accepted or counted',()=>{
+ const codexOutput=[{type:'thread.started',thread_id:'thread-one'},{type:'thread.started',thread_id:'thread-two'},{type:'turn.completed',usage:{input_tokens:10,output_tokens:2}}].map(JSON.stringify).join('\n');
+ const opencodeOutput=[{type:'step_start',sessionID:'session-one'},{type:'step_finish',sessionID:'session-two',part:{reason:'stop',tokens:{input:10,output:2}}}].map(JSON.stringify).join('\n');
+ for(const [runtime,output] of [['codex',codexOutput],['opencode',opencodeOutput]]){
+  assert.equal(parseRuntimeOutput(runtime,output),false);
+  assert.equal(extractRuntimeUsage(runtime,output),null);
+ }
+});
+test('completed Codex turns report failed tools without claiming task failure',()=>{
+ const output=[{type:'thread.started',thread_id:'thread-one'},{type:'item.completed',item:{type:'command_execution',exit_code:1}},{type:'item.completed',item:{type:'mcp_tool_call',status:'failed'}},{type:'item.completed',item:{type:'command_execution',exit_code:0}},{type:'turn.completed',usage:{input_tokens:10,output_tokens:2}}].map(JSON.stringify).join('\n');
+ const result=inspectRuntimeOutput('codex',output);
+ assert.equal(result.terminalSuccess,true);assert.equal(result.failedToolCalls,2);assert.equal(result.acceptanceGranted,false);
+ assert.equal(inspectRuntimeOutput('codex','invalid').failedToolCalls,null);
+ assert.equal(inspectRuntimeOutput('opencode',opencode).failedToolCalls,null);
+});
+test('user-provided runtime usage requires a terminal session and imports idempotently',async()=>{
+ const {db,job}=setup();try{
+  const output=[{type:'thread.started',thread_id:'thread-one'},{type:'turn.completed',usage:{input_tokens:10,output_tokens:2,cached_input_tokens:3}}].map(JSON.stringify).join('\n');
+  const first=await importRuntimeUsage(db,job.id,'planning','codex',output);
+  assert.equal(first.status,'RECORDED');assert.equal(first.source,'USER_IMPORTED');assert.equal(first.modelCallVerified,false);
+  assert.equal((await importRuntimeUsage(db,job.id,'planning','codex',output)).status,'DUPLICATE');
+  await assert.rejects(()=>importRuntimeUsage(db,job.id,'review','codex',output));
+  await assert.rejects(()=>importRuntimeUsage(db,job.id,'planning','codex',JSON.stringify({type:'turn.completed',usage:{input_tokens:10}})));
+  assert.equal(summarizeUsageObservations(db,job.id).input.value,10);
+ }finally{db.close();}
 });
 test('OpenCode step usage handles cache, reasoning, missing fields and duplicate event IDs',()=>{
  const step=(id,reason,tokens)=>JSON.stringify({type:'step_finish',part:{id,reason,tokens}});
