@@ -1,5 +1,31 @@
 # CodeBears — 12.1 başlangıç dilimi
 
+## Uzman skill'leri ve çoklu platform akışı (0.2.0-private)
+
+`codebears install-host-skills` tüm paketlenmiş CodeBears skill'lerini kullanıcı seviyesinde kurar; farklı yerel skill'leri üzerine yazmadan bildirir. PowerShell 5.1'de `codebears.cmd` kullanılabilir.
+
+| Skill | İş |
+|---|---|
+| `codebears-init`, `codebears-status` | Profil/proje seçimi ve durum |
+| `codebears-prd` | PRD ve iş kuralları |
+| `codebears-ui-design` | UI/UX, mevcut tasarım sistemi, yerel prototip veya yetkili Figma/Stitch bağlantısı |
+| `codebears-arch-design` | Teknik tasarım ve test yaklaşımı |
+| `codebears-refine`, `codebears-stories`, `codebears-plan` | Refinement, dikey story ve uygulama planı |
+| `codebears-run`, `codebears-handoff` | Canlı yürütme veya manuel platform devri |
+| `codebears-review`, `codebears-accept`, `codebears-report` | Review, insan kararı ve raporlama |
+
+Harici tasarım servisleri host'un sağladığı yetkili bağlantılarla kullanılır. Bağlantı yoksa UI skill'i yerel prototip üretebilir; kabul edilen tasarım yolu veya bağlantısı teknik tasarım ve story kriterlerine eklenir.
+
+### Manuel karma platform işi
+
+Seçili profile `set-route planning codex`, `set-route implementation opencode` ve `set-route review codex` uygulayın. Aynı Job için önce geçerli planı ve `manual-record <job> <revision> planning codex <summary-file>` kaydını oluşturun. Worktree hazırlayıp checkout yaptıktan sonra `manual-packet <job> implementation` içeriğiyle OpenCode'u manuel açın. Gerçek uygulama özetini `manual-record ... implementation opencode ...` ile kaydedin. `manual-packet ... review` güncel artifact hash'ini de döndürür. Ayrı reviewer oturumunda inceleyip `manual-record ... review codex ...` ve `manual-review-record <job> <revision> <review.json>` ile gerçek raporu kaydedin. Rapor `producer: "opencode:<session>"`, `reviewer: "codex:<session>"` gibi bildirilen oturum referanslarını, artifact hash'i, tur ve sonucu içermelidir.
+
+`manual-complete <job> <revision> <test.json>` için `{"allowLocalTests":true,"testCommand":["C:/Program Files/nodejs/node.exe","--test"],"timeoutSeconds":180}` örneğinde olduğu gibi açık yerel test izni ve güvenilir gerçek komut gerekir. Güncel PASS review ve başarılı gerçek test varsa AWAITING_HUMAN oluşur. Kullanıcı onayından sonra `job-accept` çağrılır. Manuel review kaynağı USER_REPORTED olarak kalır; artifact ve test doğrudan gözlenir.
+
+### Otomatik karma platform işi
+
+`run-job` seçili aşama route'larını ortak canlı pipeline üzerinden yürütür. Codex için mevcut `executable` alanı korunur; herhangi bir OpenCode route'u için `openCodeExecutable` (mutlak binary yolu) ve `openCodeModel` (açık `provider/model` ID) eklenir. Örneğin `opencode/nemotron-3.5-lightning-free` mevcut katalogda listelenen ücretsiz bir model kimliğidir; erişim ve ücret koşulları her görevden önce doğrulanmalıdır. OpenCode 2.x `run --standalone --format json --model` yolu kullanılır, tool izinleri daraltılır ve shell kapalıdır; testleri CodeBears çalıştırır. OpenCode izinleri işletim sistemi sandbox'ı değildir. Açık ağ, ücret, worktree yazma ve lokal test onayları gereklidir. Başarısız/kota/UNKNOWN durumunda akış durur; başka modele veya sağlayıcıya otomatik geçiş yapılmaz. Yerel runtime/model seçimi, token verileri, test ve reviewer evidence aynı işte kaydedilir.
+
 ### Güncel yerel MVP akışı
 
 İlk yapılandırma için bir profil seçin (`--scope workspace --path <profil>` veya `--scope user`), `init` ile başlatın ve Git projesini `add-project` ile kaydedin. İlk canlı Codex yürütümü için `set-route planning codex`, `set-route implementation codex`, `set-route review codex` komutlarını seçili profilde bir kez çalıştırın. Var olan OpenCode veya manuel route'lar kendiliğinden değiştirilmez.

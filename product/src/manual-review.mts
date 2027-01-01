@@ -31,9 +31,11 @@ export function recordManualReview(db:DatabaseSync,jobId:string,revision:number,
 export function manualReviewReport(db:DatabaseSync,jobId:string,threshold:number) {
  if(!Number.isSafeInteger(threshold)||threshold<1)throw new Error('Geçersiz uyarı limiti');
  const job=getJob(db,jobId);if(!job)throw new Error('İş bulunamadı');
- const rows=db.prepare('SELECT round,artifact_hash,producer,reviewer,result,findings_json,created_at FROM manual_review_rounds WHERE job_id=? AND job_revision=? ORDER BY round').all(jobId,job.revision);
+ const evidence=['AWAITING_HUMAN','ACCEPTED','REJECTED'].includes(String(job.state))?db.prepare('SELECT * FROM manual_completion_evidence WHERE job_id=? ORDER BY job_revision DESC LIMIT 1').get(jobId):undefined;
+ const reviewRevision=evidence?.job_revision??job.revision;
+ const rows=db.prepare('SELECT round,artifact_hash,producer,reviewer,result,findings_json,created_at FROM manual_review_rounds WHERE job_id=? AND job_revision=? ORDER BY round').all(jobId,reviewRevision);
  const latest=new Map<string,Finding>();
  const rounds=rows.map(r=>{const findings=JSON.parse(String(r.findings_json)) as Finding[];for(const f of findings)latest.set(f.fingerprint,f);return {round:r.round,artifactHash:r.artifact_hash,producer:r.producer,reviewer:r.reviewer,result:r.result,findings,createdAt:r.created_at};});
  const confirmed=[...latest.values()].filter(f=>f.adjudication==='confirmed'&&['HIGH','CRITICAL'].includes(f.severity));
- return {jobId,revision:job.revision,source:'USER_REPORTED',rounds,highCriticalCount:confirmed.length,warning:confirmed.length>=threshold,threshold,independentIdentityVerified:false,artifactVerified:false,acceptanceGranted:false} as const;
+ return {jobId,revision:job.revision,source:'USER_REPORTED',rounds,highCriticalCount:confirmed.length,warning:confirmed.length>=threshold,threshold,independentIdentityVerified:false,artifactVerified:!!evidence,artifactCheckedAt:evidence?.created_at??null,acceptanceGranted:!!evidence&&job.state==='ACCEPTED'} as const;
 }

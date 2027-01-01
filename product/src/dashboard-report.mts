@@ -2,7 +2,7 @@ import type {DatabaseSync} from 'node:sqlite';
 import {selectUsageRows,summarizeSelectedUsage,type UsageRow} from './usage-observations.mjs';
 import {fixtureEvaluationReport} from './fixture-evaluation.mjs';
 
-type ReportRow=UsageRow & {project_id:string;project_name:string;job_title:string;live_stage:string|null;started_at:string|null;finished_at:string|null};
+type ReportRow=UsageRow & {project_id:string;project_name:string;job_title:string;live_stage:string|null;runtime:string|null;requested_model:string|null;started_at:string|null;finished_at:string|null};
 type Filters={project:string;job:string;provider:string;model:string;stage:string;source:string;from:string;to:string};
 const allowed=new Set(['project','job','provider','model','stage','source','from','to']);
 export function parseDashboardFilters(search:URLSearchParams):Filters {
@@ -14,7 +14,7 @@ export function parseDashboardFilters(search:URLSearchParams):Filters {
  return f;
 }
 export function buildDashboardReport(db:DatabaseSync,filters:Filters) {
- const all=db.prepare("SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name,r.stage AS live_stage,r.started_at,r.finished_at FROM usage_observations u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id LEFT JOIN (SELECT id,job_id,platform_session,stage,created_at AS started_at,finished_at FROM live_codex_runs WHERE state='COMPLETED_UNVERIFIED') r ON u.id='live:'||r.id AND u.job_id=r.job_id AND u.session_id=r.platform_session AND u.stage=r.stage AND u.source='RUNTIME_REPORTED' ORDER BY u.recorded_at DESC,u.id LIMIT 10001").all() as ReportRow[];
+ const all=db.prepare("SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name,r.stage AS live_stage,r.runtime,r.requested_model,r.started_at,r.finished_at FROM usage_observations u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id LEFT JOIN (SELECT id,job_id,platform_session,stage,runtime,requested_model,created_at AS started_at,finished_at FROM live_codex_runs WHERE state='COMPLETED_UNVERIFIED') r ON u.id='live:'||r.id AND u.job_id=r.job_id AND u.session_id=r.platform_session AND u.stage=r.stage AND u.source='RUNTIME_REPORTED' ORDER BY u.recorded_at DESC,u.id LIMIT 10001").all() as ReportRow[];
  if(all.length>10000)throw new Error('Çok fazla kayıt; rapor oluşturulamadı');
  const old=db.prepare('SELECT u.*,j.title AS job_title,p.id AS project_id,p.name AS project_name FROM usage_events u JOIN jobs j ON j.id=u.job_id JOIN projects p ON p.id=j.project_id ORDER BY u.created_at DESC,u.id LIMIT 10001').all();
  if(old.length>10000)throw new Error('Çok fazla eski kayıt; rapor oluşturulamadı');
@@ -46,10 +46,10 @@ export function buildDashboardReport(db:DatabaseSync,filters:Filters) {
  const calls=selected.filter(r=>r.granularity==='per_model_call'),eligible=calls.filter(r=>r.cache_read!==null),hits=eligible.filter(r=>(r.cache_read??0)>0).length;
  const cacheRequests={hits,eligible:eligible.length,total:calls.length,ratio:eligible.length?hits/eligible.length:null};
  const heatmap=[...new Set(calls.map(r=>r.recorded_at.slice(0,10)))].sort().slice(-14).map(date=>({date,stages:['planning','implementation','review','unknown'].map(stage=>{const rows=calls.filter(r=>r.recorded_at.slice(0,10)===date&&r.stage===stage);return {stage,count:rows.length,input:summarizeSelectedUsage(rows,rows.length,0).input.value};})}));
- return {version:1,filters,summary,legacy,unattributable,cacheRequests,heatmap,updatedAt:selected.reduce<string|null>((a,r)=>!a||r.recorded_at>a?r.recorded_at:a,null),daily:group('recorded_at'),stages:group('stage'),projects,jobs,models,quality,liveReviews,rows:selected.map(r=>({id:r.id,jobId:r.job_id,jobTitle:r.job_title,projectId:r.project_id,projectName:r.project_name,granularity:r.granularity,provider:attributable(r)?r.provider:null,model:attributable(r)?r.model:null,stage:attributable(r)?r.stage:null,source:r.source,input:r.input_tokens,output:r.output_tokens,cacheRead:r.cache_read,cacheWrite:r.cache_write,reasoning:r.reasoning,durationMs:r.started_at&&r.finished_at?Date.parse(r.finished_at)-Date.parse(r.started_at):null,recordedAt:r.recorded_at})),notice:'İçe aktarılan, fixture ve süreç bildirimidir; gerçek sağlayıcı/fatura kanıtı değildir. Eski defter toplamdan ayrıdır; tarih kayıt zamanıdır.'} as const;
+ return {version:1,filters,summary,legacy,unattributable,cacheRequests,heatmap,updatedAt:selected.reduce<string|null>((a,r)=>!a||r.recorded_at>a?r.recorded_at:a,null),daily:group('recorded_at'),stages:group('stage'),projects,jobs,models,quality,liveReviews,rows:selected.map(r=>({id:r.id,jobId:r.job_id,jobTitle:r.job_title,projectId:r.project_id,projectName:r.project_name,granularity:r.granularity,runtime:r.runtime,requestedModel:r.requested_model,provider:attributable(r)?r.provider:null,model:attributable(r)?r.model:null,stage:attributable(r)?r.stage:null,source:r.source,input:r.input_tokens,output:r.output_tokens,cacheRead:r.cache_read,cacheWrite:r.cache_write,reasoning:r.reasoning,durationMs:r.started_at&&r.finished_at?Date.parse(r.finished_at)-Date.parse(r.started_at):null,recordedAt:r.recorded_at})),notice:'İçe aktarılan, fixture ve süreç bildirimidir; gerçek sağlayıcı/fatura kanıtı değildir. Eski defter toplamdan ayrıdır; tarih kayıt zamanıdır.'} as const;
 }
 export function reportCsv(report:ReturnType<typeof buildDashboardReport>) {
- const columns=['projectName','jobTitle','jobId','recordedAt','granularity','provider','model','stage','source','input','output','cacheRead','cacheWrite','reasoning','durationMs'] as const;
+ const columns=['projectName','jobTitle','jobId','recordedAt','granularity','runtime','requestedModel','provider','model','stage','source','input','output','cacheRead','cacheWrite','reasoning','durationMs'] as const;
  const cell=(value:unknown)=>{let text=value===null||value===undefined?'':String(value);if(/^[\t\r\n]/.test(text)||/^[\t\r\n ]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
  return '\uFEFF'+columns.map(cell).join(',')+'\r\n'+report.rows.map(row=>columns.map(c=>cell(row[c])).join(',')).join('\r\n')+'\r\n';
 }

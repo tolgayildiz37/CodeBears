@@ -33,7 +33,8 @@ import { inspectWorktree } from './worktree-status.mjs';
 import { reconcileWorktree } from './worktree-reconcile.mjs';
 import { inspectTransition,advanceJobTransition,setPlanningReadiness } from './workflow-check.mjs';
 import {startFixtureWorkflow,advanceFixtureWorkflow,observeFixtureEffect,cancelFixtureWorkflow,getFixtureWorkflow} from './fixture-workflow.mjs';
-import {installHostSkill} from './host-skill.mjs';
+import {installHostSkill,installHostSkills} from './host-skill.mjs';
+import {completeManualJob} from './manual-completion.mjs';
 import {startFixtureEvaluation,recordFixtureEvaluationRound,finishFixtureEvaluation,fixtureEvaluationReport} from './fixture-evaluation.mjs';
 import {saveUsageObservation,summarizeUsageObservations} from './usage-observations.mjs';
 import {sampleUsageTelemetry,captureUsageTelemetry,usageTelemetryHistory} from './telemetry.mjs';
@@ -42,7 +43,7 @@ import {featurePacket,saveFeaturePrd,saveFeatureDesign,createFeatureStories,getF
 import {runRoutedJob} from './routed-job.mjs';
 
 const args=process.argv.slice(2);
-const help=`CodeBears 0.1.0-private — yerel AI geliştirme çalışma alanı
+const help=`CodeBears 0.2.0-private — yerel AI geliştirme çalışma alanı
 Kullanım: codebears [--home DIZIN] init|config|set-route <aşama> <runtime>|adapter-preview <runtime>|adapter-probe <runtime> <image-id>|projects|add-project <git-kökü> [ad]|map-project <id>|new-job <proje-id> <başlık>|job <id>|set-spec <id> <revision> <json>|spec <id>|handoff <id>|prepare-worktree <id>|checkout-linked <id> <image-id>|checkout-snapshot <id> <image-id>|adapter-fixture <id> <runtime> <image-id>|github-review-evidence <policy.json>|fixture-review <id> <artifact-sha256> <json>|fixture-flow-start <json>|fixture-flow-finish <json>|fixture-flow-decision <json>|cancel-draft <id> <revision>|import-usage <json-dosya>|dashboard
 Kurulum: init --scope user | init --scope workspace --path DIZIN
 Seçim: codebears --scope user <komut> | codebears --scope workspace --path DIZIN <komut>
@@ -51,6 +52,8 @@ SDD: features <proje-id> | feature-packet <proje-id> <özellik-id> <prd|design|s
 SDD kayıt: prd-save <proje-id> <özellik-id> <revision> <json> | design-save <proje-id> <özellik-id> <revision> <json> | stories-create <proje-id> <özellik-id> <revision> <json> | story <iş-id>
 Yerel checkout: checkout-local <iş-id> (güvenilir repo için açık yerel işlem)
 Normal canlı akış: run-job <iş-id> <revision> <json>
+Manuel tamamlama: manual-complete <iş-id> <revision> <test.json>
+Skill paketi: install-host-skills
 Plan: set-plan <iş-id> <revision> <plan.json> | plan <iş-id>
 İş geçmişi: job-history <iş-id>
 Worktree gözlemi: worktree-status <iş-id> | worktree-reconcile <iş-id>
@@ -96,7 +99,7 @@ try {
  const home=scope?profileRoot(scope as ProfileScope,selectedPath):customHome?resolve(customHome):join(homedir(),'.codebears');
  const [cmd,...rest]=args;
  if (!cmd || cmd==='help' || cmd==='--help') { console.log(help); process.exit(0); }
- if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','adapter-preview','adapter-probe','adapter-inspect-output','adapter-import-usage','codex-live-run','codex-live-compare','codex-live-pipeline','job-accept','job-reject','codex-live-reconcile','codex-live-review','codex-live-executable-audit','adapter-offline-run','adapter-offline-pipeline','adapter-offline-authorize-write','adapter-offline-status','adapter-offline-reconcile','adapter-offline-usage','adapter-offline-compare','adapter-offline-review','projects','add-project','map-project','new-job','jobs','job','features','feature-packet','feature-show','prd-save','design-save','stories-create','story','checkout-local','run-job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
+ if (!['init','config','migrate-config','set-route','capabilities','install-host-skill','install-host-skills','manual-complete','adapter-preview','adapter-probe','adapter-inspect-output','adapter-import-usage','codex-live-run','codex-live-compare','codex-live-pipeline','job-accept','job-reject','codex-live-reconcile','codex-live-review','codex-live-executable-audit','adapter-offline-run','adapter-offline-pipeline','adapter-offline-authorize-write','adapter-offline-status','adapter-offline-reconcile','adapter-offline-usage','adapter-offline-compare','adapter-offline-review','projects','add-project','map-project','new-job','jobs','job','features','feature-packet','feature-show','prd-save','design-save','stories-create','story','checkout-local','run-job','job-history','set-spec','spec','set-plan','plan','handoff','manual-packet','manual-record','manual-review-record','manual-review-report','vault-add','vault-search','vault-show','vault-review','vault-suggest','vault-export','vault-reindex','vault-from-fixture','usage-record','usage-report','otel-sample','otel-capture','otel-history','usage-price','prepare-worktree','worktree-status','worktree-reconcile','transition-check','job-plan-ready','job-transition','cancel-job','fixture-workflow-start','fixture-workflow-step','fixture-workflow-observe','fixture-workflow-cancel','fixture-workflow','fixture-eval-start','fixture-eval-round','fixture-eval-finish','fixture-eval-report','checkout-linked','checkout-snapshot','adapter-fixture','github-review-evidence','fixture-review','fixture-flow-start','fixture-flow-finish','fixture-flow-decision','cancel-draft','import-usage','dashboard'].includes(cmd)) throw new Error('Bilinmeyen komut');
  let initProfileResult:ReturnType<typeof initializeProfile>|undefined;
  if(scope) {
    if(cmd==='init') initProfileResult=initializeProfile(home,scope as ProfileScope);
@@ -109,6 +112,8 @@ try {
    case 'migrate-config': result=migrateConfigFile(home);break;
    case 'capabilities': result=capabilityRegistry();break;
    case 'install-host-skill': result=installHostSkill();break;
+   case 'install-host-skills': result=installHostSkills();break;
+   case 'manual-complete': if(!rest[0]||!/^\d+$/.test(rest[1]??'')||!rest[2])throw new Error('İş, revision ve test JSON gerekli');result=completeManualJob(db,home,rest[0],Number(rest[1]),JSON.parse(readFileSync(rest[2],'utf8')));break;
    case 'set-route': if(!rest[0] || !rest[1]) throw new Error('Aşama ve runtime gerekli'); result=setRoute(home,rest[0],rest[1]);break;
    case 'adapter-preview': if(!rest[0]) throw new Error('Runtime gerekli'); result=previewCliAdapter(rest[0] as Runtime);break;
    case 'adapter-inspect-output': if(!rest[0]||!rest[1])throw new Error('Runtime ve JSONL dosyası gerekli');result=inspectRuntimeOutput(rest[0],readFileSync(rest[1],'utf8'));break;

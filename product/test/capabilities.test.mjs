@@ -16,7 +16,8 @@ test('CLI capability registry distinguishes routes and probes from actual platfo
  assert.ok(data.runtimes.every(x=>x.installation==='NOT_CHECKED'));
  assert.equal(data.runtimes.find(x=>x.id==='codex').automaticExecution,'LOCAL_CODEX_AVAILABLE');
  assert.equal(data.runtimes.find(x=>x.id==='codex').independentReview,'LOCAL_SESSION_REVIEW_AVAILABLE');
- assert.ok(data.runtimes.filter(x=>x.id!=='codex').every(x=>x.automaticExecution==='NOT_AVAILABLE'&&x.independentReview==='NOT_VERIFIED'));
+ assert.equal(data.runtimes.find(x=>x.id==='opencode').automaticExecution,'LOCAL_OPENCODE_AVAILABLE');
+ assert.ok(data.runtimes.filter(x=>!['codex','opencode'].includes(x.id)).every(x=>x.automaticExecution==='NOT_AVAILABLE'&&x.independentReview==='NOT_VERIFIED'));
  assert.equal(data.runtimes.find(x=>x.id==='codex').cliVersionProbe,'AVAILABLE');
  assert.equal(data.runtimes.find(x=>x.id==='codex').offlineReadOnlyProcess,'AVAILABLE_UNVERIFIED');
  assert.equal(data.runtimes.find(x=>x.id==='opencode').offlineReadOnlyProcess,'AVAILABLE_UNVERIFIED');

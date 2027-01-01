@@ -46,6 +46,7 @@ export function openStore(home: string): DatabaseSync {
     CREATE TABLE IF NOT EXISTS telemetry_samples(observation_id TEXT NOT NULL REFERENCES usage_observations(id), revision INTEGER NOT NULL, sample_json TEXT NOT NULL, captured_at TEXT NOT NULL, PRIMARY KEY(observation_id,revision));
     CREATE TABLE IF NOT EXISTS manual_handoffs(id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT NOT NULL REFERENCES jobs(id), job_revision INTEGER NOT NULL, stage TEXT NOT NULL, runtime TEXT NOT NULL, summary TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(job_id,job_revision,stage));
     CREATE TABLE IF NOT EXISTS manual_review_rounds(job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,round INTEGER NOT NULL,artifact_hash TEXT NOT NULL,producer TEXT NOT NULL,reviewer TEXT NOT NULL,result TEXT NOT NULL,findings_json TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(job_id,job_revision,round));
+    CREATE TABLE IF NOT EXISTS manual_completion_evidence(job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,artifact_hash TEXT NOT NULL,producer TEXT NOT NULL,reviewer TEXT NOT NULL,review_round INTEGER NOT NULL,test_command_json TEXT NOT NULL,test_exit_code INTEGER NOT NULL,test_output TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(job_id,job_revision));
     CREATE TABLE IF NOT EXISTS offline_review_bindings(reviewer_run_id TEXT PRIMARY KEY REFERENCES offline_adapter_runs(id),producer_run_id TEXT NOT NULL REFERENCES offline_adapter_runs(id),job_id TEXT NOT NULL REFERENCES jobs(id),job_revision INTEGER NOT NULL,round INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS vault_lessons(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, body TEXT NOT NULL, keywords_json TEXT NOT NULL, source TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS vault_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, lesson_id TEXT NOT NULL REFERENCES vault_lessons(id), digest TEXT NOT NULL, decision TEXT NOT NULL, reviewer TEXT NOT NULL, evidence TEXT NOT NULL, valid_until TEXT, created_at TEXT NOT NULL);
@@ -61,6 +62,11 @@ export function openStore(home: string): DatabaseSync {
   if(!runColumns.includes('platform_session'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN platform_session TEXT');
   if(!runColumns.includes('failure_code'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN failure_code TEXT');
   if(!runColumns.includes('retry_after_ms'))db.exec('ALTER TABLE offline_adapter_runs ADD COLUMN retry_after_ms INTEGER');
+  const liveColumns=db.prepare('PRAGMA table_info(live_codex_runs)').all().map(r=>r.name);
+  if(!liveColumns.includes('runtime'))db.exec("ALTER TABLE live_codex_runs ADD COLUMN runtime TEXT NOT NULL DEFAULT 'codex'");
+  if(!liveColumns.includes('requested_model'))db.exec('ALTER TABLE live_codex_runs ADD COLUMN requested_model TEXT');
+  if(!liveColumns.includes('failure_code'))db.exec('ALTER TABLE live_codex_runs ADD COLUMN failure_code TEXT');
+  if(!liveColumns.includes('retry_after_ms'))db.exec('ALTER TABLE live_codex_runs ADD COLUMN retry_after_ms INTEGER');
   const existed=!!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='vault_fts'").get();
   db.exec(`CREATE VIRTUAL TABLE IF NOT EXISTS vault_fts USING fts5(id UNINDEXED,project_id UNINDEXED,title,body,keywords,source,tokenize='unicode61 remove_diacritics 2');
     CREATE TRIGGER IF NOT EXISTS vault_fts_insert AFTER INSERT ON vault_lessons BEGIN INSERT INTO vault_fts(id,project_id,title,body,keywords,source) VALUES(new.id,new.project_id,new.title,new.body,new.keywords_json,new.source); END;

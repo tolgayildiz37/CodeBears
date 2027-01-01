@@ -23,6 +23,15 @@ export interface ExecutionAdapter {
   capabilities(): AdapterCapabilities;
   execute(request: AdapterRequest): Promise<AdapterResult>;
 }
+
+/** Shared synchronous local execution boundary, implemented by each live runtime. */
+export type LiveRuntime='codex'|'opencode';
+export type LiveRunner=(exe:string,args:string[],workspace:string,prompt:string,timeout:number,env?:NodeJS.ProcessEnv)=>string;
+export interface LiveExecutionAdapter {
+  runtime:LiveRuntime;
+  execute(executable:string,stage:Stage,workspace:string,prompt:string,timeout:number,runner:LiveRunner,model?:string):string;
+  finalText(output:string):string;
+}
 export class DisabledAdapter implements ExecutionAdapter {
   constructor(private readonly runtime: Runtime) {}
   capabilities(): AdapterCapabilities { return {runtime:this.runtime,version:null,availability:'NOT_CHECKED',execution:'DISABLED'}; }

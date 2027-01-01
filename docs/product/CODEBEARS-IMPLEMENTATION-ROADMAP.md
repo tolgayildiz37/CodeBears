@@ -20,7 +20,20 @@ Aşamaların bitiş kanıtı gerçek normal ürün akışıdır. Fixture testler
 
 ## MVP sonrası kilometre taşları
 
-1. OpenCode canlı adaptörü, platform bazlı izin/usage desteği ve karma Codex → OpenCode → Codex pilotu. Sonra Claude Code, Copilot ve diğer platformlar ihtiyaca göre.
+### Kullanıcı onaylı yakın geliştirmeler (2027-01-01)
+
+| Sıra | İş | Kabul |
+|---|---|---|
+| 1 | Kısa CodeBears skill paketi | Tamamlandı. 13 uzman skill, yerel prototip veya erişilebilir yetkili Figma/Stitch tasarım araçları. Bu ortamda dış tasarım bağlantısı bulunmadığından dış araç yürütümü yapılmadı. |
+| 2 | Manuel platformlar arası devir ve kabul | Tamamlandı. Aynı job/revision/worktree, bildirilen ayrı oturumlar, güncel artifact, gerçek test ve açık insan kabulü; fixture ve gerçek subprocess testleriyle doğrulandı. |
+| 3 | Ortak canlı adaptör sözleşmesi | Tamamlandı. Codex ve OpenCode `LiveExecutionAdapter` üzerinden ortak workflow çalıştırır. |
+| 4 | Karma canlı pipeline | Tamamlandı. Codex → OpenCode ücretsiz model → Codex gerçek pilotu üç aşamayı çalıştırdı, 6/6 test geçti, reviewer iş kuralı hatası buldu; job NEEDS_ATTENTION kaldı. Karma iki tur ve kota yolu fixture testlerindedir. |
+
+Başka kullanıcı repository'sinde bu kapsam için iş başlatılmaz. Geliştirme ve doğrulama CodeBears kaynakları ve sentetik repository'lerde yapılır.
+
+[Karma platform doğrulama raporu](../../stages/12-mvp-implementation/MULTI-PLATFORM-VALIDATION.md).
+
+1. Claude Code, Copilot ve diğer platformlar ihtiyaca göre; OpenCode canlı implementation ve Codex review karma rotası yukarıda doğrulandı. OpenCode canlı review rolü fixture kapsamında, ayrıca canlı doğrulama ve gerçek kullanıcı repository'sinde rollout sonraki işlerdir.
 2. Sprint/backlog/capacity/velocity gibi Agile yönetim otomasyonu. Hafif PRD → teknik tasarım → dikey story akışı 12.1b kapsamında MVP'ye dahil edilmiştir.
 3. Gerektiğinde gelişmiş personel/skill kataloğu, model değerlendirme, sürekli OpenTelemetry, gelişmiş Vault ve paralel orkestrasyon.
 4. Kurumsal principal kimliği, harici doğrulama, otomatik ileri recovery, public npm ve imzalı yayın kanıtı yalnız ilgili ürün ihtiyacı oluştuğunda. 13 bağımsız değerlendirme/sertifikasyon ayrıca ele alınır.

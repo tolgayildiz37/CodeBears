@@ -1,17 +1,19 @@
 import type {DatabaseSync} from 'node:sqlite';
 import {readConfig} from './config.mjs';
-import {runLiveCodexPipeline,type LiveInput} from './live-codex.mjs';
+import {runLivePipeline,type LiveInput} from './live-codex.mjs';
 import {assertCurrentStory} from './feature-plan.mjs';
 import {isAbsolute} from 'node:path';
+import type {LiveRuntime} from './live-adapters.mjs';
+import type {Stage} from './config.mjs';
 
-type RoutedInput=Omit<LiveInput,'stage'|'prompt'> & {allowLocalTests:boolean;testCommand:string[]};
+type RoutedInput=Omit<LiveInput,'stage'|'prompt'|'executable'> & {executable?:string;allowLocalTests:boolean;testCommand:string[];openCodeExecutable?:string;openCodeModel?:string};
 
-/** The first live route uses the existing Codex adapter and shared workflow. */
-export async function runRoutedJob(db:DatabaseSync,home:string,jobId:string,revision:number,input:RoutedInput,runner?:Parameters<typeof runLiveCodexPipeline>[5]){
+/** Dispatch a fixed route snapshot into the shared live workflow. */
+export async function runRoutedJob(db:DatabaseSync,home:string,jobId:string,revision:number,input:RoutedInput,runner?:Parameters<typeof runLivePipeline>[5]){
  const routes=readConfig(home).routes;
- const unavailable=Object.entries(routes).filter(([,runtime])=>runtime!=='codex');
- if(unavailable.length)return {status:'BLOCKED',reason:'Bu MVP sürümünde canlı yürütme yalnız Codex route için hazır. Manuel devir veya set-route kullanılabilir.',routes,unavailable} as const;
- if(!input||input.allowNetwork!==true||input.allowPaid!==true||input.allowWrite!==true||input.allowLocalTests!==true||!Array.isArray(input.testCommand)||!input.testCommand.length||typeof input.testCommand[0]!=='string'||!isAbsolute(input.testCommand[0])||typeof input.executable!=='string'||!isAbsolute(input.executable)||!Number.isSafeInteger(input.maxOperations)||input.maxOperations<3||input.maxOperations>5||!Number.isSafeInteger(input.timeoutSeconds)||input.timeoutSeconds<10||input.timeoutSeconds>180)throw new Error('Normal iş yürütme için açık ağ, ücret, yazma ve test izinleri, komutlar ve limitler gerekli');
+ const unavailable=Object.entries(routes).filter(([,runtime])=>runtime!=='codex'&&runtime!=='opencode'||runtime==='opencode'&&(!input||typeof input.openCodeExecutable!=='string'||!isAbsolute(input.openCodeExecutable)||typeof input.openCodeModel!=='string'||! /^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._#-]+$/.test(input.openCodeModel)));
+ if(unavailable.length)return {status:'BLOCKED',reason:'Canlı route için desteklenen runtime ve OpenCode kullanılıyorsa açık executable/model gerekli. Manuel devir kullanılabilir.',routes,unavailable} as const;
+ if(!input||input.allowNetwork!==true||input.allowPaid!==true||input.allowWrite!==true||input.allowLocalTests!==true||!Array.isArray(input.testCommand)||!input.testCommand.length||typeof input.testCommand[0]!=='string'||!isAbsolute(input.testCommand[0])||(Object.values(routes).includes('codex')&&(typeof input.executable!=='string'||!isAbsolute(input.executable)))||!Number.isSafeInteger(input.maxOperations)||input.maxOperations<3||input.maxOperations>5||!Number.isSafeInteger(input.timeoutSeconds)||input.timeoutSeconds<10||input.timeoutSeconds>180)throw new Error('Normal iş yürütme için açık ağ, ücret, yazma ve test izinleri, komutlar ve limitler gerekli');
  const prompts={
   planning:'Act as Planner. Inspect the registered worktree read-only. Produce a concise implementation and verification plan for the task and relevant PRD, technical design, story and acceptance criteria. Avoid unrelated changes.',
   implementation:'Act as Developer. Implement the task and its acceptance criteria using the prior plan. Make minimal changes in the assigned worktree; include appropriate tests and report what changed. Do not commit, push or deploy.',
@@ -29,7 +31,7 @@ export async function runRoutedJob(db:DatabaseSync,home:string,jobId:string,revi
  }catch(e){db.exec('ROLLBACK');throw e;}
  const runningRevision=revision+1;
  try{
-  const result=await runLiveCodexPipeline(db,home,jobId,runningRevision,{...input,prompts},runner);
+  const result=await runLivePipeline(db,home,jobId,runningRevision,{...input,executable:input.executable??'',prompts,runtimeRoutes:routes as Record<Stage,LiveRuntime>},runner);
   if(result.status==='AWAITING_HUMAN')return result;
   return {...result,jobState:markNeedsAttention(db,jobId,runningRevision)};
  }catch(e){return {status:'STOPPED',reason:e instanceof Error?e.message:'İş çalıştırma hatası',jobState:markNeedsAttention(db,jobId,runningRevision),acceptanceGranted:false} as const;}
