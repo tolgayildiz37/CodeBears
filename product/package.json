@@ -1,6 +1,6 @@
 {
   "name": "@codebears/local-workstation",
-  "version": "0.2.0-private",
+  "version": "0.14.0-private",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,16 +13,26 @@
     "dist",
     "dashboard",
     "skills",
-    "README.md"
+    "README.md",
+    "locales",
+    "README.tr.md",
+    "CHANGELOG.md",
+    "CHANGELOG.tr.md",
+    "USAGE.tr.md",
+    "RELEASE-HISTORY.tr.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
+    "benchmark:tokens": "npm run build && node tools/token-benchmark.mjs",
     "test:docker": "npm run build && node --test test/docker-integration.mjs",
     "start": "node dist/cli.mjs",
-    "prepack": "npm run build",
-    "release:prepare": "node tools/release-prep.mjs"
+    "prepack": "npm run docs:check && npm run build",
+    "release:prepare": "node tools/release-prep.mjs",
+    "docs:generate": "node tools/check-docs.mjs --write",
+    "docs:check": "node tools/check-docs.mjs",
+    "verify:local": "node tools/verify-local.mjs"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

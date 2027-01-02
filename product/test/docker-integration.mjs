@@ -13,16 +13,107 @@ import { checkoutLinkedWorktree } from '../dist/linked-checkout.mjs';
 import { existsSync } from 'node:fs';
 import { CliRuntimeAdapter, NetworklessDockerRunner } from '../dist/runtime-adapters.mjs';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { randomUUID,createHash } from 'node:crypto';
 import {setPlanningReadiness,advanceJobTransition} from '../dist/workflow-check.mjs';
 import {setRoute} from '../dist/config.mjs';
-import {runOfflineAdapter,compareOfflineSessions,reconcileOfflineAdapter,authorizeOfflineWrite} from '../dist/offline-adapter.mjs';
+import {runOfflineAdapter,compareOfflineSessions,reconcileOfflineAdapter,authorizeOfflineWrite,cancelOfflineAdapter} from '../dist/offline-adapter.mjs';
 import {snapshotWorktree} from '../dist/workspace-artifact.mjs';
 import {runOfflinePipeline} from '../dist/offline-pipeline.mjs';
+import {executeVerificationGates} from '../dist/verification-gates.mjs';
+import {runIsolatedAgent} from '../dist/isolated-live-runtime.mjs';
+import {reconcileLiveCodex} from '../dist/live-codex.mjs';
+import {executeStoryWave} from '../dist/story-wave-execution.mjs';
+import {saveFeaturePrd,saveFeatureDesign,createFeatureStories} from '../dist/feature-plan.mjs';
 
 const checkoutImage=process.env.CODEBEARS_CHECKOUT_IMAGE;
 const fixtureImage=process.env.CODEBEARS_FIXTURE_IMAGE;
 const platformImage=process.env.CODEBEARS_PLATFORM_IMAGE;
+const isolationFixtureImage=process.env.CODEBEARS_ISOLATION_FIXTURE_IMAGE;
+test('isolated live runner binds a networkless agent and separate HTTPS socket broker to the current worktree', {skip:!checkoutImage||!fixtureImage}, ()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-live-isolation-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'fixture.txt'),'synthetic data');
+ execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home);try{
+  const p=registerProject(db,repo),job=createJob(db,p.id,'Isolated live fixture');setDraftSpec(db,job.id,0,{scope:'fixture',acceptanceCriteria:['write']});
+  const tree=createEmptyWorktree(db,home,job.id);checkoutLinkedWorktree(db,home,job.id,checkoutImage);
+  const id=randomUUID(),before=snapshotWorktree(tree.path,tree.commit,true).digest;
+  db.prepare('INSERT INTO live_codex_runs(id,job_id,job_revision,stage,state,worktree_id,commit_hash,artifact_before,created_at,runtime) VALUES(?,?,?,?,?,?,?,?,?,?)').run(id,job.id,1,'implementation','RUNNING',tree.id,tree.commit,before,new Date().toISOString(),'codex');
+  const result=runIsolatedAgent(db,id,'codex','implementation',tree.path,'fixture-write synthetic data',{imageId:fixtureImage,brokerImageId:checkoutImage,allowedHosts:['example.com']},30000);
+  assert.equal(result.terminalVerified,true);assert.equal(result.exitCode,0);assert.equal(result.cleanupStatus,'REMOVED');assert.equal(readFileSync(join(tree.path,'codex-generated.txt'),'utf8'),'synthetic codex implementation\n');assert.notEqual(snapshotWorktree(tree.path,tree.commit,false).digest,before);
+  const evidence=db.prepare('SELECT * FROM live_isolation_evidence WHERE run_id=?').get(id);assert.equal(evidence.state,'TERMINAL_OBSERVED');assert.equal(evidence.terminal_verified,1);
+ }finally{db.close();}
+});
+test('isolated agent cannot connect directly or use the broker for an unapproved destination', {skip:!checkoutImage||!isolationFixtureImage}, async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-live-egress-fixture-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'fixture.txt'),'synthetic data');execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home);try{
+  const p=registerProject(db,repo),job=createJob(db,p.id,'Isolated egress fixture');setDraftSpec(db,job.id,0,{scope:'fixture',acceptanceCriteria:['write']});const tree=createEmptyWorktree(db,home,job.id);checkoutLinkedWorktree(db,home,job.id,checkoutImage);
+  const id=randomUUID(),before=snapshotWorktree(tree.path,tree.commit,true).digest;
+  db.prepare('INSERT INTO live_codex_runs(id,job_id,job_revision,stage,state,worktree_id,commit_hash,artifact_before,created_at,runtime) VALUES(?,?,?,?,?,?,?,?,?,?)').run(id,job.id,1,'implementation','RUNNING',tree.id,tree.commit,before,new Date().toISOString(),'codex');
+  const result=runIsolatedAgent(db,id,'codex','implementation',tree.path,'fixture',{imageId:isolationFixtureImage,brokerImageId:checkoutImage,allowedHosts:['example.com']},30000);
+  assert.equal(result.terminalVerified,true);assert.equal(result.exitCode,0);assert.equal(readFileSync(join(tree.path,'isolated-generated.txt'),'utf8'),'verified fixture\n');assert.equal(result.cleanupStatus,'REMOVED');
+  const after=snapshotWorktree(tree.path,tree.commit,false).digest;
+  db.prepare('INSERT INTO live_codex_receipts VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,job.id,1,'implementation',tree.id,tree.commit,before,after,'isolated-fixture',createHash('sha256').update(result.stdout).digest('hex'),null,0,new Date().toISOString());
+  const recovered=await reconcileLiveCodex(db,home,id);assert.equal(recovered.status,'COMPLETED_UNVERIFIED');assert.equal(recovered.scope,'ISOLATED_TERMINAL_RECEIPT');assert.equal(recovered.processTreeTerminationVerified,true);
+ }finally{db.close();}
+});
+test('failed isolated writer has a terminal partial-artifact outcome and cannot silently retry', {skip:!checkoutImage||!isolationFixtureImage}, async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-live-write-recovery-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'fixture.txt'),'synthetic data');execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home);try{
+  const p=registerProject(db,repo),job=createJob(db,p.id,'Write recovery fixture');setDraftSpec(db,job.id,0,{scope:'fixture',acceptanceCriteria:['write']});const tree=createEmptyWorktree(db,home,job.id);checkoutLinkedWorktree(db,home,job.id,checkoutImage);
+  const id=randomUUID(),before=snapshotWorktree(tree.path,tree.commit,true).digest;
+  db.prepare('INSERT INTO live_codex_runs(id,job_id,job_revision,stage,state,worktree_id,commit_hash,artifact_before,created_at,runtime) VALUES(?,?,?,?,?,?,?,?,?,?)').run(id,job.id,1,'implementation','RUNNING',tree.id,tree.commit,before,new Date().toISOString(),'codex');
+  const result=runIsolatedAgent(db,id,'codex','implementation',tree.path,'fixture-fail',{imageId:isolationFixtureImage,brokerImageId:checkoutImage,allowedHosts:['example.com']},30000);
+  assert.equal(result.terminalVerified,true);assert.equal(result.exitCode,7);
+  const recovery=await reconcileLiveCodex(db,home,id);assert.equal(recovery.status,'FAILED_WITH_WORKTREE_CHANGE');assert.equal(recovery.processTreeTerminationVerified,true);assert.equal(recovery.automaticRetry,false);assert.notEqual(recovery.artifact,before);
+ }finally{db.close();}
+});
+test('two independent stories execute concurrently in distinct isolated worktrees with individual budgets', {skip:!checkoutImage||!isolationFixtureImage}, async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-parallel-wave-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'a.txt'),'base');writeFileSync(join(repo,'b.txt'),'base');execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home);try{
+  const p=registerProject(db,repo);
+  saveFeaturePrd(db,p.id,'wave',0,{title:'Parallel fixture',goal:'Independent files',businessRules:[],requirements:[{id:'FR-A',text:'A done'},{id:'FR-B',text:'B done'}]});
+  saveFeatureDesign(db,p.id,'wave',1,{summary:'Separate files',implementationNotes:['Modify assigned file'],testStrategy:['Check file']});
+  const stories=createFeatureStories(db,p.id,'wave',2,['a','b'].map(name=>({id:name,title:`Change ${name}`,userValue:'Independent change',scope:`WAVE_FIXTURE ${name}.txt`,requirementIds:[`FR-${name.toUpperCase()}`],acceptanceCriteria:[`${name}.txt done`]}))).stories;
+  for(const stage of ['planning','implementation','review'])setRoute(home,stage,'codex');
+  const profile={imageId:isolationFixtureImage,brokerImageId:checkoutImage,allowedHosts:['example.com']},trees=[];
+  const items=stories.map((story,index)=>{const name=index===0?'a':'b',tree=createEmptyWorktree(db,home,story.jobId);checkoutLinkedWorktree(db,home,story.jobId,checkoutImage);trees.push(tree);
+   return {jobId:story.jobId,revision:1,dependsOn:[],writePaths:[`${name}.txt`],maxOperations:3,maxTokens:100,settings:{allowNetwork:true,allowPaid:true,allowWrite:true,allowLocalTests:true,requireVerifiedRuntimeIsolation:true,isolatedProfiles:{planning:profile,implementation:profile,review:profile},maxOperations:3,maxReportedTokens:100,timeoutSeconds:60,testImageId:checkoutImage,testCommand:['/usr/local/bin/node','-e',`if(require('node:fs').readFileSync('${name}.txt','utf8')!=='done')process.exit(1)`]}};});
+  const result=await executeStoryWave(db,home,{items,maxConcurrency:2,maxOperations:6,maxTokens:200,allowParallel:true});
+  assert.equal(result.status,'AWAITING_HUMAN');assert.equal(result.jobs.length,2);assert.ok(result.jobs.every(job=>job.jobState==='AWAITING_HUMAN'));assert.equal(result.acceptanceGranted,false);
+  assert.equal(readFileSync(join(trees[0].path,'a.txt'),'utf8'),'done');assert.equal(readFileSync(join(trees[0].path,'b.txt'),'utf8'),'base');assert.equal(readFileSync(join(trees[1].path,'a.txt'),'utf8'),'base');assert.equal(readFileSync(join(trees[1].path,'b.txt'),'utf8'),'done');
+  const runs=db.prepare("SELECT created_at,finished_at FROM live_codex_runs WHERE stage='planning' ORDER BY created_at").all();assert.equal(runs.length,2);assert.ok(Date.parse(runs[1].created_at)<Date.parse(runs[0].finished_at));
+ }finally{db.close();}
+});
+test('networkless verification gate observes real read-only artifact and blocked writes', {skip:!checkoutImage}, ()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-gate-docker-')),repo=join(root,'repo');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'fixture.txt'),'expected');
+ execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const commit=execFileSync('git',['-C',repo,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),artifact=snapshotWorktree(repo,commit,true).digest;
+ const command=['/usr/local/bin/node','-e',"const fs=require('node:fs');if(fs.readFileSync('fixture.txt','utf8')!=='expected')process.exit(2);if(Object.keys(require('node:os').networkInterfaces()).some(k=>k!=='lo'))process.exit(3);try{fs.writeFileSync('fixture.txt','changed');process.exit(4)}catch{}"];
+ const result=executeVerificationGates(repo,commit,artifact,command,[],30,checkoutImage);
+ assert.equal(result.allGatesPassed,true);assert.equal(result.gates[0].environment,'DOCKER_NETWORKLESS');assert.equal(snapshotWorktree(repo,commit,true).digest,artifact);
+});
+test('explicit offline cancellation terminates a bound container with a child process and reconciles unchanged artifact', {skip:!checkoutImage}, async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cb-cancel-docker-')),repo=join(root,'repo'),home=join(root,'home');
+ execFileSync('git',['init','--quiet',repo]);writeFileSync(join(repo,'fixture.txt'),'unchanged');
+ execFileSync('git',['-C',repo,'add','.']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);
+ const db=openStore(home),id=randomUUID(),name=`codebears-run-${id}`;
+ try {
+  const p=registerProject(db,repo),job=createJob(db,p.id,'Cancel fixture');setDraftSpec(db,job.id,0,{scope:'read',acceptanceCriteria:['unchanged']});setPlanningReadiness(db,job.id,1,{risk:'R2',maxMinutes:20,maxOperations:5});advanceJobTransition(db,job.id,1,'READY');
+  const tree=createEmptyWorktree(db,home,job.id);checkoutLinkedWorktree(db,home,job.id,checkoutImage);
+  const artifact=snapshotWorktree(tree.path,tree.commit,true).digest;
+  db.prepare('INSERT INTO offline_adapter_runs(id,job_id,job_revision,stage,runtime,image_id,state,session_id,commit_hash,output_hash,usage_json,created_at,finished_at,artifact_before) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run(id,job.id,2,'planning','codex',checkoutImage,'RUNNING',randomUUID(),tree.commit,null,null,new Date().toISOString(),null,artifact);
+  execFileSync('docker',['run','-d','--name',name,'--label',`io.codebears.run=${id}`,'--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--user','65532:65532','--mount',`type=bind,src=${tree.path},dst=/workspace,readonly`,'--entrypoint','/bin/sh',checkoutImage,'-c','sleep 300 & wait'],{encoding:'utf8',timeout:10000});
+  const result=await cancelOfflineAdapter(db,id);
+  assert.equal(result.status,'FAILED_NO_WORKTREE_CHANGE');assert.equal(result.cancellationRequested,true);assert.equal(result.automaticRetry,false);assert.equal(snapshotWorktree(tree.path,tree.commit,true).digest,artifact);
+ }finally{
+  try{const label=execFileSync('docker',['inspect','--format','{{index .Config.Labels "io.codebears.run"}}',name],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();if(label===id)execFileSync('docker',['rm','--force',name],{stdio:'ignore'});}catch{/* already cleaned */}
+  db.close();
+ }
+});
 test('offline adapter orchestrator runs isolated fixture CLIs and records separate sessions', {skip:!checkoutImage || !fixtureImage}, async()=>{
  const root=mkdtempSync(join(tmpdir(),'cb-offline-adapter-docker-')),repo=join(root,'repo'),home=join(root,'home');execFileSync('git',['init','--quiet',repo]);
  writeFileSync(join(repo,'fixture.txt'),'synthetic data\n');execFileSync('git',['-C',repo,'add','fixture.txt']);execFileSync('git',['-C',repo,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','fixture']);

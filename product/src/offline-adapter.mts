@@ -108,7 +108,7 @@ export async function reconcileOfflineAdapter(db:DatabaseSync,id:string) {
  let metadataMatches=!writable;
  try {if(typeof binding?.path==='string'&&typeof workspaceMount?.Source==='string'){const same=(a:string,b:string)=>process.platform==='win32'?a.toLowerCase()===b.toLowerCase():a===b;sourceMatches=same(realpathSync(binding.path),realpathSync(workspaceMount.Source));if(writable&&typeof metadataMount?.Source==='string')metadataMatches=same(realpathSync(join(binding.path,'.git')),realpathSync(metadataMount.Source));}}catch{/* Missing or changed path does not establish identity. */}
  if(info.Config?.Labels?.['io.codebears.run']!==id||info.Image!==r.image_id||info.Config?.User!=='65532:65532'||info.HostConfig?.Privileged!==false||info.HostConfig?.NetworkMode!=='none'||info.HostConfig?.ReadonlyRootfs!==true||!info.HostConfig?.CapDrop?.includes('ALL')||!info.HostConfig?.SecurityOpt?.includes('no-new-privileges')||mounts.length!==(writable?2:1)||workspaceMount?.Type!=='bind'||workspaceMount?.RW!==writable||!sourceMatches||!metadataMatches||(writable&&(metadataMount?.Type!=='bind'||metadataMount?.RW!==false)))throw new Error('Konteyner kimliği veya ağsız worktree sınırı uyuşmuyor');
- if(info.State?.Status!=='exited')return {id,status:'UNKNOWN',reason:'PROCESS_NOT_TERMINAL',automaticRetry:false} as const;
+ if(info.State?.Status!=='exited')return {id,status:'UNKNOWN',reason:'PROCESS_NOT_TERMINAL',containerId:typeof info.Id==='string'&&/^[a-f0-9]{64}$/.test(info.Id)?info.Id:null,automaticRetry:false} as const;
  let output:string;try {output=execFileSync('docker',['logs',name],{encoding:'utf8',timeout:10000,stdio:['ignore','pipe','pipe'],windowsHide:true,maxBuffer:1024*1024});}catch{return {id,status:'UNKNOWN',reason:'OUTPUT_UNAVAILABLE',automaticRetry:false} as const;}
  if(!Number.isInteger(info.State.ExitCode))return {id,status:'UNKNOWN',reason:'EXIT_CODE_UNAVAILABLE',automaticRetry:false} as const;
  if(info.State.ExitCode!==0){
@@ -135,6 +135,16 @@ export async function reconcileOfflineAdapter(db:DatabaseSync,id:string) {
  }catch(e){db.exec('ROLLBACK');throw e;}
  let usageResult:unknown={status:'UNKNOWN'};if(usage)try{usageResult=await importOfflineUsage(db,id);}catch{usageResult={status:'PENDING_REPLAY'};}
  if(state!=='UNKNOWN')removeFinishedContainer(id);return {...offlineRunStatus(db,id),reconciled:state!=='UNKNOWN',usageImport:usageResult,output:state==='COMPLETED_UNVERIFIED'?output:null,automaticRetry:false};
+}
+
+/** Explicit cancellation of a retained, previously bound networkless container. */
+export async function cancelOfflineAdapter(db:DatabaseSync,id:string) {
+ const before=await reconcileOfflineAdapter(db,id);
+ if(before.status!=='UNKNOWN'||!('reason' in before)||before.reason!=='PROCESS_NOT_TERMINAL')return before;
+ if(!('containerId' in before)||!before.containerId)return before;
+ try{execFileSync('docker',['kill',before.containerId],{timeout:10000,stdio:'ignore',windowsHide:true});}catch{/* An exited container may have raced the kill; inspect again. */}
+ const after=await reconcileOfflineAdapter(db,id);
+ return {...after,cancellationRequested:true,automaticRetry:false};
 }
 /** Distinct local invocations with a shared worktree snapshot, not identity or review proof. */
 export function compareOfflineSessions(db:DatabaseSync,producerId:string,reviewerId:string) {

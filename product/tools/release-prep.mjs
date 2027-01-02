@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 // Offline preparation only: never publishes, signs, or treats local evidence as attestation.
 const product=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+execFileSync(process.execPath,[join(product,'tools','check-docs.mjs')],{cwd:product,stdio:['ignore','ignore','inherit']});
 const destination=process.argv[2];
 if(!destination || process.argv.length!==3) throw new Error('Usage: npm run release:prepare -- <existing empty output directory>');
 const output=resolve(destination);
@@ -22,7 +23,8 @@ const lock=JSON.parse(readFileSync(join(product,'package-lock.json'),'utf8'));
 const manifest=JSON.parse(readFileSync(join(product,'package.json'),'utf8'));
 if(manifest.private!==true) throw new Error('Release preparation requires private package');
 const bundledPaths=Object.entries(lock.packages).filter(([path,p])=>path.startsWith('node_modules/')&&p.inBundle===true).map(([path])=>path+'/');
-if(packed.files.some(x=>!/^(?:package\.json|README\.md|dist\/|dashboard\/|skills\/)/.test(x.path)&&!bundledPaths.some(prefix=>x.path.startsWith(prefix)))) throw new Error('Unexpected file in package');
+if(packed.files.some(x=>!/^(?:package\.json|(?:README(?:\.tr)?|CHANGELOG(?:\.tr)?|USAGE\.tr|RELEASE-HISTORY\.tr)\.md|dist\/|dashboard\/|skills\/|locales\/)/.test(x.path)&&!bundledPaths.some(prefix=>x.path.startsWith(prefix)))) throw new Error('Unexpected file in package');
+for(const required of ['README.md','README.tr.md','CHANGELOG.md','CHANGELOG.tr.md','USAGE.tr.md','RELEASE-HISTORY.tr.md','locales/en.json','locales/tr.json','dist/i18n.mjs'])if(!packed.files.some(file=>file.path===required))throw new Error(`Missing package file: ${required}`);
 const licenses=Object.entries(lock.packages).filter(([path])=>path).map(([path,p])=>({path,version:p.version??null,license:p.license??'UNKNOWN',integrity:p.integrity??null}));
 const inventory={source:'PACKAGE_LOCK_METADATA',projectLicense:lock.packages['']?.license??'UNDECIDED',dependencies:licenses,licenseCompatibilityVerified:false};
 const files=[{file:packed.filename,sha256:sum(readFileSync(tar))}];

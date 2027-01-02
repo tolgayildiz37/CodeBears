@@ -1,21 +1,63 @@
 # CodeBears
 
-CodeBears, uzmanlaşmış AI personellerinin insan kontrolü, doğrulanabilir yetkinlikler ve sınırlı yetkilerle birlikte çalışacağı bir yazılım organizasyonu tasarımıdır. Proje, kararların ve çıktılarının kalıcı dosyalarda yönetildiği Codex çalışma düzenine taşınmaktadır.
+[English](README.md) · [Türkçe](README.tr.md)
 
-## Başlangıç
+A local AI-assisted development workstation for planning, implementation, independent review and human acceptance across Codex and OpenCode.
 
-1. [Proje durumu ve yol haritası](PROJECT-STATUS.md)
-2. [Ürün gereksinimleri ve iş kuralları](docs/product/PRD.md)
-3. [Aşama 05: onaylı yetkinlik çerçevesi](stages/05-competency-framework/README.md)
-4. [Aşama 10 iş akışı ve iş birliği tasarımı](stages/10-workflow-collaboration/README.md)
-5. [Aşama 11 platform adaptörü tasarımı](stages/11-platform-adapters/README.md)
-5. [Yapılanlar ve sonraki adımlar](docs/product/PROJE-YOL-HARITASI-REHBERI.md)
-6. [Geçmiş ve kaynak envanteri](docs/governance/SOURCE-REGISTER.md)
+## Installation
 
-`catalogs/approved/` 02–04 onaylı sürümleri; `catalogs/baseline/` başlangıç kaynaklarını; `docs/` yaşayan açıklama ve kararları; `stages/` aşama çalışmalarını; `archive/legacy-snapshot/` önceki yerel klasörlerin aynen korunmuş halini içerir. 05–11 tasarımları kullanıcı tarafından onaylandı; 12 öncesi karar önerileri incelemede, 12 başlatılmadı.
+Requires Node.js 24+ and Git. CodeBears is distributed as a private npm package. Install the supplied package (replace `VERSION` with its version), or build from the repository.
 
-[Platform bağımsız framework araştırması ve önerilen plan](docs/product/AI-DRIVEN-FRAMEWORK-RESEARCH-AND-PLAN.md)
+```sh
+npm install -g ./codebears-local-workstation-VERSION.tgz
+# Or, from product/
+npm ci
+npm run build
+npm link
+```
 
-[12 öncesi son plan ve roadmap](docs/product/CODEBEARS-IMPLEMENTATION-ROADMAP.md) · [Token ve dashboard PRD](docs/product/TOKEN-OBSERVABILITY-AND-REPORTING-PRD.md) · [10–11 uzlaştırma ve açık kararlar](docs/product/10-11-RECONCILIATION-AND-OPEN-DECISIONS.md)
+## Quick start
 
-[12 MVP başlangıç checkpoint](stages/12-mvp-implementation/README.md) · [ürün kaynağı](product/README.md)
+```sh
+codebears init --scope user
+codebears --scope user add-project /path/to/project
+codebears install-host-skills
+codebears --scope user dashboard
+codebears help
+```
+
+Use `codebears --lang tr help` for Turkish or `--lang en` for English. Set `CODEBEARS_LANG=tr` in your shell to persist the CLI preference. The dashboard has its own language selector.
+
+## Usage
+
+1. Select a user or workspace profile.
+2. Register a Git project and configure stage routes.
+3. Create a PRD, design and independently testable stories with the host skills.
+4. Run a story or hand off stages manually, verify the artifact and review results, then record human acceptance.
+
+Live model execution requires explicit cost, network, write and test permissions.
+
+## Recent releases
+
+<!-- recent-releases:start -->
+- **0.14.0-private** — Bilingual English/Turkish dashboard and CLI, concise READMEs, generated recent releases and CI/release checks.
+- **0.13.0-private** — Token efficiency: focused context, bounded repository excerpts, stage budgets and token reports.
+- **0.12.0-private** — Signed review: two Ed25519 keys for artifact and review verification.
+<!-- recent-releases:end -->
+
+[All releases](product/CHANGELOG.md)
+
+## Development checks
+
+Before pushing, run `npm run verify:local` from `product/` with Docker available. GitHub CI runs the same gate.
+
+Enable the tracked pre-push hook once from the repository root with `git config core.hooksPath .githooks`.
+
+## Documentation
+
+- [Detailed usage in Turkish](product/USAGE.tr.md)
+- [Detailed historical notes](product/RELEASE-HISTORY.tr.md)
+- [Project status and roadmap](PROJECT-STATUS.md)
+- [Product requirements](docs/product/PRD.md)
+- [Source register](docs/governance/SOURCE-REGISTER.md)
+- [Product source](product/README.md)

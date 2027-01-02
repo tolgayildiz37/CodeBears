@@ -59,6 +59,7 @@ test('offline release preparation creates inspectable package, SBOM and license 
  const report=JSON.parse(execFileSync(process.execPath,[tool,out],{encoding:'utf8',env:{...process.env,npm_execpath:npm}}));
  assert.equal(report.status,'BLOCKED_FOR_PUBLIC_RELEASE');assert.equal(report.published,false);assert.equal(report.provenanceAttested,false);
  assert.ok(report.blockers.includes('PROJECT_LICENSE_UNDECIDED'));assert.ok(report.package.files.includes('dist/cli.mjs'));assert.ok(report.package.files.includes('dashboard/index.html'));
+ for(const path of ['README.tr.md','CHANGELOG.md','CHANGELOG.tr.md','locales/en.json','locales/tr.json'])assert.ok(report.package.files.includes(path));
  for(const item of report.artifacts)assert.equal(createHash('sha256').update(readFileSync(join(out,item.file))).digest('hex'),item.sha256);
  const bom=JSON.parse(readFileSync(join(out,'sbom.cyclonedx.json'),'utf8'));assert.equal(bom.bomFormat,'CycloneDX');assert.ok(bom.components.length>0);
  const licenses=JSON.parse(readFileSync(join(out,'licenses.json'),'utf8'));assert.equal(licenses.projectLicense,'UNDECIDED');assert.ok(licenses.dependencies.some(x=>x.license==='Apache-2.0'));

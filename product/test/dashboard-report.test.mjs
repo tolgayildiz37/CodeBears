@@ -23,6 +23,11 @@ test('dashboard filters and exports selected usage without double counting or fa
  const server=startDashboard(db);
  try {
   await new Promise(resolve=>server.once('listening',resolve));const base=`http://127.0.0.1:${server.address().port}`;
+  const english=await (await fetch(base+'/')).text();assert.match(english,/<html lang="en">/);assert.match(english,/<h1>Usage report<\/h1>/);assert.ok(!english.includes('{{ui.'));
+  const turkish=await (await fetch(base+'/?lang=tr')).text();assert.match(turkish,/<html lang="tr">/);assert.match(turkish,/<h1>Kullanım raporu<\/h1>/);assert.ok(!turkish.includes('{{ui.'));
+  const saved=await (await fetch(base+'/',{headers:{Cookie:'codebears_language=tr'}})).text();assert.match(saved,/<html lang="tr">/);
+  const override=await (await fetch(base+'/?lang=en',{headers:{Cookie:'codebears_language=tr'}})).text();assert.match(override,/<html lang="en">/);
+  const locale=await (await fetch(base+'/locale.js?lang=tr')).text();assert.match(locale,/Kullanım raporu/);assert.ok(!locale.includes('cli.help'));
   const report=await (await fetch(base+'/api/report')).json();assert.equal(report.summary.input.value,1000);assert.equal(report.summary.selected,2);assert.equal(report.summary.excludedOverlappingOrUnknown,1);assert.equal(report.quality[0].successRate,1);
   assert.equal(report.legacy.rows.length,1);assert.equal(report.legacy.rows[0].input,300);assert.equal(report.legacy.overlapUnknown,true);assert.equal(report.legacy.separateFromTotals,true);
   const filtered=await (await fetch(base+'/api/report?provider=openai&stage=review')).json();assert.equal(filtered.summary.input.value,100);assert.equal(filtered.unattributable,1);assert.equal(filtered.rows.length,1);assert.equal(filtered.cacheRequests.ratio,1);assert.equal(filtered.cacheRequests.eligible,1);assert.equal(filtered.heatmap[0].stages.find(x=>x.stage==='review').input,100);

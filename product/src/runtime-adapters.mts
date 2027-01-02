@@ -71,6 +71,37 @@ export function extractRuntimeUsage(runtime:'codex'|'opencode',stdout:string) {
 }
 
 /** Inspect user-provided JSONL without trusting or retaining the content. */
+export function summarizeRuntimeTools(runtime:'codex'|'opencode',stdout:string) {
+ if(typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)return null;
+ try{
+  const lines=stdout.split(/\r?\n/).filter(x=>x.trim());if(!lines.length||lines.length>10000)return null;
+  const counts:Record<string,{completed:number;failed:number;unknown:number}>={};
+  const seen=new Set<string>();
+  let toolResultBytes=0;
+  for(const line of lines){
+   const event=JSON.parse(line);let category:string|undefined,status:'completed'|'failed'|'unknown'='unknown',id:unknown;
+   if(runtime==='codex'&&event.type==='item.completed'){
+    const item=event.item;
+    if(!item||!['command_execution','mcp_tool_call','file_change','web_search'].includes(item.type))continue;
+    category=item.type;id=item.id;
+    status=item.status==='failed'||item.type==='command_execution'&&typeof item.exit_code==='number'&&item.exit_code!==0?'failed':item.status==='completed'||item.exit_code===0?'completed':'unknown';
+   }else if(runtime==='opencode'&&event.type==='tool_use'){
+    const part=event.part;if(!part||typeof part.tool!=='string')continue;
+    category=['bash','shell','read','edit','write','glob','grep','task','webfetch'].includes(part.tool)?part.tool:'other';id=part.id;
+    status=part.state?.status==='error'?'failed':part.state?.status==='completed'?'completed':'unknown';
+   }
+   if(!category)continue;
+   if(typeof id==='string'){const key=category+':'+id;if(seen.has(key))continue;seen.add(key);}
+   const result=runtime==='codex'?event.item?.aggregated_output??event.item?.result:event.part?.state?.output;
+   if(typeof result==='string')toolResultBytes+=Buffer.byteLength(result);
+   else if(result!==undefined)toolResultBytes+=Buffer.byteLength(JSON.stringify(result));
+   const row=counts[category]??={completed:0,failed:0,unknown:0};row[status]++;
+  }
+  const totals=Object.values(counts).reduce((a,b)=>({completed:a.completed+b.completed,failed:a.failed+b.failed,unknown:a.unknown+b.unknown}),{completed:0,failed:0,unknown:0});
+  return {source:'RUNTIME_REPORTED',categories:counts,toolResultBytes,...totals,total:totals.completed+totals.failed+totals.unknown} as const;
+ }catch{return null;}
+}
+
 export function inspectRuntimeOutput(runtime:string,stdout:string) {
  if(!['codex','opencode'].includes(runtime)||typeof stdout!=='string'||Buffer.byteLength(stdout)>1024*1024)throw new Error('Geçerli runtime ve en fazla 1 MiB JSONL gerekli');
  const kind=runtime as 'codex'|'opencode';
@@ -84,7 +115,8 @@ export function inspectRuntimeOutput(runtime:string,stdout:string) {
    failedToolCalls=events.filter(e=>e.type==='item.completed'&&((e.item?.type==='command_execution'&&typeof e.item.exit_code==='number'&&e.item.exit_code!==0)||(e.item?.type==='mcp_tool_call'&&e.item.status==='failed'))).length;
   }
  }catch{/* malformed output remains unknown */}
- return {runtime:kind,source:'USER_SUPPLIED',terminalSuccess:parseRuntimeOutput(kind,stdout),failedToolCalls,...extractRuntimeDiagnostics(kind,stdout),usage:extractRuntimeUsage(kind,stdout)??'UNKNOWN',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
+ const toolSummary=summarizeRuntimeTools(kind,stdout);
+ return {runtime:kind,source:'USER_SUPPLIED',terminalSuccess:parseRuntimeOutput(kind,stdout),failedToolCalls:kind==='codex'?failedToolCalls:toolSummary?.total?toolSummary.failed:null,toolSummary,...extractRuntimeDiagnostics(kind,stdout),usage:extractRuntimeUsage(kind,stdout)??'UNKNOWN',modelExecutionVerified:false,reviewVerified:false,acceptanceGranted:false} as const;
 }
 
 /** Docker runner never exposes network, credentials, host root, or Docker socket to the agent. */
