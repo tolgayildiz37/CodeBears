@@ -32,7 +32,8 @@
     "release:prepare": "node tools/release-prep.mjs",
     "docs:generate": "node tools/check-docs.mjs --write",
     "docs:check": "node tools/check-docs.mjs",
-    "verify:local": "node tools/verify-local.mjs"
+    "verify:local": "node tools/verify-local.mjs",
+    "push:verified": "node tools/verify-local.mjs --push"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

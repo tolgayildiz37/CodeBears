@@ -20,5 +20,10 @@ if [ -n "$(git -C "$root" status --porcelain)" ]; then
   echo 'Commit or otherwise resolve pending changes before pushing.' >&2
   exit 1
 fi
-cd "$root/product"
-npm run verify:local
+receipt=$(git -C "$root" rev-parse --path-format=absolute --git-path codebears-verified-commit)
+verified=$(cat "$receipt" 2>/dev/null || true)
+if [ "$verified" != "$head" ]; then
+  echo 'Local Docker verification required. Run npm run verify:local from product/, or npm run push:verified to verify and push.' >&2
+  exit 1
+fi
+echo "Local Docker verification confirmed for $head"

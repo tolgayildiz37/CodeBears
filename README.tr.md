@@ -49,7 +49,7 @@ Canlı model çalıştırmak için açık ücret, ağ, yazma ve test izinleri ge
 
 ## Geliştirme kontrolleri
 
-Push öncesinde Docker açıkken `product/` dizininden `npm run verify:local` çalıştırın. GitHub CI aynı kontrolü çalıştırır.
+Docker açıkken `product/` dizininden push öncesi `npm run verify:local` veya temiz commit’i doğrulayıp göndermek için `npm run push:verified -- origin <dal>` çalıştırın. GitHub CI aynı kontrolü çalıştırır.
 
 Depo kökünde bir kez `git config core.hooksPath .githooks` çalıştırarak pre-push kontrolünü etkinleştirin.
 
