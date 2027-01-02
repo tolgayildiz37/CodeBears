@@ -9,5 +9,7 @@ COPY test ./test
 COPY tools ./tools
 COPY dashboard ./dashboard
 COPY skills ./skills
-RUN npm test
+COPY locales ./locales
+COPY README.md README.tr.md CHANGELOG.md CHANGELOG.tr.md USAGE.tr.md RELEASE-HISTORY.tr.md ./
+RUN --network=none npm run docs:check && npm test
 CMD ["node", "--test", "test/core.test.mjs"]

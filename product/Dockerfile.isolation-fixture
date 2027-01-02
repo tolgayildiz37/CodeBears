@@ -1,0 +1,4 @@
+FROM codebears-fixture-adapters:local
+LABEL io.codebears.fixture-only="true"
+COPY fixtures/isolated-codex /usr/local/bin/codex
+RUN chmod 0555 /usr/local/bin/codex

@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+const fs=require('node:fs');
+const net=require('node:net');
+const os=require('node:os');
+const http=require('node:http');
+const assert=require('node:assert/strict');
+const {randomUUID}=require('node:crypto');
+async function main(){
+ const input=fs.readFileSync(0,'utf8');assert.match(input,/fixture|WAVE_FIXTURE/);
+ assert.ok(Object.keys(os.networkInterfaces()).every(name=>name==='lo'));
+ const url=new URL(process.env.HTTPS_PROXY);
+ const denied=await new Promise((resolve,reject)=>{
+  const request=http.request({hostname:url.hostname,port:url.port,method:'CONNECT',path:'blocked.invalid:443'},response=>{resolve(response.statusCode);});
+  request.on('connect',(response,socket)=>{socket.destroy();resolve(response.statusCode);});request.on('error',reject);request.end();
+ });
+ assert.equal(denied,403);
+ await new Promise((resolve,reject)=>{const socket=net.connect({host:'1.1.1.1',port:443});socket.on('connect',()=>{socket.destroy();reject(new Error('Direct egress permitted'));});socket.on('error',resolve);socket.setTimeout(2000,()=>{socket.destroy();resolve();});});
+ assert.throws(()=>fs.writeFileSync('/workspace/.git','tamper'));
+ if(input.includes('WAVE_FIXTURE')){
+  const stage=process.env.CB_STAGE;
+  const name=input.includes('WAVE_FIXTURE a.txt')?'a.txt':input.includes('WAVE_FIXTURE b.txt')?'b.txt':null;assert.ok(name);
+  if(stage==='implementation')fs.writeFileSync('/workspace/'+name,'done');
+  else assert.throws(()=>fs.writeFileSync('/workspace/'+name,'bad'));
+  if(stage==='planning')await new Promise(resolve=>setTimeout(resolve,700));
+  process.stdout.write(JSON.stringify({type:'thread.started',thread_id:randomUUID()})+'\n');
+  process.stdout.write(JSON.stringify({type:'item.completed',item:{type:'agent_message',phase:'final_answer',text:stage==='review'?JSON.stringify({result:'PASS',findings:[]}):'Fixture stage completed'}})+'\n');
+  process.stdout.write(JSON.stringify({type:'turn.completed',usage:{input_tokens:10,output_tokens:1},fixture:true})+'\n');return;
+ }
+ fs.writeFileSync('/workspace/isolated-generated.txt','verified fixture\n');
+ if(input.includes('fixture-fail'))process.exit(7);
+ process.stdout.write(JSON.stringify({type:'thread.started',thread_id:'isolated-fixture'})+'\n');
+ process.stdout.write(JSON.stringify({type:'turn.completed',fixture:true})+'\n');
+}
+main().catch(e=>{console.error(e.message);process.exit(3);});

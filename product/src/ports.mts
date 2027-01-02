@@ -29,7 +29,7 @@ export type LiveRuntime='codex'|'opencode';
 export type LiveRunner=(exe:string,args:string[],workspace:string,prompt:string,timeout:number,env?:NodeJS.ProcessEnv)=>string;
 export interface LiveExecutionAdapter {
   runtime:LiveRuntime;
-  execute(executable:string,stage:Stage,workspace:string,prompt:string,timeout:number,runner:LiveRunner,model?:string):string;
+  execute(executable:string,stage:Stage,workspace:string,prompt:string,timeout:number,runner:LiveRunner,model?:string,tuning?:import('./runtime-tuning.mjs').RuntimeTuning):string;
   finalText(output:string):string;
 }
 export class DisabledAdapter implements ExecutionAdapter {
