@@ -25,6 +25,14 @@ import {reconcileLiveCodex} from '../dist/live-codex.mjs';
 import {executeStoryWave} from '../dist/story-wave-execution.mjs';
 import {saveFeaturePrd,saveFeatureDesign,createFeatureStories} from '../dist/feature-plan.mjs';
 
+// These tests create synthetic repositories below private mkdtemp roots. On Linux,
+// Docker's fixed non-root UID needs access to the fixture worktree and Git metadata.
+// Keep this fixture umask local to the test process; do not change production permissions.
+if(process.platform==='linux'){
+ const previousUmask=process.umask(0);
+ test.after(()=>process.umask(previousUmask));
+}
+
 const checkoutImage=process.env.CODEBEARS_CHECKOUT_IMAGE;
 const fixtureImage=process.env.CODEBEARS_FIXTURE_IMAGE;
 const platformImage=process.env.CODEBEARS_PLATFORM_IMAGE;
