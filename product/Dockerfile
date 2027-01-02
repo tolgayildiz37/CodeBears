@@ -1,6 +1,8 @@
-FROM node:24-bookworm-slim AS checkout
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS checkout
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+ARG CODEBEARS_STABLE_FINGERPRINT
+LABEL io.codebears.verification.stable-key=$CODEBEARS_STABLE_FINGERPRINT
 
 FROM checkout AS product-test
 COPY package.json package-lock.json ./

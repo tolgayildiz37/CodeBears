@@ -2,6 +2,7 @@ import {execFileSync,spawn} from 'node:child_process';
 import {dirname,resolve} from 'node:path';
 import {rmSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {stableImageKey,stableImages} from './stable-images.mjs';
 
 const product=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const npm=process.env.npm_execpath;
@@ -27,8 +28,18 @@ const initiallyClean=clean();
 if(push&&!initiallyClean)throw new Error('Commit pending changes before verified push');
 rmSync(receipt,{force:true});
 run(process.execPath,[npm,'run','docs:check']);
-if(!ciImages)run('docker',['buildx','bake','--load','--set',`product.args.CODEBEARS_SOURCE_COMMIT=${head}`]);
 const inspect=(tag,format)=>execFileSync('docker',['image','inspect','--format',format,tag],{cwd:product,encoding:'utf8'}).trim();
+const stableKey=stableImageKey();
+const stableReady=()=>stableImages.every(([,tag])=>{
+ try{return inspect(tag,'{{index .Config.Labels "io.codebears.verification.stable-key"}}')===stableKey;}
+ catch{return false;}
+});
+if(!ciImages){
+ if(stableReady())console.log('Reusing verified-input stable Docker images');
+ else run('docker',['buildx','bake','--load','stable','--set',`checkout.args.CODEBEARS_STABLE_FINGERPRINT=${stableKey}`]);
+ run('docker',['buildx','bake','--load','product','--set',`product.args.CODEBEARS_STABLE_FINGERPRINT=${stableKey}`,'--set',`product.args.CODEBEARS_SOURCE_COMMIT=${head}`]);
+}
+if(!stableReady())throw new Error('Stable Docker images do not match current inputs');
 const imageId=tag=>{
  const id=inspect(tag,'{{.Id}}');
  if(!/^sha256:[a-f0-9]{64}$/.test(id))throw new Error(`Invalid Docker image identity: ${tag}`);
@@ -36,14 +47,8 @@ const imageId=tag=>{
 };
 const productTag='codebears-mvp-test:local';
 if(inspect(productTag,'{{index .Config.Labels "io.codebears.verification.commit"}}')!==head)throw new Error('Product image does not match the verification commit');
-const images=[
- ['CODEBEARS_CHECKOUT_IMAGE','codebears-checkout:local'],
- ['CODEBEARS_FIXTURE_IMAGE','codebears-fixture-adapters:local'],
- ['CODEBEARS_ISOLATION_FIXTURE_IMAGE','codebears-isolation-fixture:local'],
- ['CODEBEARS_PLATFORM_IMAGE','codebears-platform-probe:local']
-];
 const env={...process.env};
-for(const [variable,tag] of images)env[variable]=imageId(tag);
+for(const [variable,tag] of stableImages)env[variable]=imageId(tag);
 // Both suites use separate synthetic workspaces. Run them concurrently, and wait
 // for both outcomes even when one fails. Cached images never replace tests.
 const results=await Promise.allSettled([
