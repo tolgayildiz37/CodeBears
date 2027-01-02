@@ -49,7 +49,7 @@ Live model execution requires explicit cost, network, write and test permissions
 
 ## Development checks
 
-With Docker available, run `npm run verify:local` from `product/` before pushing, or `npm run push:verified -- origin <branch>` to verify and push the current clean commit. GitHub CI runs the same gate.
+With Docker available, run `npm run verify:local` from `product/` before pushing, or `npm run push:verified -- origin <branch>` to verify and push the current clean commit. GitHub CI runs the same gate with build caching. Develop on `staging` and merge into `main` only through a green pull request.
 
 ## Documentation
 
