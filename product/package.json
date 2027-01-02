@@ -26,7 +26,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
     "benchmark:tokens": "npm run build && node tools/token-benchmark.mjs",
-    "test:docker": "npm run build && node --test test/docker-integration.mjs",
+    "test:docker": "npm run build && node --test --test-concurrency=2 test/docker-integration-live.mjs test/docker-integration-offline.mjs",
     "start": "node dist/cli.mjs",
     "prepack": "npm run docs:check && npm run build",
     "release:prepare": "node tools/release-prep.mjs",

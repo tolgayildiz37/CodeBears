@@ -33,24 +33,51 @@ jobs:
           cache-dependency-path: product/package-lock.json
       - run: npm ci --no-audit --no-fund
       - uses: docker/setup-buildx-action@v4
-      - name: Build cached verification images
+      - name: Calculate stable image key
+        id: stable-key
+        run: echo "key=$(node tools/stable-images.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Restore prebuilt stable images
+        id: stable-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/codebears-stable-images.tar
+          key: codebears-stable-v1-${{ steps.stable-key.outputs.key }}
+      - name: Load stable images
+        if: steps.stable-cache.outputs.cache-hit == 'true'
+        run: docker load --input "$RUNNER_TEMP/codebears-stable-images.tar"
+      - name: Build stable images on cache miss
+        if: steps.stable-cache.outputs.cache-hit != 'true'
         uses: docker/bake-action@v7
         with:
           source: ./product
           files: docker-bake.hcl
+          targets: stable
           load: true
           set: |
+            checkout.args.CODEBEARS_STABLE_FINGERPRINT=${{ steps.stable-key.outputs.key }}
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      - name: Build cached product image
+        uses: docker/bake-action@v7
+        with:
+          source: ./product
+          files: docker-bake.hcl
+          targets: product
+          load: true
+          set: |
+            product.args.CODEBEARS_STABLE_FINGERPRINT=${{ steps.stable-key.outputs.key }}
             product.args.CODEBEARS_SOURCE_COMMIT=${{ github.sha }}
-            checkout.cache-from=type=gha,scope=codebears-checkout
-            checkout.cache-to=type=gha,scope=codebears-checkout,mode=min,ignore-error=true
             product.cache-from=type=gha,scope=codebears-product
             product.cache-to=type=gha,scope=codebears-product,mode=max,ignore-error=true
-            fixture.cache-from=type=gha,scope=codebears-fixture
-            fixture.cache-to=type=gha,scope=codebears-fixture,mode=min,ignore-error=true
-            isolation.cache-from=type=gha,scope=codebears-isolation
-            isolation.cache-to=type=gha,scope=codebears-isolation,mode=min,ignore-error=true
-            platform.cache-from=type=gha,scope=codebears-platform
-            platform.cache-to=type=gha,scope=codebears-platform,mode=min,ignore-error=true
         env:
           DOCKER_BUILD_RECORD_UPLOAD: 'false'
       - run: npm run verify:local -- --ci-images
+      - name: Archive verified stable images
+        if: steps.stable-cache.outputs.cache-hit != 'true'
+        run: docker save --output "$RUNNER_TEMP/codebears-stable-images.tar" codebears-checkout:local codebears-fixture-adapters:local codebears-isolation-fixture:local codebears-platform-probe:local
+      - name: Save verified stable images
+        if: steps.stable-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/codebears-stable-images.tar
+          key: codebears-stable-v1-${{ steps.stable-key.outputs.key }}

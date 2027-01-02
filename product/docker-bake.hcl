@@ -2,6 +2,10 @@ group "default" {
   targets = ["checkout", "product", "fixture", "isolation", "platform"]
 }
 
+group "stable" {
+  targets = ["checkout", "fixture", "isolation", "platform"]
+}
+
 target "checkout" {
   context = "."
   dockerfile = "Dockerfile"
