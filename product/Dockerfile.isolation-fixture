@@ -1,4 +1,5 @@
-FROM codebears-fixture-adapters:local
+ARG BASE_IMAGE=codebears-fixture-adapters:local
+FROM ${BASE_IMAGE}
 LABEL io.codebears.fixture-only="true"
 COPY fixtures/isolated-codex /usr/local/bin/codex
 RUN chmod 0555 /usr/local/bin/codex

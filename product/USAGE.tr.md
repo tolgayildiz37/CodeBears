@@ -164,7 +164,9 @@ Codex/OpenCode komut planları ve iki turlu review defteri fixture düzeyindedir
 
 `adapter-fixture <iş-id> <codex|opencode> <image-sha256>` yalnız `io.codebears.fixture-only=true` etiketli imajdaki sentetik süreçleri ağsız çalıştırır. Etiket imajın güvenilirliğini veya gerçek platform uyumluluğunu kanıtlamaz. `Dockerfile.fixtures` ile sağlanan script'ler gerçek Codex/OpenCode değildir. Canlı model görevi, yetkili bağımsız kimlik sağlayıcısı ve ACCEPTED geçişi uygulanmadı; ağsız süreç komutu aşağıdadır. Bağımsız review guard'ı yapılandırılmış güvenilir kimlik otoritesi yoksa reddeder; fixture otoritesi üretim kanıtı sayılmaz.
 
-Docker entegrasyon testi için önce `Dockerfile` ve `Dockerfile.fixtures` imajları oluşturulur; `CODEBEARS_CHECKOUT_IMAGE` ve `CODEBEARS_FIXTURE_IMAGE` ortam değişkenlerine bu yerel imajların `sha256:` kimlikleri atanır ve `npm run test:docker` çalıştırılır. Bu test sentetik repo ve CLI çıktıları kullanır; gerçek model çağırmaz.
+Güncel doğrulama komutu `npm run verify:local` tüm Docker Bake hedeflerini önbellekli olarak hazırlar, ardından ürün ve ağsız entegrasyon testlerini çalıştırır. GitHub CI aynı hedefleri ve testleri kullanır.
+
+Manuel Docker entegrasyon testi için önce `Dockerfile` ve `Dockerfile.fixtures` imajları oluşturulur; `CODEBEARS_CHECKOUT_IMAGE` ve `CODEBEARS_FIXTURE_IMAGE` ortam değişkenlerine bu yerel imajların `sha256:` kimlikleri atanır ve `npm run test:docker` çalıştırılır. Bu test sentetik repo ve CLI çıktıları kullanır; gerçek model çağırmaz.
 
 `Dockerfile.platform-probe` Linux x64 için sabit Codex/OpenCode CLI paketlerinden test imajı oluşturur. `adapter-probe <codex|opencode> <image-id>` ağsız ortamda yalnız `--version` çağırır; paket veya imajın özgünlüğü, hesap yetkisi ve görev konformansı doğrulanmış sayılmaz. `CODEBEARS_PLATFORM_IMAGE` ayarlanırsa Docker entegrasyon testi bu sürüm kontrollerini de çalıştırır.
 

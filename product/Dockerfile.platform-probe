@@ -1,4 +1,5 @@
-FROM codebears-mvp-test:local
+ARG BASE_IMAGE=codebears-mvp-test:local
+FROM ${BASE_IMAGE}
 LABEL io.codebears.platform-probe="true"
 RUN npm install --global --ignore-scripts --no-audit --no-fund @openai/codex@0.180.0 @opencode/cli@2.6.7
 # npm install scripts are disabled; explicitly select the packaged Linux x64 baseline binary.

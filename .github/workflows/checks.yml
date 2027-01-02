@@ -1,11 +1,14 @@
 name: CodeBears checks
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
-    branches: [main]
+    branches: [main, staging]
 permissions:
   contents: read
+concurrency:
+  group: codebears-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -13,11 +16,40 @@ jobs:
       run:
         working-directory: product
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - name: Require staging for main PRs
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
+        env:
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          test "$HEAD_BRANCH" = staging && test "$HEAD_REPOSITORY" = "$REPOSITORY" || { echo "Main accepts PRs from the repository's staging branch only."; exit 1; }
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: product/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npm run verify:local
+      - uses: docker/setup-buildx-action@v4
+      - name: Build cached verification images
+        uses: docker/bake-action@v7
+        with:
+          source: ./product
+          files: docker-bake.hcl
+          load: true
+          set: |
+            product.args.CODEBEARS_SOURCE_COMMIT=${{ github.sha }}
+            checkout.cache-from=type=gha,scope=codebears-checkout
+            checkout.cache-to=type=gha,scope=codebears-checkout,mode=min,ignore-error=true
+            product.cache-from=type=gha,scope=codebears-product
+            product.cache-to=type=gha,scope=codebears-product,mode=max,ignore-error=true
+            fixture.cache-from=type=gha,scope=codebears-fixture
+            fixture.cache-to=type=gha,scope=codebears-fixture,mode=min,ignore-error=true
+            isolation.cache-from=type=gha,scope=codebears-isolation
+            isolation.cache-to=type=gha,scope=codebears-isolation,mode=min,ignore-error=true
+            platform.cache-from=type=gha,scope=codebears-platform
+            platform.cache-to=type=gha,scope=codebears-platform,mode=min,ignore-error=true
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      - run: npm run verify:local -- --ci-images
